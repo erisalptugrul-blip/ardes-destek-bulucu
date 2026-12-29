@@ -20,8 +20,20 @@ for (const width of [1280, 390]) {
   await p.locator("#primaryNaceCode").click(); await p.keyboard.type("mobilya"); await p.waitForTimeout(400);
   await p.locator("[role=option]").nth(1).click();
   await p.getByRole("button", { name: "Devam et" }).click();
+  const footerClear = () => p.evaluate(async () => {
+    const seen = scrollY;
+    window.scrollTo(0, 1e6);
+    await new Promise((r) => setTimeout(r, 300));
+    const f = document.querySelector("footer");
+    const ok = [...f.querySelectorAll("p, a, img, strong")].every((e) => { const q = e.getBoundingClientRect(); return f.contains(document.elementFromPoint(q.x + q.width / 2, q.y + q.height / 2)); });
+    window.scrollTo(0, seen);
+    return ok;
+  });
+  const nextVisible = async () => { const q = await p.getByRole("button", { name: /Devam et|hazırla/ }).boundingBox(); return !!q && q.y >= 0 && q.y + q.height <= 860; };
+  check(`${width} 2. aşama: düğme ekranda, alt bilgi örtülmüyor`, (await nextVisible()) && (await footerClear()));
   await p.fill("#employeeCount", "18"); await p.fill("#annualRevenue", "42000000");
   await p.getByRole("button", { name: "Devam et" }).click();
+  check(`${width} 3. aşama: düğme ekranda, alt bilgi örtülmüyor`, (await nextVisible()) && (await footerClear()));
   await p.fill("#plannedInvestmentAmount", "15000000");
   await p.getByRole("button", { name: /hazırla/ }).click();
   await p.waitForSelector("h1:text-is('Size özel sorular')");

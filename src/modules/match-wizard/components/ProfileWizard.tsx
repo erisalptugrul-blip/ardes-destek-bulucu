@@ -212,7 +212,7 @@ function WizardInner({ options }: { options: WizardOptions }) {
   const StepView = step === 1 ? StepBasics : step === 2 ? StepFinance : StepGoals;
 
   return (
-    <div data-wizard className="mx-auto max-w-2xl pb-40">
+    <div data-wizard className="mx-auto -mb-10 flex min-h-[calc(100svh-6.5rem)] max-w-2xl flex-col">
       <MeterBar className="-mt-10 mb-8" count={count} progress={step === 1 ? basicsProgress(state) : 1} step={step} />
       <CountStatus count={count} />
       <p className="text-sm font-medium text-slate-500">
@@ -240,8 +240,9 @@ function WizardInner({ options }: { options: WizardOptions }) {
         <button type="submit" className="hidden" aria-hidden tabIndex={-1} />
       </form>
 
-      {/* Alt ilerleme çubuğu */}
-      <div className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white/95 backdrop-blur supports-backdrop-filter:bg-white/80">
+      {/* Alt ilerleme çubuğu: ekranın altında durur, sayfa sonunda alt bilginin üstünde kalır */}
+      <div aria-hidden className="min-h-12 flex-1" />
+      <div className="bleed sticky bottom-0 z-20 border-t border-slate-200 bg-white">
         <div className="mx-auto max-w-2xl px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
           <ol className="grid grid-cols-4 gap-2" aria-label="İlerleme">
             {STEPS.map((s) => (
