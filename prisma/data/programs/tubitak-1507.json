@@ -1,0 +1,105 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1507",
+  "slug": "tubitak-1507-kobi-ar-ge-baslangic",
+  "name": "TÜBİTAK 1507 KOBİ Ar-Ge Başlangıç Destek Programı",
+  "institution": "TUBITAK",
+  "summary": "KOBİ'lerin ilk Ar-Ge projelerine %75 oranında geri ödemesiz hibe. Sektör sınırı yok.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr",
+  "legislationRef": "TÜBİTAK 1507 Uygulama Esasları",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026/2 çağrı özeti (Türkiye Ar-Ge Vakfı)",
+      "url": "https://www.turkiyeargevakfi.org/blog/tubitak-1501-1507-2026-2",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "1507 sık sorulan sorular",
+      "url": "https://www.yatirimadestek.gov.tr/assets/upload/dosyalar/sss-1507.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "TÜBİTAK 1507 2026/2 çağrı sayfası (uzatılmış tarih)",
+      "url": "https://tubitak.gov.tr/tr/destekler/destek/sanayi/ulusal-destek-programlari/cagri-1507-kobi-ar-ge-baslangic-destek-programi-2026-yili-2-cagrisi-acildi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 yılı 2. çağrı",
+      "opensAt": "2026-07-20",
+      "closesAt": "2026-11-25",
+      "note": "2027 yılı 1. çağrısının ocak ayında açılması bekleniyor; kesin tarih TÜBİTAK duyurusuyla netleşir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir; şahıs işletmesi ve kooperatif başvuramaz.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "2026 çağrılarına yalnızca KOBİ'ler başvurabildi.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ar-Ge proje hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 2625000,
+      "notes": "Proje bütçesi en fazla 3.500.000 TL, destek oranı %75. Proje süresi en fazla 18 ay. Tutar 2026 yılı 2. çağrısına göredir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

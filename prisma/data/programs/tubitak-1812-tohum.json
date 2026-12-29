@@ -1,0 +1,97 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1812",
+  "slug": "tubitak-1812-bigg-tohum-yatirim",
+  "name": "TÜBİTAK 1812 BiGG+ Tohum Yatırım Çağrısı",
+  "institution": "TUBITAK",
+  "summary": "BiGG yatırımı almış ya da 1512 projesini bitirmiş girişimlere 8 milyon TL'ye kadar ortaklık yatırımı.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.tubitak.gov.tr/1812",
+  "legislationRef": "TÜBİTAK 1812 Uygulama Esasları, 2026-1 BİGG+ çağrısı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "BiGG+ Tohum Yatırım duyurusu",
+      "url": "https://tubitak.gov.tr/tr/duyuru/bigg-tohum-yatirim-2026-yili-1-cagrisi-aciliyor",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "BiGG+ çağrı metni",
+      "url": "https://tubitak.gov.tr/sites/default/files/2026-08/2026_1_BIGG_Tohum_Yatirim_Cagri_Duyuru_Metni.pdf",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026-1 BİGG+ çağrısı",
+      "opensAt": "2026-10-05",
+      "closesAt": "2026-11-20",
+      "note": "Yeni dönem tarihi TÜBİTAK duyurusuyla açıklanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeni ürün veya Ar-Ge planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeni ürün veya Ar-Ge planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.bigg_alumni",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "BiGG veya 1512 geçmişi",
+        "messages": {
+          "fail": "Çağrı BiGG yatırımı almış ya da 1512 projesini tamamlamış şirketlere açık.",
+          "unknown": "BiGG veya 1512 geçmişi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Tohum yatırımı",
+      "kind": "diger",
+      "calc": "fixed",
+      "min": 0,
+      "max": 8000000,
+      "notes": "Hibe değildir: fon, yatırım karşılığında şirkete ortak olur. Ortaklık payı görüşmeyle belirlenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

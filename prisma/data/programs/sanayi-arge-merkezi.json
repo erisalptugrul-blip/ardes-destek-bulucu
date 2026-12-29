@@ -1,0 +1,99 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-ARGE",
+  "slug": "ar-ge-ve-tasarim-merkezi-tesvikleri",
+  "name": "Ar-Ge ve Tasarım Merkezi Teşvikleri (5746)",
+  "institution": "SANAYI",
+  "summary": "Ar-Ge veya tasarım merkezi belgesi alan şirketlere harcama indirimi, gelir vergisi stopajı teşviki ve SGK desteği.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sanayi.gov.tr",
+  "legislationRef": "5746 sayılı Kanun",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5746 uygulama tebliği (GİB)",
+      "url": "https://gib.gov.tr/mevzuat/kanun/485/teblig/11830",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Kuruluş şartları ve oranlar (Çelikel)",
+      "url": "https://celikelcpa.com/tr/blog/arge-ve-tasarim-merkezi-kurulumu-ve-vergi-muafiyetleri/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Teşvikler 31 Aralık 2028'e kadar geçerli. Otomotiv gibi bazı sektörlerde Ar-Ge çalışanı alt sınırı 30'dur."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.rd_center_staff",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeterli Ar-Ge veya tasarım çalışanı",
+        "messages": {
+          "fail": "Ar-Ge merkezi için en az 15, tasarım merkezi için en az 10 tam zamanlı çalışan gerekir.",
+          "unknown": "Yeterli Ar-Ge veya tasarım çalışanı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Vergi teşvikleri",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Ar-Ge ve tasarım harcamasının %100'ü vergi matrahından indirilir. Çalışan ücretlerinde gelir vergisi stopajının %80 ile %95'i alınmaz."
+    },
+    {
+      "name": "SGK desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Genel indirimden sonra kalan işveren SGK payının yarısı karşılanır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ARGE_PERSONEL_LISTESI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

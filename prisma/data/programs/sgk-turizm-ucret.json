@@ -1,0 +1,90 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-TURIZM",
+  "slug": "turizm-ucret-destegi",
+  "name": "Turizm Ücret Desteği",
+  "institution": "SGK",
+  "summary": "Turizm işletmesi belgeli konaklama tesislerine çalışan başına ayda 3.500 TL prim desteği.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "4447 sayılı Kanun geçici m.36",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 Mayıs-Aralık dönemi",
+      "opensAt": "2026-05-01",
+      "closesAt": "2026-12-31",
+      "note": "Destek tesisin faaliyette olduğu aylar için verilir. Tesis bilgilerinin Kültür ve Turizm Bakanlığı sisteminde kayıtlı olması gerekir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "I.55"
+        ],
+        "severity": "blocking",
+        "label": "Konaklama tesisi",
+        "messages": {
+          "fail": "Destek yalnızca konaklama tesislerine verilir.",
+          "unknown": "Konaklama tesisi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.tourism_certificate",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Turizm işletmesi belgesi",
+        "messages": {
+          "fail": "Kültür ve Turizm Bakanlığından turizm işletmesi belgesi alınmış olmalı.",
+          "unknown": "Turizm işletmesi belgesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Aylık prim desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Çalışan başına günlük 116,67 TL, 30 gün için 3.500,10 TL. Kalan prim tutarını aşamaz. Ek işe alım şartı yok."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TURIZM_BELGESI"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

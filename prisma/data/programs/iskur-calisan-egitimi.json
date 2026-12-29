@@ -1,0 +1,81 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ISKUR-CME",
+  "slug": "iskur-calisanlarin-mesleki-egitimi",
+  "name": "İŞKUR Çalışanların Mesleki Eğitimi",
+  "institution": "ISKUR",
+  "summary": "Mevcut çalışanlarınızın meslek eğitimi için eğitici gideri ve sigorta primi desteği.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.iskur.gov.tr/is-arayan/aktif-isgucu-programlari/calisanlarin-mesleki-egitimi/",
+  "legislationRef": "Aktif İşgücü Hizmetleri Yönetmeliği m.10",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Şart özeti (DestekPusula, İŞKUR'a atıfla)",
+      "url": "https://destekpusula.com.tr/destek/iskur-calisanlarin-mesleki-egitimi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En az 1 sigortalı",
+        "messages": {
+          "fail": "İşyerinde en az 1 sigortalı çalışmalı.",
+          "unknown": "En az 1 sigortalı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Prim borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Eğitim gideri",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "Eğitici gideri ve sigorta primleri karşılanır; çalışana harçlık ödenmez. Kontenjan ve meslekler il müdürlüğünde belirlenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISKUR_KAYDI"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

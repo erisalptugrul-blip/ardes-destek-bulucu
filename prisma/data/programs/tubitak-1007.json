@@ -1,0 +1,85 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1007",
+  "slug": "tubitak-1007-kamu-ar-ge",
+  "name": "TÜBİTAK 1007 Kamu Ar-Ge Projeleri",
+  "institution": "TUBITAK",
+  "summary": "Bir kamu kurumunun ihtiyacını çözen Ar-Ge projesini yürüten şirketin giderine %100'e kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/akademik/ulusal-destek-programlari/1007-kamu-kurumlari-arastirma-ve-gelistirme-projelerini-destekleme-programi",
+  "legislationRef": "TÜBİTAK 1007 program sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TÜBİTAK program sayfası",
+      "url": "https://tubitak.gov.tr/tr/destekler/akademik/ulusal-destek-programlari/1007-kamu-kurumlari-arastirma-ve-gelistirme-projelerini-destekleme-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-1007-kamu-kurumlari-arastirma-ve-gelistirme-projel-e44bca/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.public_rd_customer",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kamu kurumunun ihtiyacı",
+        "messages": {
+          "fail": "Projenin çağrıda ilan edilen bir kamu ihtiyacına yönelik olması gerekir.",
+          "unknown": "Kamu kurumunun ihtiyacı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Proje hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Uygun giderlerin %100'üne kadar; seri üretim makinesinde en fazla %40. Süre 48 ay. Bütçe üst sınırı çağrıda ilan edilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SINEMA-DIZI",
+  "slug": "sinema-dizi",
+  "name": "Dizi Film Desteği",
+  "institution": "KULTUR",
+  "summary": "Yurt dışına satılan ve ülke tanıtımına katkı veren diziye bölüm başına destek.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://sinema.ktb.gov.tr",
+  "legislationRef": "Sinema Sektörünün Desteklenmesi Hakkında Yönetmelik",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Yönetmelik değişikliği, 18.06.2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/06/18/sinema-destek-yonetmeligi-degisti-basvuru-ve-destek-kurallari-guncellendi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Destek türleri (NTV)",
+      "url": "https://www.ntv.com.tr/sanat/sinema-ve-dizi-sektorunu-guclendirecek-yonetmelik-resmi-gazetede,4J6-Xf9pd0Kh64f15TN0tQ",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.59.11",
+          "J.59.12"
+        ],
+        "severity": "blocking",
+        "label": "Film ve dizi yapımı",
+        "messages": {
+          "fail": "Destek film yapımcılarına açık.",
+          "unknown": "Film ve dizi yapımı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.series_exported",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "3 kıtada 10 ülkeye satış",
+        "messages": {
+          "fail": "Dizinin en az 3 kıtada 10 ülkeye ve en az bir sezon satılmış olması gerekir.",
+          "unknown": "3 kıtada 10 ülkeye satış: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Dizi desteği",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Tutarı komisyon belirler. Bölümün ilk gösterimi başvurudan en fazla 3 yıl önce olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    }
+  ]
+}

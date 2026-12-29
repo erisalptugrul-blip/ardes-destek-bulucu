@@ -1,0 +1,107 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TARIM-KKYP",
+  "slug": "kirsal-kalkinma-yatirim-programi",
+  "name": "Kırsal Kalkınma Yatırım Programı",
+  "institution": "TARIM",
+  "summary": "Tarımsal üretim, işleme, paketleme ve depolama yatırımlarının %50 ile %70'i hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.tarimorman.gov.tr/TRGM",
+  "legislationRef": "Tebliğ No: 2026/9 (RG 03.04.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026 başvuru dönemi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/04/30/kirsal-kalkinma-yatirim-programi-2026-basvuru-donemi-basladi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Tebliğ özeti (Ekonomi Gazetesi)",
+      "url": "https://www.ekonomigazetesi.com/kose-yazisi/kirsal-kalkinma-projelerine-30-milyon-liraya-kadar-hibe-destegi-76632",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 dönemi",
+      "opensAt": "2026-04-30",
+      "closesAt": "2026-06-12",
+      "note": "2027 dönemi için Bakanlık duyurusu bekleniyor."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rural_investment",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tarım veya gıda yatırımı planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Tarım veya gıda yatırımı planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "investment.amount",
+        "operator": "gte",
+        "value": 100000,
+        "severity": "blocking",
+        "label": "En az 100.000 TL yatırım",
+        "messages": {
+          "fail": "Proje tutarı en az 100.000 TL olmalı.",
+          "unknown": "Planlanan yatırım tutarı girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yatırım hibesi",
+      "kind": "hibe",
+      "calc": "rate_capped",
+      "base": "investment.amount",
+      "rate": 0.5,
+      "max": 15000000,
+      "modifiers": [
+        {
+          "label": "Kadın, genç veya kırsal yatırım yeri: %60 oran",
+          "when": {
+            "any": [
+              {
+                "fact": "company.woman_founder",
+                "operator": "is_true"
+              },
+              {
+                "fact": "company.young_founder",
+                "operator": "is_true"
+              },
+              {
+                "fact": "extra.rural_site",
+                "operator": "is_true"
+              }
+            ]
+          },
+          "addRate": 0.1,
+          "addMax": 3000000
+        }
+      ],
+      "notes": "Proje üst sınırı 30 milyon TL, aile işletmesinde 8 milyon TL, KDV dahil. Su kısıtı olan ilçelerde, tarım bölgelerinde ve üretici örgütlerinde oran %70. Yenilenebilir enerji ve otomasyona 5 puan ek."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "TAPU_KIRA"
+    }
+  ]
+}

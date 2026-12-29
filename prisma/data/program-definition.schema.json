@@ -1,0 +1,491 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string",
+      "pattern": "^[A-Z0-9-]+$"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "institution": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 10
+    },
+    "supportTypes": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "HIBE",
+          "GERI_ODEMELI",
+          "FAIZ_DESTEGI",
+          "VERGI_INDIRIMI",
+          "SGK_DESTEGI",
+          "KDV_ISTISNASI",
+          "GUMRUK_MUAFIYETI",
+          "KREDI",
+          "DIGER"
+        ]
+      }
+    },
+    "status": {
+      "default": "active",
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "archived"
+      ]
+    },
+    "officialUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "legislationRef": {
+      "type": "string"
+    },
+    "sources": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "accessedAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          }
+        },
+        "required": [
+          "title"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "verifiedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "effectiveFrom": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "effectiveTo": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "changeNote": {
+      "type": "string"
+    },
+    "calls": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "opensAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "closesAt": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "continuous": {
+            "default": false,
+            "type": "boolean"
+          },
+          "note": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "eligibility": {
+      "$ref": "#/$defs/__schema0"
+    },
+    "benefits": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 2
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "hibe",
+              "geri_odemeli",
+              "faiz_destegi",
+              "vergi",
+              "sgk",
+              "ayni_destek",
+              "diger"
+            ]
+          },
+          "calc": {
+            "type": "string",
+            "enum": [
+              "fixed",
+              "rate",
+              "rate_capped",
+              "info_only"
+            ]
+          },
+          "base": {
+            "type": "string",
+            "pattern": "^(company|investment|extra)\\.[a-z0-9_]+$"
+          },
+          "rate": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1
+          },
+          "min": {
+            "type": "number",
+            "minimum": 0
+          },
+          "max": {
+            "type": "number",
+            "minimum": 0
+          },
+          "when": {
+            "$ref": "#/$defs/__schema1"
+          },
+          "modifiers": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "when": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "addRate": {
+                  "type": "number",
+                  "minimum": -1,
+                  "maximum": 1
+                },
+                "addMax": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "label",
+                "when"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "countsInTotal": {
+            "default": true,
+            "type": "boolean"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "kind",
+          "calc"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "documents": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "code": {
+            "type": "string"
+          },
+          "mandatory": {
+            "default": true,
+            "type": "boolean"
+          },
+          "stage": {
+            "default": "basvuru",
+            "type": "string",
+            "enum": [
+              "basvuru",
+              "odeme"
+            ]
+          },
+          "when": {
+            "$ref": "#/$defs/__schema1"
+          }
+        },
+        "required": [
+          "code"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "code",
+    "slug",
+    "name",
+    "institution",
+    "summary",
+    "supportTypes",
+    "eligibility"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "group"
+        },
+        "logic": {
+          "type": "string",
+          "enum": [
+            "all",
+            "any"
+          ]
+        },
+        "severity": {
+          "default": "blocking",
+          "type": "string",
+          "enum": [
+            "blocking",
+            "fixable",
+            "scoring"
+          ]
+        },
+        "label": {
+          "type": "string"
+        },
+        "messages": {
+          "type": "object",
+          "properties": {
+            "fail": {
+              "type": "string",
+              "minLength": 3
+            },
+            "unknown": {
+              "type": "string",
+              "minLength": 3
+            }
+          },
+          "required": [
+            "fail"
+          ],
+          "additionalProperties": false
+        },
+        "ref": {
+          "type": "string"
+        },
+        "items": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "type": "string",
+                    "const": "rule"
+                  },
+                  "fact": {
+                    "type": "string",
+                    "pattern": "^(company|investment|extra)\\.[a-z0-9_]+$"
+                  },
+                  "operator": {
+                    "type": "string",
+                    "enum": [
+                      "eq",
+                      "neq",
+                      "in",
+                      "not_in",
+                      "gt",
+                      "gte",
+                      "lt",
+                      "lte",
+                      "between",
+                      "is_true",
+                      "is_false",
+                      "exists",
+                      "nace_prefix_in",
+                      "nace_prefix_not_in",
+                      "in_list",
+                      "not_in_list"
+                    ]
+                  },
+                  "value": {},
+                  "severity": {
+                    "default": "blocking",
+                    "type": "string",
+                    "enum": [
+                      "blocking",
+                      "fixable",
+                      "scoring"
+                    ]
+                  },
+                  "weight": {
+                    "default": 1,
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10
+                  },
+                  "label": {
+                    "type": "string",
+                    "minLength": 2
+                  },
+                  "messages": {
+                    "type": "object",
+                    "properties": {
+                      "fail": {
+                        "type": "string",
+                        "minLength": 3
+                      },
+                      "unknown": {
+                        "type": "string",
+                        "minLength": 3
+                      }
+                    },
+                    "required": [
+                      "fail"
+                    ],
+                    "additionalProperties": false
+                  },
+                  "hint": {
+                    "type": "string"
+                  },
+                  "ref": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "type",
+                  "fact",
+                  "operator",
+                  "label"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "$ref": "#/$defs/__schema0"
+              }
+            ]
+          }
+        }
+      },
+      "required": [
+        "type",
+        "logic",
+        "items"
+      ],
+      "additionalProperties": false
+    },
+    "__schema1": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string",
+              "pattern": "^(company|investment|extra)\\.[a-z0-9_]+$"
+            },
+            "operator": {
+              "type": "string",
+              "enum": [
+                "eq",
+                "neq",
+                "in",
+                "not_in",
+                "gt",
+                "gte",
+                "lt",
+                "lte",
+                "between",
+                "is_true",
+                "is_false",
+                "exists",
+                "nace_prefix_in",
+                "nace_prefix_not_in",
+                "in_list",
+                "not_in_list"
+              ]
+            },
+            "value": {}
+          },
+          "required": [
+            "fact",
+            "operator"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema1"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

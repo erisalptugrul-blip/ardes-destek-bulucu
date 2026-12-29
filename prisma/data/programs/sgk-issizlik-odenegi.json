@@ -1,0 +1,76 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-15921",
+  "slug": "issizlik-odenegi-alanlarin-istihdami-tesviki",
+  "name": "İşsizlik Ödeneği Alanı İşe Alma Teşviki",
+  "institution": "SGK",
+  "summary": "İşsizlik maaşı alan birini işe aldığınızda prim yükünün büyük bölümünü İşsizlik Fonu öder.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "4447 sayılı Kanun m.50",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "15921 teşviki 2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/08/31/issizlik-odenegi-alanlarin-istihdaminda-prim-tesviki-2026/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Aylık bildirgeler (MUHSGK) ilgili teşvik koduyla süresinde verilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_benefit",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Destek alan birini işe alma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Destek alan birini işe alma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Prim desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Asgari ücret üzerinden 34,5 puanlık prim Fon'dan karşılanır (2026). Süre, kişinin kalan işsizlik ödeneği süresi kadardır. Son 6 ayın ortalama çalışan sayısına ek işe alım gerekir; kişi eski işyerine dönemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

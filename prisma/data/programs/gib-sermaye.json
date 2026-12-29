@@ -1,0 +1,93 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-SERMAYE",
+  "slug": "gib-sermaye",
+  "name": "Nakit Sermaye Artırımında Faiz İndirimi",
+  "institution": "GIB",
+  "summary": "Sermayesini nakit artıran şirkete 5 yıl boyunca kurumlar vergisi matrahından indirim.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Kurumlar Vergisi Kanunu m.10/1-ı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2025 yılı oranı (PwC bülteni)",
+      "url": "https://www.pwc.com.tr/tr/Hizmetlerimiz/vergi/vergi-bultenleri/2026/nakit-sermaye-artirimi-faiz-indiriminde-oran.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Uygulama özeti (Andersen)",
+      "url": "https://tr.andersen.com/tr/images/pdf/and_08-2025-yili-nakdi-sermaye-tesvik-faiz-orani.pdf",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yoktur, yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_capital",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Nakit sermaye artırımı planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Nakit sermaye artırımı planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "K"
+        ],
+        "severity": "blocking",
+        "label": "Finans dışı faaliyet",
+        "messages": {
+          "fail": "Finans ve sigorta kuruluşları yararlanamaz.",
+          "unknown": "Finans dışı faaliyet: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Matrah indirimi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Artırılan nakit × Merkez Bankası ticari kredi faizi × %50. Para yurt dışından gelirse %75. 2025 için faiz %45,34'tü. Artırımın tescil edildiği yıl dahil 5 yıl uygulanır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

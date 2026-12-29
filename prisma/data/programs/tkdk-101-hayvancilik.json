@@ -1,0 +1,95 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TKDK-IPARD-101",
+  "slug": "tkdk-ipard-101-hayvancilik-yatirimlari",
+  "name": "TKDK Hayvancılık Yatırımı Hibesi (IPARD 101)",
+  "institution": "TKDK",
+  "summary": "Süt, kırmızı et, kanatlı ve yumurta işletmelerinin yatırımına %60 ile %70 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.tkdk.gov.tr",
+  "legislationRef": "IPARD III Programı, M1 tedbiri",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TKDK IPARD III broşürü (Mayıs 2026)",
+      "url": "https://www.tkdk.gov.tr/Content/File/Duyuru/files/Bro%c5%9f%c3%bcr%20Bas%c4%b1m-08_05_2026-(1).pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "12. çağrı duyurusu (Tarım Bakanlığı)",
+      "url": "https://www.tarimorman.gov.tr/TRGM/Duyuru/691/Ipard-Iii-Programi-Kapsaminda-12-Basvuru-Cagri-Ilani-Yayimlandi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rural_investment",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tarım veya gıda yatırımı planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Tarım veya gıda yatırımı planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A.01.4",
+          "A.01.5"
+        ],
+        "severity": "blocking",
+        "label": "Hayvancılık",
+        "messages": {
+          "fail": "Tedbir hayvansal üretim yapan işletmeler içindir.",
+          "unknown": "Hayvancılık: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yatırım hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Uygun giderin %60'ı, bazı şartlarda %70'i. Çevre ve yenilenebilir enerji giderine 10 puana kadar ek. Yatırım en az 20.000 avro. Hayvan sayısı sınırları var; örneğin 10 ile 150 süt ineği. Hayvan ve arazi alımı kapsam dışı. Başvuru sahibi 18-65 yaşında olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "TAPU_KIRA"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    }
+  ]
+}

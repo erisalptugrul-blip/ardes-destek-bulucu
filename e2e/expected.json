@@ -1,0 +1,62 @@
+{
+  "s1": {
+    "KOSGEB Girişimci Destek Programı – İş Geliştirme Desteği": {
+      "status": "ELIGIBLE",
+      "score": 100,
+      "failed": 0,
+      "missingMandatoryDocs": 5
+    },
+    "Yatırım Teşvik Belgesi – Hedef ve Öncelikli Yatırımlar (9903)": {
+      "status": "NOT_ELIGIBLE",
+      "score": 64,
+      "failed": 1,
+      "missingMandatoryDocs": 4
+    },
+    "Ticaret Bakanlığı Yurt Dışı Fuar Katılım Desteği": {
+      "status": "NOT_ELIGIBLE",
+      "score": 73,
+      "failed": 1,
+      "missingMandatoryDocs": 3
+    }
+  },
+  "s2": {
+    "KOSGEB Girişimci Destek Programı – İş Geliştirme Desteği": {
+      "status": "NOT_ELIGIBLE",
+      "score": 40,
+      "failed": 5,
+      "missingMandatoryDocs": 5
+    },
+    "Yatırım Teşvik Belgesi – Hedef ve Öncelikli Yatırımlar (9903)": {
+      "status": "ELIGIBLE",
+      "score": 100,
+      "failed": 0,
+      "missingMandatoryDocs": 4
+    },
+    "Ticaret Bakanlığı Yurt Dışı Fuar Katılım Desteği": {
+      "status": "ELIGIBLE",
+      "score": 100,
+      "failed": 0,
+      "missingMandatoryDocs": 3
+    }
+  },
+  "s3": {
+    "KOSGEB Girişimci Destek Programı – İş Geliştirme Desteği": {
+      "status": "NOT_ELIGIBLE",
+      "score": 0,
+      "failed": 8,
+      "missingMandatoryDocs": 4
+    },
+    "Yatırım Teşvik Belgesi – Hedef ve Öncelikli Yatırımlar (9903)": {
+      "status": "NOT_ELIGIBLE",
+      "score": 48,
+      "failed": 2,
+      "missingMandatoryDocs": 3
+    },
+    "Ticaret Bakanlığı Yurt Dışı Fuar Katılım Desteği": {
+      "status": "PARTIAL",
+      "score": 53,
+      "failed": 1,
+      "missingMandatoryDocs": 2
+    }
+  }
+}

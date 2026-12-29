@@ -1,0 +1,98 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "EXIM-YESIL",
+  "slug": "eximbank-yesil",
+  "name": "Eximbank Yeşil İhracat Kredisi",
+  "institution": "EXIMBANK",
+  "summary": "Karbon düzenlemesinden etkilenen ihracatçının enerji ve kaynak verimliliği yatırımına 20 milyon avroya kadar kredi.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/ibrd-yesil-ihracat-destek-kredisi",
+  "legislationRef": "Türk Eximbank ürün sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Türk Eximbank ürün sayfası",
+      "url": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/orta-uzun-vadeli-ihracat-kredileri/ibrd-yesil-ihracat-destek-kredisi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce bankadan firma limiti tahsis ettirilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.cbam_product",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kapsamdaki ürün",
+        "messages": {
+          "fail": "Sınırda karbon düzenlemesi ya da çevre dostu ürün listesindeki bir ürün ihraç edilmeli.",
+          "unknown": "Kapsamdaki ürün: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yeşil yatırım kredisi",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "Hibe değildir, geri ödenir. Firma başına en fazla 20 milyon avro. Yenilenebilir enerji, enerji, su ve ham madde verimliliği ile yeşil ulaşım yatırımları girer. Dünya Bankası kaynaklı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

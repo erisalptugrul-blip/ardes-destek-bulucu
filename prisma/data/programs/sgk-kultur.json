@@ -1,0 +1,107 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-5225",
+  "slug": "kultur-yatirimi-ve-girisimi-prim-destegi",
+  "name": "Kültür Yatırımı ve Girişimi Prim Desteği",
+  "institution": "SGK",
+  "summary": "Kültür yatırımı veya girişimi belgeli işyerlerinde işveren prim payının %25'i ile %50'si karşılanır.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "5225 sayılı Kanun m.5",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Aylık bildirgeler (MUHSGK) ilgili teşvik koduyla süresinde verilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "R.9",
+          "J.59",
+          "J.58",
+          "P.85"
+        ],
+        "severity": "blocking",
+        "label": "Kültür, sanat veya eğitim faaliyeti",
+        "messages": {
+          "fail": "Destek kültür yatırımı ve girişimi belgeli işyerlerine verilir.",
+          "unknown": "Kültür, sanat veya eğitim faaliyeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Şirket veya kooperatif",
+        "messages": {
+          "fail": "Yalnızca kurumlar vergisi mükellefi şirket ve kooperatifler yararlanır.",
+          "unknown": "Şirket veya kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.culture_certificate",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kültür yatırımı veya girişimi belgesi",
+        "messages": {
+          "fail": "Kültür ve Turizm Bakanlığından belge alınmalı.",
+          "unknown": "Kültür yatırımı veya girişimi belgesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İşveren prim payı",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Genel indirimden sonra kalan işveren payının yatırım belgesinde %50'si en fazla 3 yıl, girişim belgesinde %25'i en fazla 7 yıl karşılanır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KULTUR_BELGESI"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

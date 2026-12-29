@@ -1,0 +1,78 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-SERBEST-BOLGE",
+  "slug": "gib-serbest-bolge",
+  "name": "Serbest Bölge Üretim Kazancı İstisnası",
+  "institution": "GIB",
+  "summary": "Serbest bölgede üretip yurt dışına ya da serbest bölgelere satılan ürünün kazancı vergiden istisna.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/serbest-bolgeler",
+  "legislationRef": "3218 sayılı Serbest Bölgeler Kanunu geçici m.3",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ticaret Bakanlığı duyurusu (11.05.2026)",
+      "url": "https://ticaret.gov.tr/serbest-bolgeler/duyurular",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Tebliğ özeti (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/04/kurumlar-vergisi-genel-tebligi-seri-no-26/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yoktur, yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ],
+        "severity": "blocking",
+        "label": "İmalat sektörü",
+        "messages": {
+          "fail": "İstisna üretim yapanlara açık.",
+          "unknown": "İmalat sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.free_zone",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Serbest bölgede üretim",
+        "messages": {
+          "fail": "Üretim yerinin serbest bölgede olması gerekir.",
+          "unknown": "Serbest bölgede üretim: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kazanç istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Kazancın tamamı. 1 Ocak 2026'dan beri serbest bölge içine yapılan satış da girer; Türkiye'ye satış girmez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

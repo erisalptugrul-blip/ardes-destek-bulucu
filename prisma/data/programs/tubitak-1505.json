@@ -1,0 +1,116 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1505",
+  "slug": "tubitak-1505-universite-sanayi-is-birligi",
+  "name": "TÜBİTAK 1505 Üniversite-Sanayi İş Birliği",
+  "institution": "TUBITAK",
+  "summary": "Şirketin ihtiyacı olan Ar-Ge'yi üniversiteye yaptırmasına, KOBİ'de bütçenin %75'i kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1505-universite-sanayi-isbirligi-destek-programi",
+  "legislationRef": "TÜBİTAK 1505 Uygulama Esasları (05.03.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Güncel uygulama esasları (TÜBİTAK)",
+      "url": "https://tubitak.gov.tr/sites/default/files/2026-09/1505_77YK_05.03.2026_907659_baskanlik_oluru_islenmis.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Oran ve süre özeti (DestekPusula)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-1505/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.university_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Üniversite ortağı",
+        "messages": {
+          "fail": "Projeyi yürütecek üniversite ya da araştırma merkeziyle anlaşma gerekir.",
+          "unknown": "Üniversite ortağı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Firma ölçeği",
+        "messages": {
+          "fail": "Firma ölçeği belirlenemedi.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "KOBİ'de bütçenin %75'i",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Kalan %25'i şirket öder. Süre en fazla 24 ay. Destek üniversitenin proje hesabında kullanılır.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_true"
+      }
+    },
+    {
+      "name": "Büyük şirkette bütçenin %60'ı",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Kalan %40'ı şirket öder. Süre en fazla 24 ay.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_false"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

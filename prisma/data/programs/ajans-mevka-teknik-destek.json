@@ -1,0 +1,127 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-MEVKA",
+  "slug": "mevka-girisimcilik-teknik-destek",
+  "name": "MEVKA Girişimcilik Teknik Desteği",
+  "institution": "MEVKA",
+  "summary": "Konya ve Karaman'da 2021'den sonra kurulan teknoloji KOBİ'sine ücretsiz Ar-Ge danışmanlığı.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.mevka.org.tr/tr/destek-programlari/2026-yili-sosyal-kalkinma-ve-girisimcilik-teknik-destek-programi",
+  "legislationRef": "MEVKA 2026 Teknik Destek Başvuru Rehberi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "MEVKA program sayfası",
+      "url": "https://www.mevka.org.tr/tr/destek-programlari/2026-yili-sosyal-kalkinma-ve-girisimcilik-teknik-destek-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Şart ve tutar özeti (DestekPusula, rehbere atıfla)",
+      "url": "https://destekpusula.com.tr/destek/mevka-2026-yili-sosyal-kalkinma-ve-girisimcilik-teknik-destek-programi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 6. dönem",
+      "opensAt": "2026-11-01",
+      "closesAt": "2026-12-31",
+      "note": "KAYS üzerinden başvurulur. Son saat 17.00."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_consulting",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Danışmanlık veya analiz hizmeti",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Danışmanlık veya analiz hizmeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "42",
+          "70"
+        ],
+        "severity": "blocking",
+        "label": "Konya veya Karaman",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Konya veya Karaman: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.age_years",
+        "operator": "lte",
+        "value": 5,
+        "severity": "blocking",
+        "label": "2021'den sonra kurulmuş işletme",
+        "messages": {
+          "fail": "1 Ocak 2021'den sonra kurulmuş olmak gerekir.",
+          "unknown": "2021'den sonra kurulmuş işletme: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.72"
+        ],
+        "severity": "blocking",
+        "label": "Yazılım, bilişim veya Ar-Ge",
+        "messages": {
+          "fail": "Program teknoloji tabanlı KOBİ'lere açık.",
+          "unknown": "Yazılım, bilişim veya Ar-Ge: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ar-Ge danışmanlığı",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "250.000 TL'ye kadar danışmanlığı Ajans satın alır. Süre en fazla 6 ay. Firmaya para ödenmez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    },
+    {
+      "code": "IMZA_SIRKULERI"
+    }
+  ]
+}

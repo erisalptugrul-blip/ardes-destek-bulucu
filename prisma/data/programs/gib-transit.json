@@ -1,0 +1,88 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-TRANSIT",
+  "slug": "gib-transit",
+  "name": "Transit Ticaret Kazanç İndirimi",
+  "institution": "GIB",
+  "summary": "Malı Türkiye'ye getirmeden yurt dışında alıp satan şirketin kazancının %95'i vergiden düşer.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Kurumlar Vergisi Genel Tebliği Seri No: 26",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Tebliğ özeti (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/04/kurumlar-vergisi-genel-tebligi-seri-no-26/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yoktur, yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "G.46"
+        ],
+        "severity": "blocking",
+        "label": "Toptan ticaret",
+        "messages": {
+          "fail": "İndirim yurt dışı alım satım yapanlar içindir.",
+          "unknown": "Toptan ticaret: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.transit_trade",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışında alım satım",
+        "messages": {
+          "fail": "Malın Türkiye'ye girmeden yurt dışında satılması gerekir.",
+          "unknown": "Yurt dışında alım satım: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Matrah indirimi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Kazancın %95'i; endüstri bölgesi ve İstanbul Finans Merkezi'nde %100. Kazanç, beyanname süresine kadar Türkiye'ye getirilmeli."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

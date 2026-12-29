@@ -1,0 +1,113 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TARIM-ARGE",
+  "slug": "tarim-arge",
+  "name": "TAGEM Tarım Ar-Ge Desteği",
+  "institution": "TARIM",
+  "summary": "Tarımın öncelikli konularında Ar-Ge yapan şirkete 5 milyon TL'ye kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.tarimorman.gov.tr/TAGEM/Menu/82/Ar-Ge-Destek-Programi",
+  "legislationRef": "TAGEM Uygulama Yönergesi 2025/9",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TAGEM program sayfası",
+      "url": "https://www.tarimorman.gov.tr/TAGEM/Menu/82/Ar-Ge-Destek-Programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tarim-ve-orman-bakan-tarim-ar-ge-destek-programi-eeff51/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "22. proje çağrısı",
+      "closesAt": "2026-08-17",
+      "note": "2026 çağrısı kapandı. Yeni çağrı TAGEM duyurusuyla açılır.",
+      "opensAt": "2026-07-17"
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A",
+          "C.10",
+          "C.20",
+          "C.28.3",
+          "M.72",
+          "M.75"
+        ],
+        "severity": "blocking",
+        "label": "Tarım, gıda veya araştırma",
+        "messages": {
+          "fail": "Çağrı tarım sektörünün ihtiyaçlarına yönelik.",
+          "unknown": "Tarım, gıda veya araştırma: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.university_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Üniversite ya da araştırma ortağı",
+        "messages": {
+          "fail": "Çağrının istediği proje ortaklığı kurulmalı.",
+          "unknown": "Üniversite ya da araştırma ortağı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ar-Ge hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 5000000,
+      "notes": "Giderin %70'i, KDV hariç. Süre 36 ay. Net satış ya da banka teminatı şartı aranır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

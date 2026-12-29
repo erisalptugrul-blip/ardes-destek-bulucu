@@ -1,0 +1,123 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-TRAKYAKA",
+  "slug": "trakyaka-gida-yenilikcilik-destegi",
+  "name": "Trakya Gıda Sanayinde Yenilikçilik Desteği",
+  "institution": "TRAKYAKA",
+  "summary": "Edirne, Kırklareli ve Tekirdağ'daki gıda ve alkolsüz içecek üreticilerine TÜBİTAK MAM'dan alacakları ürün geliştirme hizmeti için 500.000 TL'ye kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.trakyaka.org.tr/",
+  "legislationRef": "TR21/27/ALT_GYK Başvuru Rehberi",
+  "effectiveFrom": "2026-11-13",
+  "changeNote": "İlk tanım: süre uzatımı dahil.",
+  "sources": [
+    {
+      "title": "Trakya Kalkınma Ajansı duyuruları (süre uzatımı, 21 Aralık 2026)",
+      "url": "https://www.trakyaka.org.tr/",
+      "accessedAt": "2026-12-29"
+    },
+    {
+      "title": "Şartlar ve tarihler (Apsis Danışmanlık, rehbere atıfla)",
+      "url": "https://www.apsisdanismanlik.com/blog/trakyaka-gida-sanayinde-yenilikcilik-destek-programi/",
+      "accessedAt": "2026-12-29"
+    }
+  ],
+  "calls": [
+    {
+      "title": "Süresi uzatılan dönem",
+      "opensAt": "2026-11-13",
+      "closesAt": "2027-01-29",
+      "note": "KAYS üzerinden 29 Ocak 2027 saat 18.00'e kadar başvurulur. İmzalı taahhütname için son gün 5 Şubat 2027."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_consulting",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Danışmanlık veya analiz hizmeti",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Danışmanlık veya analiz hizmeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "22",
+          "39",
+          "59"
+        ],
+        "severity": "blocking",
+        "label": "Edirne, Kırklareli veya Tekirdağ",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Edirne, Kırklareli veya Tekirdağ: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C.10",
+          "C.11.07"
+        ],
+        "severity": "blocking",
+        "label": "Gıda veya alkolsüz içecek üretimi",
+        "messages": {
+          "fail": "Program gıda ve alkolsüz içecek üreticilerine açık.",
+          "unknown": "Gıda veya alkolsüz içecek üretimi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "neq",
+        "value": "SAHIS",
+        "severity": "blocking",
+        "label": "Şirket ya da kooperatif",
+        "messages": {
+          "fail": "Başvuranın tüzel kişi olması gerekir; şahıs işletmesi başvuramaz.",
+          "unknown": "Şirket ya da kooperatif: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Hizmet bedeli hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 500000,
+      "notes": "Hizmet bedelinin şirketlere en fazla %50'si, kooperatif ve birliklere en fazla %85'i ödenir. Yalnızca TÜBİTAK MAM gıda merkezinden (TÜGİP) alınan etüt, analiz ve danışmanlık için geçerlidir; makine, yazılım ve hammadde karşılanmaz. Proje en fazla 9 ay sürer."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    },
+    {
+      "code": "IMZA_SIRKULERI"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    }
+  ]
+}

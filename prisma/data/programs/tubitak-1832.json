@@ -1,0 +1,125 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1832",
+  "slug": "tubitak-1832-sanayide-yesil-donusum",
+  "name": "TÜBİTAK 1832 Sanayide Yeşil Dönüşüm Çağrısı",
+  "institution": "TUBITAK",
+  "summary": "Yeşil dönüşüm Ar-Ge projelerine faizsiz destek. Proje bitince KOBİ'lerde %60'ı, büyük şirketlerde %50'si hibeye dönüşür.",
+  "supportTypes": [
+    "GERI_ODEMELI",
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr",
+  "legislationRef": "TÜBİTAK 1832 2026-3 çağrı duyurusu",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026-3 çağrı özeti (Twin Ar-Ge)",
+      "url": "https://twinarge.com.tr/haberler-ve-duyurular/tubitak-1832-sanayide-yesil-donusum-2026-3-cagrisi-acildi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Oranlar ve ön kayıt tarihi (Masen)",
+      "url": "https://www.masen.com.tr/tubitak-1832-yesil-donusum-2026-3-cagrisi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026-3 çağrısı",
+      "opensAt": "2026-11-09",
+      "closesAt": "2027-01-04",
+      "note": "Kuruluş ön kaydı 30 Aralık 2026'da bitiyor; ön kayıt yoksa proje gönderilemez."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm projesi planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm projesi planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Mikro ve küçük işletme",
+      "kind": "geri_odemeli",
+      "calc": "fixed",
+      "min": 0,
+      "max": 12800000,
+      "notes": "Proje bütçesi en fazla 16 milyon TL, destek oranı %80 (deprem bölgesinde %90). Süre en fazla 24 ay. %60'ı hibeye dönüşür.",
+      "when": {
+        "fact": "company.sme_scale",
+        "operator": "in",
+        "value": [
+          "MIKRO",
+          "KUCUK"
+        ]
+      }
+    },
+    {
+      "name": "Orta ölçekli işletme",
+      "kind": "geri_odemeli",
+      "calc": "fixed",
+      "min": 0,
+      "max": 20800000,
+      "notes": "Proje bütçesi en fazla 26 milyon TL, destek oranı %80 (deprem bölgesinde %90). Süre en fazla 24 ay. %60'ı hibeye dönüşür.",
+      "when": {
+        "fact": "company.sme_scale",
+        "operator": "in",
+        "value": [
+          "ORTA"
+        ]
+      }
+    },
+    {
+      "name": "Büyük işletme",
+      "kind": "geri_odemeli",
+      "calc": "fixed",
+      "min": 0,
+      "max": 38500000,
+      "notes": "Proje bütçesi en fazla 55 milyon TL, destek oranı %70. Süre en fazla 24 ay. %50'si hibeye dönüşür.",
+      "when": {
+        "fact": "company.sme_scale",
+        "operator": "in",
+        "value": [
+          "BUYUK"
+        ]
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

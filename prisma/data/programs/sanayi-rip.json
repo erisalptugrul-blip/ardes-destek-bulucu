@@ -1,0 +1,75 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-RIP",
+  "slug": "sanayi-rip",
+  "name": "Rekabet Öncesi İş Birliği Projeleri",
+  "institution": "SANAYI",
+  "summary": "Ortak parça ya da sistem geliştiren kuruluşların Ar-Ge projesine bütçenin yarısına kadar hibe.",
+  "supportTypes": [
+    "HIBE",
+    "VERGI_INDIRIMI",
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sanayi.gov.tr/assets/pdf/mevzuat/AGTM29797Yonetmelik.pdf",
+  "legislationRef": "5746 sayılı Kanun Uygulama ve Denetim Yönetmeliği",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Uygulama ve Denetim Yönetmeliği",
+      "url": "https://www.sanayi.gov.tr/assets/pdf/mevzuat/AGTM29797Yonetmelik.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/sanayi-ve-teknoloji-rekabet-oncesi-isbirligi-destegi-5b1ab1/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.rd_joint_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Proje ortağı",
+        "messages": {
+          "fail": "En az iki kuruluşun birlikte başvurması gerekir.",
+          "unknown": "Proje ortağı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ortak proje hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Proje bütçesinin en fazla %50'si; oranı ve üst sınırı çağrı belirler. Süre 48 ay, 6 ay uzayabilir. Ar-Ge indirimi ve prim desteğinden de yararlanılır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

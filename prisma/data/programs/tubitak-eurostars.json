@@ -1,0 +1,106 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-EUROSTARS",
+  "slug": "tubitak-eurostars-3",
+  "name": "Eurostars-3 (TÜBİTAK 1709)",
+  "institution": "TUBITAK",
+  "summary": "Yabancı ortakla yapılan Ar-Ge projesinde KOBİ'ye %75, büyük şirkete %60 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/duyuru/1709-eureka-eurostars-2026-yili-2-cagrisi-acildi",
+  "legislationRef": "TÜBİTAK 1709 Eurostars 2026-2 çağrısı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TÜBİTAK çağrı duyurusu",
+      "url": "https://tubitak.gov.tr/tr/duyuru/1709-eureka-eurostars-2026-yili-2-cagrisi-acildi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ab-eurostars-3/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026-2 çağrısı",
+      "closesAt": "2026-09-24",
+      "note": "Uluslararası başvuru 10 Eylül'de kapandı. Yılda iki çağrı açılır, 2027 takvimi teyit edilmeli."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.foreign_rd_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı Ar-Ge ortağı",
+        "messages": {
+          "fail": "En az bir başka Eurostars ülkesinden ortak gerekir.",
+          "unknown": "Yurt dışı Ar-Ge ortağı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En az 1 sigortalı",
+        "messages": {
+          "fail": "İşyerinde en az 1 sigortalı çalışmalı.",
+          "unknown": "En az 1 sigortalı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Uluslararası Ar-Ge hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Türkiye'den tek başvuranda en fazla 600 bin avro. KOBİ'de giderin %75'i, büyük şirkette %60'ı. Projeyi bir KOBİ yönetmeli. Süre 36 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

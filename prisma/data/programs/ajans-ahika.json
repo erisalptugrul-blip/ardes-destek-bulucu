@@ -1,0 +1,135 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-AHIKA",
+  "slug": "ajans-ahika",
+  "name": "AHİKA Tarımsal Üretimde Kapasite Geliştirme",
+  "institution": "AHIKA",
+  "summary": "Tarım ve kadın kooperatiflerine 150 bin TL'ye kadar eğitim ve danışmanlık.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.ahika.gov.tr/destekler/ahika-acik-destek-programlari/2026-yili-tarimsal-uretimde-kapasite-gelistirme-teknik-destek-programi/",
+  "legislationRef": "2026 başvuru rehberi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ajans duyurusu",
+      "url": "https://www.ahika.gov.tr/destekler/ahika-acik-destek-programlari/2026-yili-tarimsal-uretimde-kapasite-gelistirme-teknik-destek-programi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ahika-2026-yili-tarimsal-uretimde-kapasite-gelistirme-teknik-destek-pr/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 Kasım-Aralık dönemi",
+      "closesAt": "2026-12-31",
+      "note": "KAYS başvurusu saat 17.00'de kapanır. Bütçe biterse erken kapanabilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "KOOPERATIF",
+        "severity": "blocking",
+        "label": "Kooperatif",
+        "messages": {
+          "fail": "Program kooperatiflere açık.",
+          "unknown": "Kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "71",
+          "68",
+          "51",
+          "50",
+          "40"
+        ],
+        "severity": "blocking",
+        "label": "Kırıkkale, Aksaray, Niğde, Nevşehir veya Kırşehir",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Kırıkkale, Aksaray, Niğde, Nevşehir veya Kırşehir: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Tarım ya da kadın kooperatifi",
+        "messages": {
+          "fail": "Program tarım ve kadın kooperatiflerine açık.",
+          "unknown": "Kooperatifin türü girilmemiş."
+        },
+        "items": [
+          {
+            "type": "rule",
+            "fact": "company.nace",
+            "operator": "nace_prefix_in",
+            "value": [
+              "A"
+            ],
+            "severity": "blocking",
+            "label": "Tarım kooperatifi",
+            "messages": {
+              "fail": "Değil.",
+              "unknown": "Tarım kooperatifi: bilgi girilmemiş."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "extra.women_coop",
+            "operator": "is_true",
+            "severity": "blocking",
+            "label": "Kadın kooperatifi",
+            "messages": {
+              "fail": "Ortakların çoğunluğu kadın olmalı.",
+              "unknown": "Kadın kooperatifi: bilgi girilmemiş."
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Eğitim ve danışmanlık",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "En fazla 150 bin TL'lik hizmeti ajans satın alır, para ödenmez. Süre 6 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    }
+  ]
+}

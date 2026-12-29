@@ -1,0 +1,84 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-SERBEST-BOLGE-UCRET",
+  "slug": "gib-serbest-bolge-ucret",
+  "name": "Serbest Bölge Ücret Vergisi Desteği",
+  "institution": "GIB",
+  "summary": "Ürettiğinin %85'ini yurt dışına satan serbest bölge üreticisi, çalışanların gelir vergisini ödemez.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/serbest-bolgeler",
+  "legislationRef": "3218 sayılı Serbest Bölgeler Kanunu geçici m.3",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026 uygulaması (Vergi Merkezi)",
+      "url": "https://vergimerkezi.com.tr/serbest-bolge-personel-gelir-vergisi-stopaji-tesviki-2026.md",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Vergi dairesine bildirim ve YMM raporu gerekir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ],
+        "severity": "blocking",
+        "label": "İmalat sektörü",
+        "messages": {
+          "fail": "İstisna üretim yapanlara açık.",
+          "unknown": "İmalat sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.free_zone",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Serbest bölgede üretim",
+        "messages": {
+          "fail": "Üretim yerinin serbest bölgede olması gerekir.",
+          "unknown": "Serbest bölgede üretim: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.free_zone_export85",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "%85 ihracat oranı",
+        "messages": {
+          "fail": "Üretimin FOB bedelinin en az %85'i yurt dışına satılmalı.",
+          "unknown": "%85 ihracat oranı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ücret gelir vergisi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Çalışanların ücretinden hesaplanan gelir vergisinin tamamı silinir, ücret sınırı yok."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

@@ -1,0 +1,77 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-6111",
+  "slug": "sgk-genc-kadin-mesleki-belgeli-istihdam-tesviki",
+  "name": "Kadın, Genç ve Mesleki Belgeli İstihdam Teşviki",
+  "institution": "SGK",
+  "summary": "Yeni işe alınan kadın, genç veya mesleki belgeli çalışanların işveren SGK primi 6 ile 54 ay arasında fondan karşılanır.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "4447 sayılı Kanun geçici m.10 (7599 sayılı Kanunla uzatıldı)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İşe alım süresi 31 Aralık 2028 sonuna uzatıldı.",
+  "sources": [
+    {
+      "title": "SGK Sigorta Primi Teşvikleri 2026",
+      "url": "https://sgk.gov.tr/Download/DownloadFile?d=de85036d-ef64-49f1-834c-916a79f1a923&f=c94c643d-2190-4d85-9b14-a8c7c5d241e8.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Sürenin 2028 sonuna uzatılması (Endeks24)",
+      "url": "https://www.endeks24.com/kadin-ve-genc-istihdam-tesviki-2028-e-uzadi-220-5-milyar-lira-ayrildi",
+      "accessedAt": "2026-12-29"
+    }
+  ],
+  "calls": [
+    {
+      "title": "İşe alım süresi",
+      "closesAt": "2028-12-31",
+      "note": "İşe alımın 31 Aralık 2028'e kadar yapılması gerekir. Süre 7599 sayılı Kanunla uzatıldı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_youth_women",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kadın, genç veya mesleki belgeli işe alım planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kadın, genç veya mesleki belgeli işe alım planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İşveren SGK priminin tamamı",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Süre kişinin yaşına, cinsiyetine ve belgesine göre 6 ile 54 ay. Çalışan 18 yaşını doldurmuş ve son 6 aydır işsiz olmalı; işe alım, son 6 ayın ortalama çalışan sayısına ek olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

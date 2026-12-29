@@ -1,0 +1,256 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-GDP-IG",
+  "slug": "kosgeb-girisimci-destek-programi-is-gelistirme",
+  "name": "KOSGEB Girişimci Destek Programı – İş Geliştirme Desteği",
+  "institution": "KOSGEB",
+  "summary": "Kuruluşunun ilk 3 yılındaki imalat ve bilişim işletmelerine %80 oranında, faizsiz ve geri ödemeli proje desteği. Kadın ve genç girişimcilere alternatif olarak faiz/kâr payı desteği.",
+  "supportTypes": [
+    "GERI_ODEMELI",
+    "FAIZ_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr",
+  "legislationRef": "KOSGEB Girişimci Destek Programı Yönergesi (Rev.15)",
+  "effectiveFrom": "2026-10-05",
+  "changeNote": "Rev.15: İş Geliştirme üst limiti 1.500.000 TL'den 2.250.000 TL'ye, öncelikli gruplar için ilave 150.000 TL'den 250.000 TL'ye çıkarıldı; proje süresi 24 ay.",
+  "sources": [
+    {
+      "title": "KOSGEB Girişimci Destek Programı Yönergesi (Rev.14) – m.4, m.5",
+      "url": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.07.13/Giri%C5%9Fimci_Destek_Program%C4%B1_Y%C3%B6nergesi__(14).pdf",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "title": "Rev.15 değişiklik özeti (Mükellef)",
+      "url": "https://mukellef.co/blog/kosgeb-girisimci-destek-programi-yenilendi/",
+      "accessedAt": "2026-12-21"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 yılı 3. dönem",
+      "opensAt": "2026-10-12",
+      "closesAt": "2026-10-31",
+      "note": "KOSGEB 2027 başvuru takvimini henüz açıklamadı. 2026'nın ilk dönemi ocak ayındaydı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "weight": 2,
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "İşletme beyanına göre işletme KOBİ tanımı dışında.",
+          "unknown": "KOBİ statüsü belirlenemedi — çalışan sayısı ile ciro veya bilanço bilgisini girin."
+        },
+        "ref": "Yönerge m.5/3"
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C",
+          "J.61",
+          "J.62",
+          "J.63",
+          "M.72"
+        ],
+        "severity": "blocking",
+        "weight": 2,
+        "label": "Desteklenen sektör",
+        "messages": {
+          "fail": "Ana faaliyet kodu desteklenen sektörlerde değil: imalat (C), telekomünikasyon (61), bilgisayar programlama (62), bilgi hizmetleri (63) veya Ar-Ge (72).",
+          "unknown": "NACE kodu girilmemiş."
+        },
+        "ref": "Yönerge m.5/7"
+      },
+      {
+        "type": "rule",
+        "fact": "company.age_years",
+        "operator": "lte",
+        "value": 3,
+        "severity": "blocking",
+        "label": "Kuruluştan itibaren en fazla 3 yıl",
+        "messages": {
+          "fail": "İş Geliştirme Desteğine kuruluş tarihinden itibaren 3 yıl içinde başvurulabilir.",
+          "unknown": "Kuruluş tarihi girilmemiş."
+        },
+        "hint": "Teknogirişim sertifikası olan işletmeler bu şarttan muaftır.",
+        "ref": "Yönerge m.5/6"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.founder_share_pct",
+        "operator": "gte",
+        "value": 50,
+        "severity": "blocking",
+        "label": "Girişimcinin payı en az %50",
+        "messages": {
+          "fail": "Girişimcinin işletmedeki ortaklık payı %50'nin altında.",
+          "unknown": "Girişimcinin ortaklık payı girilmemiş."
+        },
+        "ref": "Yönerge m.5/5"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_gdp_used",
+        "operator": "is_false",
+        "severity": "blocking",
+        "label": "Programdan daha önce yararlanılmamış",
+        "messages": {
+          "fail": "İş Geliştirme ve Faiz/Kâr Payı desteğinden bir işletme yalnızca bir kez yararlanabilir.",
+          "unknown": "Daha önce bu desteğin kullanılıp kullanılmadığı belirtilmemiş."
+        },
+        "ref": "Yönerge m.5/14"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.advanced_entrepreneur_training",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "İleri girişimcilik eğitimi",
+        "messages": {
+          "fail": "Başvurudan önce ileri girişimcilik eğitimi tamamlanmış olmalı.",
+          "unknown": "İleri girişimcilik eğitimi durumu belirtilmemiş."
+        },
+        "hint": "KOSGEB'in ileri girişimci eğitimine katılıp katılım belgesini alın.",
+        "ref": "Yönerge m.5/4"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.founder_sole_representative",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Girişimci işletmenin tek yetkilisi",
+        "messages": {
+          "fail": "Girişimci işletmeyi temsile tek başına yetkili olmalı.",
+          "unknown": "Girişimcinin tek yetkili olup olmadığı belirtilmemiş."
+        },
+        "hint": "Gerekirse imza yetkisi düzenlemesini güncelleyin.",
+        "ref": "Yönerge m.5/11"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve işletme beyanı güncel olmalı.",
+          "unknown": "KOSGEB kayıt durumu belirtilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin.",
+        "ref": "Yönerge m.5/2"
+      },
+      {
+        "type": "rule",
+        "fact": "company.woman_founder",
+        "operator": "is_true",
+        "severity": "scoring",
+        "label": "Kadın girişimci (öncelikli grup)"
+      },
+      {
+        "type": "rule",
+        "fact": "company.young_founder",
+        "operator": "is_true",
+        "severity": "scoring",
+        "label": "Genç girişimci, 35 yaş altı (öncelikli grup)"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İş Geliştirme Desteği",
+      "kind": "geri_odemeli",
+      "calc": "rate_capped",
+      "base": "investment.amount",
+      "rate": 0.8,
+      "max": 2250000,
+      "modifiers": [
+        {
+          "label": "Kadın / genç / engelli / gazi / şehit yakını girişimci: üst limite +250.000 TL",
+          "when": {
+            "any": [
+              {
+                "fact": "company.woman_founder",
+                "operator": "is_true"
+              },
+              {
+                "fact": "company.young_founder",
+                "operator": "is_true"
+              },
+              {
+                "fact": "extra.disabled_or_veteran_founder",
+                "operator": "is_true"
+              }
+            ]
+          },
+          "addMax": 250000
+        }
+      ],
+      "notes": "Faizsiz, geri ödemeli. 24 ay proje süresi + 12 ay ödemesiz dönem, ardından 4 eşit taksit. Baz tutar: proje bütçesi."
+    },
+    {
+      "name": "İş Geliştirme Faiz/Kâr Payı Desteği (alternatif)",
+      "kind": "faiz_destegi",
+      "calc": "info_only",
+      "when": {
+        "any": [
+          {
+            "fact": "company.woman_founder",
+            "operator": "is_true"
+          },
+          {
+            "fact": "company.young_founder",
+            "operator": "is_true"
+          }
+        ]
+      },
+      "countsInTotal": false,
+      "notes": "İş Geliştirme Desteği yerine seçilebilir: 1.000.000 TL'ye kadar işletme kredisinin faiz/kâr payının %50'si, en fazla 36 ay vade. Jüri puanı en az 50 olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "ILERI_GIRISIMCI_EGITIM_BELGESI"
+    },
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI",
+      "when": {
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ]
+      }
+    },
+    {
+      "code": "SGK_BORCU_YOK",
+      "stage": "odeme",
+      "mandatory": false
+    },
+    {
+      "code": "VERGI_BORCU_YOK",
+      "stage": "odeme",
+      "mandatory": false
+    }
+  ]
+}

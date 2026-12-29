@@ -1,0 +1,79 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1602",
+  "slug": "tubitak-1602-uluslararasi-patent",
+  "name": "TÜBİTAK 1602 Uluslararası Patent Desteği",
+  "institution": "TUBITAK",
+  "summary": "Uluslararası patent başvurusu ve inceleme raporu desteği, tescilde patent başına 55 bin TL ödül.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1602-tubitak-patent-destek-programi",
+  "legislationRef": "TÜBİTAK 1602 Uygulama Esasları",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Tutar ve şart özeti (DestekPusula, TÜBİTAK'a atıfla)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-1602/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_patent",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Uluslararası patent planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Uluslararası patent planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Firma ölçeği",
+        "messages": {
+          "fail": "Firma ölçeği belirlenemedi.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İnceleme raporu desteği",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 240000,
+      "notes": "Avrupa, ABD, Japonya, Kore ve Çin patent ofislerindeki raporların toplam üst sınırı. TÜRKPATENT üzerinden yapılan uluslararası başvurunun ücreti ayrıca desteklenir."
+    },
+    {
+      "name": "Tescil ödülü",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 55000,
+      "notes": "Patent başına. Şirketlerde yalnızca KOBİ'ler alır.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_true"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "PATENT_BELGELERI"
+    }
+  ]
+}

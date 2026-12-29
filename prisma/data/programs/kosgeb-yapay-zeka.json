@@ -1,0 +1,105 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-YZ",
+  "slug": "kosgeb-yapay-zeka-kredisi",
+  "name": "KOSGEB Yapay Zekâ Kredisi",
+  "institution": "KOSGEB",
+  "summary": "Teknogirişim rozetli KOBİ'lere yapay zekâ hizmeti almak için 5 milyon TL'ye kadar faizsiz kredi.",
+  "supportTypes": [
+    "GERI_ODEMELI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9414/yapay-zek-kredisi",
+  "legislationRef": "KOSGEB Yapay Zekâ Kredisi Yönergesi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB program sayfası",
+      "url": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9414/yapay-zek-kredisi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Vade ve başvuru dönemi (Müşavirler Kulübü)",
+      "url": "https://musavirlerkulubu.com.tr/makale/kosgeb-2026-yapay-zeka-kredi-programi-kobi-ve-mali-musavir-basvuru-rehberi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 başvuruları",
+      "opensAt": "2026-07-09",
+      "closesAt": "2026-12-31",
+      "note": "GO Dijital Cüzdan hesabı ve teminat mektubu gerekir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_ai",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yapay zekâ hizmeti planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yapay zekâ hizmeti planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.teknogirisim_badge",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Teknogirişim rozeti",
+        "messages": {
+          "fail": "Başvuru günü geçerli teknogirişim rozeti gerekir.",
+          "unknown": "Teknogirişim rozeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Faizsiz kredi",
+      "kind": "geri_odemeli",
+      "calc": "fixed",
+      "min": 500000,
+      "max": 5000000,
+      "notes": "Faiz ve komisyon yok. İlk 12 ay ödemesiz, toplam 24 ay vade. Yalnızca KOSGEB'in anlaştığı veri merkezlerinden alınan yapay zekâ hizmetlerinde kullanılır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNOGIRISIM_ROZETI"
+    },
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    }
+  ]
+}

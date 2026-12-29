@@ -1,0 +1,84 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TARIM-BIYOLOJIK",
+  "slug": "tarim-biyolojik",
+  "name": "Biyolojik ve Biyoteknik Mücadele Desteği",
+  "institution": "TARIM",
+  "summary": "İlaç yerine biyolojik ürün, feromon ya da tuzak kullanan çiftçiye dekar başına ödeme.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://denizli.tarimorman.gov.tr/Duyuru/550/2026-Biyolojik-Veveya-Biyoteknik-Mucadele-Destegi-Web-Aski-Duyurusu",
+  "legislationRef": "2024/39 sayılı Tebliğ; 31.10.2026 tarihli Resmî Gazete",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İl Müdürlüğü duyurusu",
+      "url": "https://denizli.tarimorman.gov.tr/Duyuru/550/2026-Biyolojik-Veveya-Biyoteknik-Mucadele-Destegi-Web-Aski-Duyurusu",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tarim-ve-orman-bakan-biyolojik-ve-biyoteknik-mucadele-destegi-ee86a6/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru il ya da ilçe tarım müdürlüğüne yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A.01.1",
+          "A.01.2",
+          "A.01.3",
+          "A.01.5"
+        ],
+        "severity": "blocking",
+        "label": "Bitkisel üretim",
+        "messages": {
+          "fail": "Destek bitkisel üretim yapanlara açık.",
+          "unknown": "Bitkisel üretim: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.bio_control",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Biyolojik mücadele",
+        "messages": {
+          "fail": "Biyolojik ya da biyoteknik mücadele yapılması gerekir.",
+          "unknown": "Biyolojik mücadele: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Dekar başına ödeme",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "2026 paket tutarı serada 5.505, açık alanda 1.835 TL/dekar. Ürüne ve yönteme göre değişir, fatura bedelini geçemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "CKS_BELGESI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

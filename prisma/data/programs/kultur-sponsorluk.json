@@ -1,0 +1,70 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KULTUR-SPONSOR",
+  "slug": "kulturel-sponsorluk-vergi-indirimi",
+  "name": "Kültürel Sponsorlukta Vergi İndirimi",
+  "institution": "KULTUR",
+  "summary": "Bakanlıkça uygun görülen kültür ve sanat etkinliğine yaptığınız harcamanın tamamı vergi matrahından düşer.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.ktb.gov.tr",
+  "legislationRef": "KVK m.10/1-d, GVK m.89/1-7",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Sponsorluk özeti (DestekPusula, Bakanlığa atıfla)",
+      "url": "https://destekpusula.com.tr/destek/kultur-ve-turizm-bak-sponsorluk-destegi-08d93d/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Etkinliğin Bakanlıkça desteklenmesi uygun görülmüş olmalı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_sponsorship",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Sponsorluk planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Sponsorluk planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Vergi mükellefi işletme",
+        "messages": {
+          "fail": "Hukuki yapı girilmeli.",
+          "unknown": "Vergi mükellefi işletme: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Harcamanın %100'ü",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Tutar, beyan edilen kazançtan indirilir. Kazanç yoksa indirim yapılamaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

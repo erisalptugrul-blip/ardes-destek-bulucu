@@ -1,0 +1,86 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "CEVRE-ATIKSU",
+  "slug": "cevre-atiksu",
+  "name": "Atıksu Arıtma Tesisi Enerji Teşviki",
+  "institution": "CEVRE",
+  "summary": "Arıtma tesisinde kullanılan elektriğin bir bölümü Bakanlıkça geri ödenir.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231111-3.htm",
+  "legislationRef": "Atıksu Arıtma Tesisi Enerji Teşviki Yönetmeliği (11.11.2023)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Yönetmelik",
+      "url": "https://www.resmigazete.gov.tr/eskiler/2023/11/20231111-3.htm",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/cevre-sehircilik-ve-atik-su-aritma-tesisi-enerji-tesviki-9108af/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önceki yılın elektriği için yıllık başvuru en geç nisan sonunda yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C",
+          "E",
+          "I.55"
+        ],
+        "severity": "blocking",
+        "label": "Sanayi veya konaklama tesisi",
+        "messages": {
+          "fail": "Teşvik arıtma tesisi işleten işletmeler içindir.",
+          "unknown": "Sanayi veya konaklama tesisi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.wastewater_plant",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Çevre izinli arıtma tesisi",
+        "messages": {
+          "fail": "Çevre izinli ve elektriği ayrı ölçülen arıtma tesisi gerekir.",
+          "unknown": "Çevre izinli arıtma tesisi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Elektrik iadesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Kanundaki üst sınır elektrik giderinin %50'si, suyu yeniden kullanan tesiste %100. Uygulanan oranı Cumhurbaşkanı kararı belirler. Geri ödeme belgesi 5 yıl geçerli."
+    }
+  ],
+  "documents": [
+    {
+      "code": "HARCAMA_BELGELERI"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    }
+  ]
+}

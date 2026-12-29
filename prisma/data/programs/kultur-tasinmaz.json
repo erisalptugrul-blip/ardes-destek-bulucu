@@ -1,0 +1,59 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KULTUR-TASINMAZ",
+  "slug": "kultur-tasinmaz",
+  "name": "Tescilli Yapı Proje ve Onarım Yardımı",
+  "institution": "KULTUR",
+  "summary": "Sahibi olduğunuz tescilli tarihi yapının projesi ve onarımı için geri ödemesiz yardım.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://kvmgm.ktb.gov.tr/TR-106721/tasinmaz-kultur-varliklarinin-onarimina-yardim-faaliyetleri.html",
+  "legislationRef": "Taşınmaz Kültür Varlıklarına Yardım Yönetmeliği (27.05.2015)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Kültür Varlıkları ve Müzeler Genel Müdürlüğü",
+      "url": "https://kvmgm.ktb.gov.tr/TR-106721/tasinmaz-kultur-varliklarinin-onarimina-yardim-faaliyetleri.html",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/kultur-ve-turizm-bak-kultur-varligi-olarak-tescilli-tasinmazlara-proje-5719ab/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_heritage",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tescilli bina onarımı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Tescilli bina onarımı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Proje ve uygulama yardımı",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Üst sınır resmî sayfada yazmıyor, İl Kültür ve Turizm Müdürlüğünden öğrenilmeli. Yapının sahibi olmak ve koruma kurulu onayı gerekir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TAPU_KIRA"
+    }
+  ]
+}

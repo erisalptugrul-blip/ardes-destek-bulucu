@@ -1,0 +1,75 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-IHRACAT",
+  "slug": "ihracat-kazancina-kurumlar-vergisi-indirimi",
+  "name": "İhracat Kazancına Vergi İndirimi",
+  "institution": "GIB",
+  "summary": "İhracattan kazanan şirketlerin bu kazancına kurumlar vergisi 5 puan indirimli uygulanır.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Kurumlar Vergisi Kanunu m.32/7",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İhracat kazançlarında indirimli oran (Ekonomist)",
+      "url": "https://www.ekonomist.com.tr/haberler/ihracat-kazanclarinda-indirimli-kurumlar-vergisi-81176",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yok; yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Şirket veya kooperatif",
+        "messages": {
+          "fail": "Yalnızca kurumlar vergisi mükellefi şirket ve kooperatifler yararlanır.",
+          "unknown": "Şirket veya kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kurumlar vergisi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Yalnızca ihracat kazancına 5 puan indirim. Mal ve hizmet ihracatını kapsar. İmalatçıların kendi ürettiği ürünlerde 2027'den itibaren %12,5 oranı uygulanır; aynı kazanca iki indirim birden uygulanmaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    }
+  ]
+}

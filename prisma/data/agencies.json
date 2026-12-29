@@ -1,0 +1,30 @@
+{
+  "agencies": [
+    { "name": "İstanbul Kalkınma Ajansı (İSTKA)", "provinces": ["İstanbul"] },
+    { "name": "Trakya Kalkınma Ajansı (TRAKYAKA)", "provinces": ["Tekirdağ", "Edirne", "Kırklareli"] },
+    { "name": "Güney Marmara Kalkınma Ajansı (GMKA)", "provinces": ["Balıkesir", "Çanakkale"] },
+    { "name": "İzmir Kalkınma Ajansı (İZKA)", "provinces": ["İzmir"] },
+    { "name": "Güney Ege Kalkınma Ajansı (GEKA)", "provinces": ["Aydın", "Denizli", "Muğla"] },
+    { "name": "Zafer Kalkınma Ajansı", "provinces": ["Afyonkarahisar", "Kütahya", "Manisa", "Uşak"] },
+    { "name": "Bursa Eskişehir Bilecik Kalkınma Ajansı (BEBKA)", "provinces": ["Bursa", "Eskişehir", "Bilecik"] },
+    { "name": "Doğu Marmara Kalkınma Ajansı (MARKA)", "provinces": ["Kocaeli", "Sakarya", "Düzce", "Bolu", "Yalova"] },
+    { "name": "Ankara Kalkınma Ajansı (ANKARAKA)", "provinces": ["Ankara"] },
+    { "name": "Mevlana Kalkınma Ajansı (MEVKA)", "provinces": ["Konya", "Karaman"] },
+    { "name": "Batı Akdeniz Kalkınma Ajansı (BAKA)", "provinces": ["Antalya", "Isparta", "Burdur"] },
+    { "name": "Çukurova Kalkınma Ajansı (ÇKA)", "provinces": ["Adana", "Mersin"] },
+    { "name": "Doğu Akdeniz Kalkınma Ajansı (DOĞAKA)", "provinces": ["Hatay", "Kahramanmaraş", "Osmaniye"] },
+    { "name": "Ahiler Kalkınma Ajansı (AHİKA)", "provinces": ["Kırıkkale", "Aksaray", "Niğde", "Nevşehir", "Kırşehir"] },
+    { "name": "Orta Anadolu Kalkınma Ajansı (ORAN)", "provinces": ["Kayseri", "Sivas", "Yozgat"] },
+    { "name": "Batı Karadeniz Kalkınma Ajansı (BAKKA)", "provinces": ["Zonguldak", "Karabük", "Bartın"] },
+    { "name": "Kuzey Anadolu Kalkınma Ajansı (KUZKA)", "provinces": ["Kastamonu", "Çankırı", "Sinop"] },
+    { "name": "Orta Karadeniz Kalkınma Ajansı (OKA)", "provinces": ["Samsun", "Tokat", "Çorum", "Amasya"] },
+    { "name": "Doğu Karadeniz Kalkınma Ajansı (DOKA)", "provinces": ["Trabzon", "Ordu", "Giresun", "Rize", "Artvin", "Gümüşhane"] },
+    { "name": "Kuzeydoğu Anadolu Kalkınma Ajansı (KUDAKA)", "provinces": ["Erzurum", "Erzincan", "Bayburt"] },
+    { "name": "Serhat Kalkınma Ajansı (SERKA)", "provinces": ["Ağrı", "Kars", "Iğdır", "Ardahan"] },
+    { "name": "Fırat Kalkınma Ajansı (FKA)", "provinces": ["Malatya", "Elazığ", "Bingöl", "Tunceli"] },
+    { "name": "Doğu Anadolu Kalkınma Ajansı (DAKA)", "provinces": ["Van", "Muş", "Bitlis", "Hakkâri"] },
+    { "name": "İpekyolu Kalkınma Ajansı (İKA)", "provinces": ["Gaziantep", "Adıyaman", "Kilis"] },
+    { "name": "Karacadağ Kalkınma Ajansı", "provinces": ["Diyarbakır", "Şanlıurfa"] },
+    { "name": "Dicle Kalkınma Ajansı (DİKA)", "provinces": ["Mardin", "Batman", "Şırnak", "Siirt"] }
+  ]
+}

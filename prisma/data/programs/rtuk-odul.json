@@ -1,0 +1,68 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "RTUK-ODUL",
+  "slug": "rtuk-odul",
+  "name": "Aile ve Çocuk Dostu Yapım Ödülleri",
+  "institution": "RTUK",
+  "summary": "Aile ve çocuk dostu yapım yayımlayan lisanslı yayıncılara toplam 25 milyon TL ödül.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.rtuk.gov.tr/aile-ve-cocuk-dostu-yapim-ve-dizi-tesvik-odulleri-2026-yili-duyurusu/5241",
+  "legislationRef": "RTÜK 2026 yılı duyurusu",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "RTÜK duyurusu",
+      "url": "https://www.rtuk.gov.tr/aile-ve-cocuk-dostu-yapim-ve-dizi-tesvik-odulleri-2026-yili-duyurusu/5241",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/kultur-ve-turizm-bak-aile-ve-cocuk-dostu-yapim-ve-dizilerin-tesvik-edil-59d004/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 ödülleri",
+      "closesAt": "2026-12-31",
+      "note": "Başvuru RTÜK platformundan yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.60"
+        ],
+        "severity": "blocking",
+        "label": "Yayıncı kuruluş",
+        "messages": {
+          "fail": "Ödüle yayın lisansı olan kuruluşlar başvurabilir.",
+          "unknown": "Yayıncı kuruluş: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Teşvik ödülü",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "On kategorinin toplam bütçesi 25 milyon TL. Başvuru başına tutar açıklanmadı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

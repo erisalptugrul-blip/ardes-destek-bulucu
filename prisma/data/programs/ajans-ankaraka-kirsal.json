@@ -1,0 +1,111 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-ANKARAKA",
+  "slug": "ankaraka-kirsal-isletmeler-teknik-destek",
+  "name": "Ankara Kırsal İşletmeler Teknik Desteği",
+  "institution": "ANKARAKA",
+  "summary": "Ankara'nın çevre ilçelerindeki çiftçi ve gıda işletmesine 500 bin TL'ye kadar ücretsiz danışmanlık ve pilot uygulama.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://ankaraka.org.tr/2026-yili-kirsal-isletmeler-teknik-destek-programi-0",
+  "legislationRef": "ANKARAKA 2026 Teknik Destek Başvuru Rehberi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ankara Kalkınma Ajansı program sayfası",
+      "url": "https://ankaraka.org.tr/2026-yili-kirsal-isletmeler-teknik-destek-programi-0",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 Kasım-Aralık dönemi",
+      "opensAt": "2026-11-01",
+      "closesAt": "2026-12-31",
+      "note": "KAYS üzerinden başvurulur. Yalnızca eğitim içeren başvuru kabul edilmez."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_consulting",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Danışmanlık veya analiz hizmeti",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Danışmanlık veya analiz hizmeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "06"
+        ],
+        "severity": "blocking",
+        "label": "Ankara",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Ankara: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A",
+          "C.10",
+          "C.11"
+        ],
+        "severity": "blocking",
+        "label": "Tarım veya gıda işletmesi",
+        "messages": {
+          "fail": "Program tarım ve gıda işletmelerine açık.",
+          "unknown": "Tarım veya gıda işletmesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.ankara_outer_district",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Çevre ilçede işyeri",
+        "messages": {
+          "fail": "İşyeri Ankara'nın çevre ilçelerinden birinde olmalı.",
+          "unknown": "Çevre ilçede işyeri: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Danışmanlık ve pilot uygulama",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "500.000 TL'ye kadar hizmeti Ajans satın alır (KDV dahil). Danışmanlık, veri analizi, test ve pilot uygulama girer. Firmaya para ödenmez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "CKS_BELGESI"
+    },
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    },
+    {
+      "code": "IMZA_SIRKULERI"
+    }
+  ]
+}

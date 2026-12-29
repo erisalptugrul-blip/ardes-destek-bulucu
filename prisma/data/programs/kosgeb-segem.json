@@ -1,0 +1,107 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-SEGEM",
+  "slug": "kosgeb-segem",
+  "name": "KOSGEB Sektörel Gelişim Merkezi (SEGEM)",
+  "institution": "KOSGEB",
+  "summary": "KOBİ'lere danışmanlık veren büyük danışmanlık şirketine yılda 6,5 milyon TL'ye kadar destek.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+  "legislationRef": "KOSGEB SEGEM Destek Programı Yönergesi (14.10.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB program sayfası",
+      "url": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9327/sektorel-gelisim-merkezi-segem-destek-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/kosgeb-segem/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce ön başvuru yapılır, uygun bulunursa destek başvurusuna geçilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "M.70.2"
+        ],
+        "severity": "blocking",
+        "label": "Yönetim danışmanlığı",
+        "messages": {
+          "fail": "Program danışmanlık şirketlerine açık.",
+          "unknown": "Yönetim danışmanlığı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "ANONIM",
+        "severity": "blocking",
+        "label": "Anonim şirket",
+        "messages": {
+          "fail": "Yalnızca anonim şirketler başvurabilir.",
+          "unknown": "Anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 30,
+        "severity": "blocking",
+        "label": "En az 30 sigortalı",
+        "messages": {
+          "fail": "İşyerinde en az 30 sigortalı çalışmalı.",
+          "unknown": "En az 30 sigortalı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.five_regions",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Beş bölgede faaliyet ve 30 uzman",
+        "messages": {
+          "fail": "En az beş Düzey-1 bölgede faaliyet ve 30 nitelikli çalışan gerekir.",
+          "unknown": "Beş bölgede faaliyet ve 30 uzman: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yıllık merkez desteği",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 6506000,
+      "notes": "Giderin tamamı, 10 yıla kadar. Üst limit her yıl güncellenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

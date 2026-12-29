@@ -1,0 +1,89 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "EXIM-E-IHRACAT",
+  "slug": "eximbank-e-ihracat",
+  "name": "Eximbank E-İhracat Destek Kredisi",
+  "institution": "EXIMBANK",
+  "summary": "İnternetten yurt dışına satış yapan firmaya İGE kefaletiyle 500 bin TL'ye kadar kredi.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/e-ihracat-destek-kredisi",
+  "legislationRef": "Türk Eximbank ürün sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Türk Eximbank ürün sayfası",
+      "url": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/kisa-vadeli-ihracat-kredileri/e-ihracat-destek-kredisi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce bankadan firma limiti tahsis ettirilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.need_ecommerce_export",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "E-ihracat planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "E-ihracat planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kredi üst sınırı",
+      "kind": "diger",
+      "calc": "fixed",
+      "min": 0,
+      "max": 500000,
+      "notes": "Hibe değildir, geri ödenir. Vade en fazla 12 ay. İGE kefaleti gerekir. Eximbank'ta kullanılan limiti olan firmalar yararlanamaz. İhracatçı birliği üyeliği aranmaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

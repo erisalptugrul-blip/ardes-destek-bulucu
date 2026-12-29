@@ -1,0 +1,202 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-YDF",
+  "slug": "ticaret-bakanligi-yurt-disi-fuar-destegi",
+  "name": "Ticaret Bakanlığı Yurt Dışı Fuar Katılım Desteği",
+  "institution": "TICARET",
+  "summary": "Yurt dışı fuarlarda yer kirası, stant, nakliye ve ulaşım giderleri; destek stant metrekaresi ile Bakanlığın ilan ettiği desteğe esas tutarın çarpımı kadardır.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/ihracat/fuarlar",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar, m.7",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "2026 yılı fuar başına üst limitleri.",
+  "sources": [
+    {
+      "title": "Ticaret Bakanlığı – Fuarlar",
+      "url": "https://ticaret.gov.tr/ihracat/fuarlar",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "title": "2026 yurt dışı fuar destek üst limitleri (Salcan)",
+      "url": "https://www.salcan.com.tr/yurtdisi-yurtici-fuar-destekleri/",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "title": "Yurt dışı fuar desteği sınırları (Steelradar)",
+      "url": "https://www.steelradar.com/ihracatci-sirketlere-verilecek-destekler-belirlendi/",
+      "accessedAt": "2026-12-21"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru, fuar sonrasında Destek Yönetim Sistemi (DYS) üzerinden üye olunan ihracatçı birliğine yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_fair",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı fuar planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı fuar planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "Q.86",
+          "R.93.1",
+          "H"
+        ],
+        "severity": "blocking",
+        "label": "Mal ihracatına uygun sektör",
+        "messages": {
+          "fail": "Bu destek mal ihracatı içindir. Hizmet sektörleri 10962 sayılı Karar'daki desteklerden yararlanır.",
+          "unknown": "Mal ihracatına uygun sektör: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "fixable",
+        "label": "Destekten yararlanabilecek katılımcı",
+        "messages": {
+          "fail": "Destekten ihracatçı birliğine üye şirketler veya Türkiye'de yerleşik üretici/imalatçılar yararlanabilir.",
+          "unknown": "Hukuki yapı, ihracatçı birliği üyeliği veya faaliyet kodu bilgisi eksik."
+        },
+        "ref": "5973 s. Karar m.2 (Şirket tanımı)",
+        "items": [
+          {
+            "type": "group",
+            "logic": "all",
+            "label": "İhracatçı birliğine üye şirket",
+            "items": [
+              {
+                "type": "rule",
+                "fact": "company.legal_form",
+                "operator": "in",
+                "value": [
+                  "LIMITED",
+                  "ANONIM",
+                  "KOOPERATIF"
+                ],
+                "label": "TTK kapsamında şirket",
+                "messages": {
+                  "fail": "Şirket değil."
+                }
+              },
+              {
+                "type": "rule",
+                "fact": "extra.exporter_association_member",
+                "operator": "is_true",
+                "label": "İhracatçı birliği üyesi",
+                "messages": {
+                  "fail": "İhracatçı birliğine üye değil."
+                }
+              }
+            ]
+          },
+          {
+            "type": "rule",
+            "fact": "company.nace",
+            "operator": "nace_prefix_in",
+            "value": [
+              "C"
+            ],
+            "label": "Türkiye'de yerleşik üretici/imalatçı",
+            "messages": {
+              "fail": "İmalat sektöründe değil."
+            }
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "scoring",
+        "label": "Aktif ihracatçı"
+      },
+      {
+        "type": "rule",
+        "fact": "company.export_revenue",
+        "operator": "gt",
+        "value": 0,
+        "severity": "scoring",
+        "label": "İhracat geliri var"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Sektörel nitelikli fuar (fuar başına)",
+      "kind": "hibe",
+      "calc": "fixed",
+      "max": 1231848,
+      "notes": "Destek = stant m² × desteğe esas tutar. Bu tutar fuar başına 2026 üst limitidir.",
+      "min": 0
+    },
+    {
+      "name": "Genel nitelikli fuar (fuar başına)",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0, "max": 738563,
+      "countsInTotal": false
+    },
+    {
+      "name": "Prestijli fuar (fuar başına)",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0, "max": 3698274,
+      "countsInTotal": false,
+      "notes": "Yurt içi ve yurt dışı prestijli fuar desteği birlikte yılda en fazla 2 fuar."
+    },
+    {
+      "name": "Fuar sayısı sınırları",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "Bir takvim yılında başlayan en fazla 5 yurt dışı fuar desteklenir; aynı fuar için en fazla 10 kez yararlanılabilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACATCI_BIRLIGI_UYELIK",
+      "when": {
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ]
+      }
+    },
+    {
+      "code": "FUAR_KATILIM_BELGELERI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-KONSORSIYUM",
+  "slug": "tb-konsorsiyum",
+  "name": "İhracat Konsorsiyumu Desteği",
+  "institution": "TICARET",
+  "summary": "Birlikte ihracat için kurulan ortak şirketin tanıtım, danışmanlık ve depo giderinin %50'si.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/ihracat-konsorsiyumu-destegi",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ticaret Bakanlığı genelge sayfası",
+      "url": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/ihracat-konsorsiyumu-destegi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-ihracat-konsorsiyumu-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce Bakanlıktan konsorsiyum statüsü alınır, başvuru DYS'den yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_promotion",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı tanıtım planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı tanıtım planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.export_consortium",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ortak ihracat şirketi",
+        "messages": {
+          "fail": "En az üç şirketin kurduğu, 5 milyon TL ödenmiş sermayeli şirket gerekir.",
+          "unknown": "Ortak ihracat şirketi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Konsorsiyum giderleri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 62054400,
+      "notes": "Giderin %50'si. Yıllık 2026 üst limiti, hedef pazar başına 5 yıl. En az üç kişilik pazarlama ekibi aranır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

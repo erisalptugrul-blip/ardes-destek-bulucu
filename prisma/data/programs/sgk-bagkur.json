@@ -1,0 +1,72 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-BAGKUR",
+  "slug": "bagkur-5-puan-prim-indirimi",
+  "name": "Bağ-Kur 5 Puan Prim İndirimi",
+  "institution": "SGK",
+  "summary": "Bağ-Kur primini zamanında ödeyen işletme sahibinin priminde 5 puan indirim.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "5510 sayılı Kanun m.81/1-(j)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Prim zamanında ödendiğinde kendiliğinden uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "SAHIS",
+        "severity": "blocking",
+        "label": "Şahıs işletmesi",
+        "messages": {
+          "fail": "Bu liste işletme sahibinin kendi primini gösterir; şirketlerde her ortak kendi adına değerlendirilir.",
+          "unknown": "Şahıs işletmesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kendi priminizde indirim",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Emeklilik (MYÖ) priminin 5 puanını Hazine öder. İsteğe bağlı sigortalılar yararlanamaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

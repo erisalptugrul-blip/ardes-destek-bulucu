@@ -1,0 +1,102 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-TGB",
+  "slug": "teknopark-tesvikleri",
+  "name": "Teknopark Vergi ve Prim Teşvikleri",
+  "institution": "SANAYI",
+  "summary": "Teknoparkta yazılım, tasarım ve Ar-Ge yapan şirkete 2028 sonuna kadar vergi istisnası ve prim desteği.",
+  "supportTypes": [
+    "VERGI_INDIRIMI",
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sanayi.gov.tr",
+  "legislationRef": "4691 sayılı Kanun",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Teşvik özeti (Sanayi ve Teknoloji Bakanlığı)",
+      "url": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet_teknoloji_gelistirme_bolgelerindeki_girisimlere_yonelik_tesvikler.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Kazanç istisnası özelgesi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/02/10/teknokent-kazanclari-ve-vergi-istisnasi-nitelikli-harcamalarin-hesaplanmasi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Personel teşviki (Vergi Merkezi)",
+      "url": "https://vergimerkezi.com.tr/teknopark-vergi-tesvikleri-rehberi.md",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Teşvikler 31 Aralık 2028'e kadar geçerli. Teknopark yönetimine proje sunulur."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.technopark",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Teknopark şirketi",
+        "messages": {
+          "fail": "Şirketin teknoparkta yer alması gerekir.",
+          "unknown": "Teknopark şirketi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kazanç istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Teknoparktaki yazılım, tasarım ve Ar-Ge kazancından gelir ya da kurumlar vergisi alınmaz."
+    },
+    {
+      "name": "Ücretlerde vergi teşviki",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Ar-Ge, tasarım ve destek çalışanının ücretindeki gelir vergisi, brüt asgari ücretin 40 katına kadar alınmaz."
+    },
+    {
+      "name": "Prim desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "SGK işveren payının yarısı karşılanır."
+    },
+    {
+      "name": "Yazılım satışında KDV istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Kanunda sayılan yazılım türlerinde uygulanır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    },
+    {
+      "code": "ARGE_PERSONEL_LISTESI"
+    }
+  ]
+}

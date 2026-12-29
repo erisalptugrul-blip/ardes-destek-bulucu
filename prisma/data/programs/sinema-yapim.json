@@ -1,0 +1,68 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SINEMA-YAPIM",
+  "slug": "sinema-yapim",
+  "name": "Sinema Film Yapım Desteği",
+  "institution": "KULTUR",
+  "summary": "Uzun metraj, belgesel, animasyon, kısa film ve ortak yapımlara Bakanlıktan yapım desteği.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://sinema.ktb.gov.tr",
+  "legislationRef": "Sinema Sektörünün Desteklenmesi Hakkında Yönetmelik",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Yönetmelik değişikliği, 18.06.2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/06/18/sinema-destek-yonetmeligi-degisti-basvuru-ve-destek-kurallari-guncellendi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Destek türleri (NTV)",
+      "url": "https://www.ntv.com.tr/sanat/sinema-ve-dizi-sektorunu-guclendirecek-yonetmelik-resmi-gazetede,4J6-Xf9pd0Kh64f15TN0tQ",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 dağılımı (Habertürk)",
+      "url": "https://www.haberturk.com/57-projeye-245-milyon-tl-destek-3877284",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.59.11",
+          "J.59.12"
+        ],
+        "severity": "blocking",
+        "label": "Film ve dizi yapımı",
+        "messages": {
+          "fail": "Destek film yapımcılarına açık.",
+          "unknown": "Film ve dizi yapımı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yapım desteği",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Uzun metrajda bütçenin en fazla %50'si. 2026'da 27 uzun metraja toplam 232,5 milyon TL verildi. Tutarı kurul belirler. 2027 başvuru tarihleri henüz ilan edilmedi."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    }
+  ]
+}

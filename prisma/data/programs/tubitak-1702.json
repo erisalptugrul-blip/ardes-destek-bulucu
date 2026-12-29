@@ -1,0 +1,109 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1702",
+  "slug": "tubitak-1702-patent-lisans",
+  "name": "TÜBİTAK 1702 Patent Lisans Çağrısı",
+  "institution": "TUBITAK",
+  "summary": "Üniversite ve teknopark patentini alan şirkete, 4 milyon TL'ye kadar bütçenin KOBİ'de %75'ine kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi",
+  "legislationRef": "TÜBİTAK 1702 Çağrı Duyurusu (Aralık 2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TÜBİTAK 1702 çağrı sayfası",
+      "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1702-patent-tabanli-teknoloji-transferi-destekleme-cagrisi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "TÜBİTAK yeni bir duyuru yapana kadar sürekli açık."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_patent_license",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Patentli teknoloji alımı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Patentli teknoloji alımı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Firma ölçeği",
+        "messages": {
+          "fail": "Firma ölçeği belirlenemedi.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "KOBİ'ye hibe",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 3000000,
+      "notes": "Bütçe üst sınırı 4 milyon TL. Temel oran %25, KOBİ'ye %15 eklenir; yüksek teknoloji, yeşil dönüşüm ve yurt dışı tescille %75'e çıkar. Süre en fazla 60 ay.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_true"
+      }
+    },
+    {
+      "name": "Büyük şirkete hibe",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 2400000,
+      "notes": "Bütçe üst sınırı 4 milyon TL. Temel oran %25, eklerle en fazla %60. Süre en fazla 60 ay.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_false"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "PATENT_BELGELERI"
+    },
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    }
+  ]
+}

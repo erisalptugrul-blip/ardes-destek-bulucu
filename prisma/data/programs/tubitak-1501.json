@@ -1,0 +1,100 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1501",
+  "slug": "tubitak-1501-sanayi-ar-ge",
+  "name": "TÜBİTAK 1501 Sanayi Ar-Ge Destek Programı",
+  "institution": "TUBITAK",
+  "summary": "Daha büyük Ar-Ge projelerine ilk 5 projede %75, sonrakilerde %60 geri ödemesiz hibe. Sektör sınırı yok.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr",
+  "legislationRef": "TÜBİTAK 1501 Uygulama Esasları",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026/2 çağrı özeti (Türkiye Ar-Ge Vakfı)",
+      "url": "https://www.turkiyeargevakfi.org/blog/tubitak-1501-1507-2026-2",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "1501 ve 1507 karşılaştırması (UG Danışmanlık)",
+      "url": "https://www.ugdanismanlik.com.tr/tubitak-1501-1507-farki/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 yılı 2. çağrı",
+      "opensAt": "2026-07-20",
+      "closesAt": "2026-10-26",
+      "note": "2027 yılı 1. çağrısının ocak ayında açılması bekleniyor; kesin tarih TÜBİTAK duyurusuyla netleşir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir; şahıs işletmesi ve kooperatif başvuramaz.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "2026 çağrılarına yalnızca KOBİ'ler başvurabildi.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ar-Ge proje hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 20000000,
+      "notes": "Bütçe sınırı yok, proje başına hibe en fazla 20 milyon TL. Proje süresi en fazla 36 ay. Tutar 2026 yılı 2. çağrısına göredir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

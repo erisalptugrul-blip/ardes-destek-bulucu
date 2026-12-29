@@ -1,0 +1,99 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TARIM-SULAMA",
+  "slug": "tarim-sulama",
+  "name": "Tasarruflu Sulama Yatırım Hibesi",
+  "institution": "TARIM",
+  "summary": "Damla, yağmurlama, güneş enerjili ve akıllı sulama yatırımına %50-70 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://sinop.tarimorman.gov.tr/Sayfalar/Detay.aspx?Liste=Duyuru&OgeId=523",
+  "legislationRef": "2026/10 sayılı Uygulama Rehberi (21. etap)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İl Müdürlüğü duyurusu",
+      "url": "https://sinop.tarimorman.gov.tr/Sayfalar/Detay.aspx?Liste=Duyuru&OgeId=523",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tarim-ve-orman-bakan-kkydp-bireysel-sulama-sistemlerinin-desteklenmesi-052cc3/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026, 21. etap",
+      "closesAt": "2026-06-30",
+      "note": "2026 dönemi kapandı. Yeni etap Bakanlık duyurusuyla açılır.",
+      "opensAt": "2026-04-29"
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rural_investment",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tarım yatırımı planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Tarım yatırımı planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A.01.1",
+          "A.01.2",
+          "A.01.3",
+          "A.01.5"
+        ],
+        "severity": "blocking",
+        "label": "Bitkisel üretim",
+        "messages": {
+          "fail": "Destek bitkisel üretim yapanlara açık.",
+          "unknown": "Bitkisel üretim: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.irrigation_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Sulama yatırımı",
+        "messages": {
+          "fail": "Destek tasarruflu sulama sistemleri içindir.",
+          "unknown": "Sulama yatırımı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Sulama hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 7000000,
+      "notes": "Proje en fazla 10 milyon TL. Damla ve yağmurlamada %50, pivot ve güneş enerjilide %60, yüzey altı damla ve akıllı sulamada %70. Parselin ÇKS kaydı ve su izni gerekir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "CKS_BELGESI"
+    },
+    {
+      "code": "TEKNIK_SARTNAME"
+    }
+  ]
+}

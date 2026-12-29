@@ -1,0 +1,127 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-YTAK",
+  "slug": "yatirim-taahhutlu-avans-kredisi",
+  "name": "Yatırım Taahhütlü Avans Kredisi (YTAK)",
+  "institution": "SANAYI",
+  "summary": "Öncelikli ürün ve teknoloji yatırımına %15-30 faizle, 10 yıla kadar vadeli kredi.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet-yatirim_taahhutlu_avans_kredisi.pdf",
+  "legislationRef": "TCMB YTAK Uygulama Talimatı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "YTAK özet formu (Sanayi ve Teknoloji Bakanlığı)",
+      "url": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet-yatirim_taahhutlu_avans_kredisi.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Faiz ve üst sınır (Ekonomi Gazetesi)",
+      "url": "https://www.ekonomigazetesi.com/ekonomi/ytak-limiti-artti-kullanim-hizlandi-83210",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "100 milyon TL'lik yeni eşik (Ekonomi Gazetesi)",
+      "url": "https://www.ekonomigazetesi.com/ekonomi/kapsam-genislemesi-oncesi-ytak-160-milyar-tlyi-gecti-87251",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce Bakanlıktan teknoloji/strateji puanı ya da Öncelikli Finansman Belgesi alınır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ],
+        "severity": "blocking",
+        "label": "İmalat sektörü",
+        "messages": {
+          "fail": "Ön elememiz imalat yatırımlarını kapsar.",
+          "unknown": "İmalat sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "investment.amount",
+        "operator": "gte",
+        "value": 100000000,
+        "severity": "blocking",
+        "label": "En az 100 milyon TL yatırım",
+        "messages": {
+          "fail": "Yatırım en az 100 milyon TL olmalı.",
+          "unknown": "Planlanan yatırım tutarı girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.priority_product",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Öncelikli ürün veya teknoloji",
+        "messages": {
+          "fail": "Yatırım öncelikli ürün ya da teknoloji listesinde olmalı.",
+          "unknown": "Öncelikli ürün veya teknoloji: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "1 milyar TL ve üzeri yatırımda kredi",
+      "kind": "diger",
+      "calc": "fixed",
+      "min": 0,
+      "max": 5000000000,
+      "notes": "Hibe değildir, geri ödenir. Teknoloji/strateji puanı en az 70, öz kaynak en az %20 olmalı.",
+      "when": {
+        "fact": "investment.amount",
+        "operator": "gte",
+        "value": 1000000000
+      }
+    },
+    {
+      "name": "Öncelikli Finansman Belgeli yatırımda kredi",
+      "kind": "diger",
+      "calc": "rate_capped",
+      "base": "investment.amount",
+      "rate": 0.5,
+      "max": 1000000000,
+      "when": {
+        "fact": "investment.amount",
+        "operator": "lt",
+        "value": 1000000000
+      },
+      "notes": "Hibe değildir, geri ödenir. Yatırımın yarısına ve en fazla 1 milyar TL'ye kadar. Belge için en az 50 puan aranır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "YATIRIM_PROJE_BILGILERI"
+    }
+  ]
+}

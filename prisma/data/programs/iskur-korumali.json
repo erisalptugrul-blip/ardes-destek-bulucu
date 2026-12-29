@@ -1,0 +1,86 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ISKUR-KORUMALI",
+  "slug": "iskur-korumali",
+  "name": "İŞKUR Korumalı İşyeri Desteği",
+  "institution": "ISKUR",
+  "summary": "Zihinsel veya ruhsal engelli çalıştıran korumalı işyerine kuruluş ve ücret hibesi.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://engelsiz.iskur.gov.tr/hibe-projeleri/korumali-isyeri-destegine-yoenelik-projeler/",
+  "legislationRef": "İŞKUR Engelli ve Eski Hükümlü Projeleri Rehberi 2026/5",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İŞKUR hibe sayfası",
+      "url": "https://engelsiz.iskur.gov.tr/hibe-projeleri/korumali-isyeri-destegine-yoenelik-projeler/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/iskur-turkiye-is-kur-korumali-isyeri-destegi-f5ad48/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_disabled",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Engelli çalışan istihdamı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Engelli çalışan istihdamı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.sheltered_workplace",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Korumalı işyeri statüsü",
+        "messages": {
+          "fail": "Korumalı işyeri statü belgesi gerekir.",
+          "unknown": "Korumalı işyeri statüsü: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kuruluş sermayesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 905000,
+      "notes": "Giderin %60'ı."
+    },
+    {
+      "name": "İşletme gideri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 108600,
+      "notes": "Fatura tutarının %60'ı."
+    },
+    {
+      "name": "Ücret desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Engelli çalışan başına ilk yıl aylık 33.030 TL (brüt asgari ücret)."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-TEKNOYATIRIM",
+  "slug": "kosgeb-kobi-teknoyatirim-destek-programi",
+  "name": "KOSGEB KOBİ Teknoyatırım Destek Programı",
+  "institution": "KOSGEB",
+  "summary": "Ar-Ge'den çıkmış, prototipi hazır ürününü seri üretime geçiren KOBİ'lere 10 milyon TL'ye kadar destek.",
+  "supportTypes": [
+    "HIBE",
+    "GERI_ODEMELI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr",
+  "legislationRef": "KOBİ Teknoyatırım Uygulama Esasları (UE-12/07, 20.08.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB Teknoyatırım Uygulama Esasları",
+      "url": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/KOB%C4%B0%20TEKNOYATIRIM/2026/KOBI%CC%87Teknoyat%C4%B1r%C4%B1mDestekProgram%C4%B1(4.DO%CC%88NEM)UygulamaEsaslar%C4%B1.pdf",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "KOBİ Bilgi Sistemi üzerinden yıl boyunca başvurulur. Kaynak belgesi en fazla 5 yıllık olmalı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeni ürün veya Ar-Ge planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeni ürün veya Ar-Ge planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.rd_product_ready",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Prototipi hazır Ar-Ge ürünü",
+        "messages": {
+          "fail": "Ürün desteklenen bir Ar-Ge projesinden, patentten, doktoradan, teknoparktan veya Ar-Ge merkezinden çıkmış olmalı.",
+          "unknown": "Prototipi hazır Ar-Ge ürünü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Üretim yatırımı desteği",
+      "kind": "geri_odemeli",
+      "calc": "fixed",
+      "min": 0,
+      "max": 10000000,
+      "notes": "Orta-yüksek ve yüksek teknolojide 10 milyon TL: 7 milyonu geri ödemeli, 3 milyonu hibe. Düşük ve orta-düşük teknolojide toplam 2 milyon TL. Makine, kalıp ve yazılımın %60'ı desteklenir; yerli malında hibe payı 15 puan artar. Süre 8 ile 36 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "URUN_KAYNAK_BELGESI"
+    }
+  ]
+}

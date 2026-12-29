@@ -1,0 +1,88 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-DIR",
+  "slug": "dahilde-isleme-rejimi",
+  "name": "Dahilde İşleme Rejimi",
+  "institution": "TICARET",
+  "summary": "İhraç edeceğiniz üründe kullandığınız ithal girdiyi gümrük vergisi ve KDV ödemeden getirin.",
+  "supportTypes": [
+    "GUMRUK_MUAFIYETI",
+    "KDV_ISTISNASI"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr",
+  "legislationRef": "2005/8391 sayılı Dahilde İşleme Rejimi Kararı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Rejim özeti (DestekPusula, Bakanlığa atıfla)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-dahilde-isleme-rejimi-46d56e/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce dahilde işleme izin belgesi alınır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ],
+        "severity": "blocking",
+        "label": "İmalat sektörü",
+        "messages": {
+          "fail": "Rejim üretim yapan ihracatçılar içindir.",
+          "unknown": "İmalat sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.imports_inputs",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İthal girdi kullanımı",
+        "messages": {
+          "fail": "İhraç edilen ürünün üretiminde ithal girdi kullanılmalı.",
+          "unknown": "İthal girdi kullanımı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Vergisiz girdi ithalatı",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Vergiler teminata bağlanır, ihracat taahhüdü yerine gelince teminat çözülür. Girdi vergi ödenerek alındıysa ihracattan sonra geri alınabilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    },
+    {
+      "code": "KAPASITE_RAPORU"
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-ORAN",
+  "slug": "ajans-oran",
+  "name": "ORAN Kırsal Kalkınma Teknik Desteği",
+  "institution": "ORAN",
+  "summary": "Kayseri, Sivas ve Yozgat'taki kooperatiflere 500 bin TL'ye kadar danışmanlık.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.oran.org.tr/haber/anadoludakiler-kirsal-kalkinma-teknik-destek-programi-basvuruya-acildi",
+  "legislationRef": "2026 başvuru rehberi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ajans duyurusu",
+      "url": "https://www.oran.org.tr/haber/anadoludakiler-kirsal-kalkinma-teknik-destek-programi-basvuruya-acildi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/oran-anadoludakiler-kirsal-kalkinma-teknik-destek-programi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 Kasım-Aralık dönemi",
+      "closesAt": "2026-12-24",
+      "note": "KAYS başvurusu 24 Aralık'ta kapanır, taahhütname 31 Aralık'a kadar teslim edilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "KOOPERATIF",
+        "severity": "blocking",
+        "label": "Kooperatif",
+        "messages": {
+          "fail": "Program kooperatiflere açık.",
+          "unknown": "Kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "38",
+          "58",
+          "66"
+        ],
+        "severity": "blocking",
+        "label": "Kayseri, Sivas veya Yozgat",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Kayseri, Sivas veya Yozgat: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Eğitim ve danışmanlık",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "Eğitimde 300 bin TL (3 ay), danışmanlıkta 500 bin TL (6 ay). Hizmeti ajans satın alır, para ödenmez. Kooperatif en az 1 aylık olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    }
+  ]
+}

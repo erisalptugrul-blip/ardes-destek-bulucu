@@ -1,0 +1,95 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-ISG",
+  "slug": "kucuk-isyerleri-is-sagligi-ve-guvenligi-destegi",
+  "name": "Küçük İşyeri İş Güvenliği Desteği",
+  "institution": "SGK",
+  "summary": "10'dan az çalışanı olan tehlikeli işyerlerinin iş güvenliği hizmet giderini SGK öder.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "6331 sayılı Kanun m.7",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Üçer aylık dönemler hâlinde SGK'ya başvurulur."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En az 1 çalışan",
+        "messages": {
+          "fail": "En az 1 sigortalı çalışan gerekir.",
+          "unknown": "En az 1 çalışan: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "lt",
+        "value": 10,
+        "severity": "blocking",
+        "label": "10'dan az çalışan",
+        "messages": {
+          "fail": "Türkiye genelinde 10'dan az çalışan olmalı.",
+          "unknown": "10'dan az çalışan: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.hazard_small",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tehlikeli veya çok tehlikeli sınıf",
+        "messages": {
+          "fail": "İşyeri tehlikeli ya da çok tehlikeli sınıfta olmalı.",
+          "unknown": "Tehlikeli veya çok tehlikeli sınıf: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İş güvenliği hizmet gideri",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "2026'da çalışan başına ayda tehlikeli sınıfta 462,42 TL, çok tehlikeli sınıfta 528,48 TL. OSGB sözleşmesi İSG-KATİP'te onaylı olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISG_SOZLESMESI"
+    }
+  ]
+}

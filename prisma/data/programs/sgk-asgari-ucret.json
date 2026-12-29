@@ -1,0 +1,82 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-ASGARI",
+  "slug": "sgk-asgari-ucret-destegi",
+  "name": "Asgari Ücret Desteği",
+  "institution": "SGK",
+  "summary": "Şartları sağlayan işyerlerine 2027'de çalışan başına günlük 75,67 TL, tam ay için yaklaşık 2.270 TL prim desteği.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "SGK Genelgesi 2026/8 (2026 yılı); Asgari Ücret Tespit Komisyonu Kararı 2026/1 (2027 yılı)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "2027 tutarı eklendi: ayda 2.270 TL.",
+  "sources": [
+    {
+      "title": "SGK Genelgesi 2026/8 özeti (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/08/28/asgari-ucret-destegi-2026/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Kazanç sınırı ve şartlar (Mevzuatın Yeri)",
+      "url": "https://www.mevzuatinyeri.com/sgk-tarafindan-uygulanan-15-prim-tesviki-ve-destegi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2027 tutarı ve şartları (Milli İrade)",
+      "url": "https://www.milliirade.com/2027de-isverenlere-uc-sgk-destegi",
+      "accessedAt": "2026-12-29"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı bir başvuru yok, prim borcundan düşülür. Destek 2027 sonuna kadar sürer. 2027'nin ayrıntılı SGK genelgesi 29 Aralık 2026 itibarıyla yayımlanmadı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En az 1 sigortalı çalışan",
+        "messages": {
+          "fail": "Sigortalı çalışan bulunmalı.",
+          "unknown": "En az 1 sigortalı çalışan: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Çalışan başına prim desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "2027'de günlük 75,67 TL, 30 gün için yaklaşık 2.270 TL. 2026'da günlük 42,33 TL, 30 gün için 1.269,90 TL. Prim borcundan düşülür, para olarak ödenmez. 2026 desteği, 2025'in aynı ayında günlük kazancı 1.300 TL ve altında bildirilen çalışanların gün sayısıyla sınırlıdır; 2027'nin kazanç sınırı genelgeyle belli olacak."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-PAZAR",
+  "slug": "ticaret-bakanligi-yurt-disi-pazar-arastirmasi-destegi",
+  "name": "Ticaret Bakanlığı Yurt Dışı Pazar Araştırması Desteği",
+  "institution": "TICARET",
+  "summary": "Yurt dışı pazar araştırması gezilerinin ulaşım ve konaklama giderlerinin %50'si.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar, m.6",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limitleri (Banka Teklifi)",
+      "url": "https://bankateklifi.com/kobi-rehberi/kobiler-icin-devlet-ihracat-destekleri-rehberi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru, harcama yapıldıktan sonra Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süre ilgili genelgede belirlenir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_market_research",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı pazar araştırması gezisi planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı pazar araştırması gezisi planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ulaşım ve konaklama giderleri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 490559,
+      "notes": "Giderin %50'si; faaliyet başına üst limit (2026). Yılda en fazla 5, toplamda 20 gezi. Hedef ülkelerde oran artabilir, toplam destek giderin %75'ini geçemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "GEZI_RAPORU"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-KAP",
+  "slug": "kosgeb-kapasite-gelistirme-destek-programi",
+  "name": "KOSGEB Kapasite Geliştirme Destek Programı",
+  "institution": "KOSGEB",
+  "summary": "Büyüyen küçük ve orta ölçekli işletmelerin makine, yazılım, personel ve işletme sermayesi kredisinde 20 puan faiz desteği.",
+  "supportTypes": [
+    "FAIZ_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi",
+  "legislationRef": "KOSGEB Kapasite Geliştirme Destek Programı Yönergesi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB program sayfası",
+      "url": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9200/kapasite-gelistirme-destek-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026/3 çağrı özeti (diPMO)",
+      "url": "https://dipmo.net/kosgeb-kapasite-gelistirme-programi-2026-3-donemi-cagrisi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 yılı 3. dönem",
+      "opensAt": "2026-08-22",
+      "closesAt": "2026-09-15",
+      "note": "Yeni dönem tarihi KOSGEB duyurusuyla açıklanır. İmalatçılarda sanayi sicil belgesi ve yalın olgunluk analizi (YODA) istenebilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.sme_scale",
+        "operator": "in",
+        "value": [
+          "KUCUK",
+          "ORTA"
+        ],
+        "severity": "blocking",
+        "label": "Küçük veya orta ölçekli işletme",
+        "messages": {
+          "fail": "Program küçük ve orta ölçekli işletmelere açık; mikro ve büyük işletmeler başvuramaz.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C",
+          "J.61",
+          "J.62",
+          "J.63",
+          "M.72"
+        ],
+        "severity": "blocking",
+        "label": "Desteklenen sektör",
+        "messages": {
+          "fail": "Yalnızca imalat, telekomünikasyon, yazılım, bilgi hizmetleri ve Ar-Ge sektörleri başvurabilir.",
+          "unknown": "Desteklenen sektör: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "investment.amount",
+        "operator": "gte",
+        "value": 1000000,
+        "severity": "blocking",
+        "label": "En az 1.000.000 TL yatırım",
+        "messages": {
+          "fail": "Programın kredi alt limiti 1.000.000 TL.",
+          "unknown": "Planlanan yatırım tutarı girilmemiş."
+        }
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Hızlı büyüme veya teknogirişim rozeti",
+        "messages": {
+          "fail": "Son 3 yılda yıllık ortalama en az %10 büyüme ya da teknogirişim rozeti gerekir.",
+          "unknown": "Büyüme ve teknogirişim rozeti bilgisi girilmemiş."
+        },
+        "items": [
+          {
+            "type": "rule",
+            "fact": "extra.fast_growth",
+            "operator": "is_true",
+            "severity": "blocking",
+            "label": "Hızlı büyüyen işletme",
+            "messages": {
+              "fail": "Son 3 yılda yıllık ortalama en az %10 büyüme aranıyor.",
+              "unknown": "Hızlı büyüyen işletme: bilgi girilmemiş."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "extra.teknogirisim_badge",
+            "operator": "is_true",
+            "severity": "blocking",
+            "label": "Teknogirişim rozeti",
+            "messages": {
+              "fail": "Teknogirişim rozeti yok.",
+              "unknown": "Teknogirişim rozeti: bilgi girilmemiş."
+            }
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kredi faizi desteği (20 puan)",
+      "kind": "faiz_destegi",
+      "calc": "info_only",
+      "notes": "Bankadan kullandığınız kredinin faizinin ya da kâr payının 20 puanı geri ödemesiz desteklenir. Anaparayı siz ödersiniz. Kredi 1 ile 20 milyon TL arası; belirlenen savunma, havacılık ve uzay tedarikçilerinde 30 milyon TL'ye kadar. Vade en fazla 36 ay, proje süresi 24 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "SANAYI_SICIL",
+      "when": {
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ]
+      }
+    }
+  ]
+}

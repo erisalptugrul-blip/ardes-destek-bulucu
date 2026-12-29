@@ -1,0 +1,96 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ENERJI-EKA",
+  "slug": "enerji-eka",
+  "name": "Enerji ve Karbon Azaltımı (EKA) Desteği",
+  "institution": "ENERJI",
+  "summary": "Enerji ve karbon performansını artıran işletmenin yıllık enerji giderinin %30'una kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://duyuru.enerji.gov.tr/duyuru-detay?id=30623",
+  "legislationRef": "2026 EKA çağrısı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Bakanlık duyurusu",
+      "url": "https://duyuru.enerji.gov.tr/duyuru-detay?id=30623",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/enerji-ve-tabii-kayn-enerji-ve-karbon-azaltimi-eka-destek-programi-c75f80/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 çağrısı",
+      "closesAt": "2026-09-30",
+      "note": "2026 çağrısı kapandı. Yeni çağrı Bakanlık duyurusuyla açılır.",
+      "opensAt": "2026-07-01"
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C",
+          "I.55",
+          "Q.86.1",
+          "L.68"
+        ],
+        "severity": "blocking",
+        "label": "Sanayi, otel, hastane, AVM veya ofis",
+        "messages": {
+          "fail": "Çağrı sanayi ve ilan edilen bina türlerine açık.",
+          "unknown": "Sanayi, otel, hastane, AVM veya ofis: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.iso50001",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "ISO 50001 belgesi",
+        "messages": {
+          "fail": "Geçerli ISO 50001 belgesi gerekir.",
+          "unknown": "ISO 50001 belgesi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Performans desteği",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 18061775,
+      "notes": "Yıllık enerji giderinin en fazla %30'u. Sektöründe ilk 10'a giren ve başarı eşiğini aşan işletmeye ödenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISO_50001"
+    }
+  ]
+}

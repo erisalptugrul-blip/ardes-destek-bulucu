@@ -1,0 +1,92 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KGF-KAPASITE",
+  "slug": "kgf-kapasite",
+  "name": "KOSGEB Kapasite Geliştirme Kefaleti",
+  "institution": "KGF",
+  "summary": "KOSGEB'in onayladığı kapasite projesinin kredisine 16 milyon TL'ye kadar kefalet.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/kosgeb-destekli-kefaletler/kapasite-gelistirme-destek-paketi",
+  "legislationRef": "KGF KOSGEB Kapasite Geliştirme Kefaleti",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KGF ürün sayfası",
+      "url": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/kosgeb-destekli-kefaletler/kapasite-gelistirme-destek-paketi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce KOSGEB başvurusu onaylanır, ardından kredi Ziraat, VakıfBank, Halkbank veya Ziraat Katılım'dan istenir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_capacity_approved",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Onaylı Kapasite Geliştirme projesi",
+        "messages": {
+          "fail": "Önce KOSGEB'in projeyi onaylaması gerekir.",
+          "unknown": "Onaylı Kapasite Geliştirme projesi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kefalet üst sınırı",
+      "kind": "diger",
+      "calc": "fixed",
+      "min": 0,
+      "max": 16000000,
+      "notes": "Hibe değildir, geri ödenir. Kredi en fazla 20 milyon TL, %80 kefalet. Vade 36 ay. Arsa ve bina girmez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    }
+  ]
+}

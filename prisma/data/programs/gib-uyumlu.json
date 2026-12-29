@@ -1,0 +1,85 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-UYUMLU",
+  "slug": "gib-uyumlu",
+  "name": "Vergiye Uyumlu Mükellef İndirimi (%5)",
+  "institution": "GIB",
+  "summary": "Vergisini düzenli ödeyen işletmenin yıllık gelir ya da kurumlar vergisinden %5 indirim.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Gelir Vergisi Kanunu mükerrer m.121",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "GİB broşürü, Şubat 2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/03/02/vergiye-uyumlu-mukelleflere-yuzde-5-vergi-indirimi-brosuru-ve-infografik/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yoktur, yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "K"
+        ],
+        "severity": "blocking",
+        "label": "Finans dışı faaliyet",
+        "messages": {
+          "fail": "Finans ve sigorta kuruluşları yararlanamaz.",
+          "unknown": "Finans dışı faaliyet: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Vadesi geçmiş borç yok",
+        "messages": {
+          "fail": "1.000 TL'yi aşan vadesi geçmiş vergi borcu olmamalı.",
+          "unknown": "Vadesi geçmiş borç yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırın."
+      },
+      {
+        "type": "rule",
+        "fact": "extra.tax_compliant",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Düzenli beyan",
+        "messages": {
+          "fail": "Son 3 yılın beyannameleri zamanında verilmiş ve kesinleşmiş ek vergi çıkmamış olmalı.",
+          "unknown": "Düzenli beyan: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yıllık vergiden indirim",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Hesaplanan verginin %5'i, 2026'da en fazla 12 milyon TL."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_BORCU_YOK"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-PATENT",
+  "slug": "gib-patent",
+  "name": "Patent ve Faydalı Model Kazanç İstisnası",
+  "institution": "GIB",
+  "summary": "Türkiye'de geliştirilen patentli buluştan elde edilen kazancın yarısı vergiden istisna.",
+  "supportTypes": [
+    "VERGI_INDIRIMI",
+    "KDV_ISTISNASI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr/node/178268/pdf",
+  "legislationRef": "Kurumlar Vergisi Kanunu m.5/B; KDV Kanunu m.17/4-z",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "GİB özelgesi",
+      "url": "https://www.gib.gov.tr/node/178268/pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "KDV istisnası (MuhasebeTR)",
+      "url": "https://www.muhasebetr.com/yazarlarimiz/muratsercankarslioglu/003",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yoktur, yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C",
+          "J",
+          "M"
+        ],
+        "severity": "blocking",
+        "label": "Üretim, yazılım veya mühendislik",
+        "messages": {
+          "fail": "İstisna Ar-Ge ya da yazılımdan doğan buluşlar içindir.",
+          "unknown": "Üretim, yazılım veya mühendislik: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.own_patent",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Patent ya da faydalı model",
+        "messages": {
+          "fail": "İncelemeli patent ya da faydalı model belgesi gerekir.",
+          "unknown": "Patent ya da faydalı model: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kazanç istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Buluşun kiralanması, satışı ya da üretimde kullanılmasından gelen kazancın %50'si. Teknopark istisnasıyla aynı kazanca birlikte uygulanmaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PATENT_BELGELERI"
+    }
+  ]
+}

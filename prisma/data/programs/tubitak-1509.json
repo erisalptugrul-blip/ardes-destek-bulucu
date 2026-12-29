@@ -1,0 +1,122 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1509",
+  "slug": "tubitak-1509-uluslararasi-ar-ge",
+  "name": "TÜBİTAK 1509 Uluslararası Ar-Ge (Eureka)",
+  "institution": "TUBITAK",
+  "summary": "Yurt dışından bir firmayla ortak yürütülen Ar-Ge projesine KOBİ'de %75'e kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/uluslararasi-programlar",
+  "legislationRef": "TÜBİTAK 1509 (05.03.2026 tarihli Olur)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "1509 destek oranları (TÜBİTAK)",
+      "url": "https://tubitak.gov.tr/sites/default/files/2026-03/EK_1509_5.3.2026_tarih_ve_908463_sayili_Baskanlik_Olur_u.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Türkiye-İspanya çağrı tarihi (DestekPusula)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-eureka-network-turkiye-ispanya-2026-yili-cagrisi-ee93eb/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "Eureka Türkiye-İspanya çağrısı",
+      "closesAt": "2027-03-03",
+      "note": "Açık çağrı İspanyol ortaklı projeler içindir. Diğer ülkelerin çağrıları TÜBİTAK sitesinden izlenir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.foreign_rd_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı ortak",
+        "messages": {
+          "fail": "Yurt dışından bir ortak firma gerekir.",
+          "unknown": "Yurt dışı ortak: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Firma ölçeği",
+        "messages": {
+          "fail": "Firma ölçeği belirlenemedi.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "KOBİ'ye %75'e kadar hibe",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Kesin oran değerlendirme puanına ve bütçeye göre belirlenir.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_true"
+      }
+    },
+    {
+      "name": "Büyük şirkete %60'a kadar hibe",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Kesin oran değerlendirme puanına ve bütçeye göre belirlenir.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_false"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

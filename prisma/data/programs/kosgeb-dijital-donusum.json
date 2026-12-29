@@ -1,0 +1,141 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-DIJITAL",
+  "slug": "kosgeb-kobi-dijital-donusum-destek-programi",
+  "name": "KOSGEB KOBİ Dijital Dönüşüm Destek Programı",
+  "institution": "KOSGEB",
+  "summary": "İmalatçı KOBİ'lerin makine, yazılım ve donanım yatırım kredisinde 20 puan faiz desteği.",
+  "supportTypes": [
+    "FAIZ_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr",
+  "legislationRef": "KOSGEB KOBİ Dijital Dönüşüm Destek Programı Yönergesi (05.07.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Yönerge güncellemesi özeti (Teşvik Rotası)",
+      "url": "https://www.tesvikrotasi.com.tr/blog/kosgeb-kobi-dijital-donusum-destek-programi-yonergesi-guncellendi-38092fa34526/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Program özeti (Tüm Grup)",
+      "url": "https://tumgrup.com.tr/uzmanliklar/dijital-donusum-destek-programi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.sme_scale",
+        "operator": "in",
+        "value": [
+          "KUCUK",
+          "ORTA"
+        ],
+        "severity": "blocking",
+        "label": "Küçük veya orta ölçekli işletme",
+        "messages": {
+          "fail": "Program küçük ve orta ölçekli işletmelere açık; mikro ve büyük işletmeler başvuramaz.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ],
+        "severity": "blocking",
+        "label": "İmalat sektörü",
+        "messages": {
+          "fail": "Program yalnızca imalat işletmelerine açık.",
+          "unknown": "İmalat sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "investment.amount",
+        "operator": "gte",
+        "value": 1000000,
+        "severity": "blocking",
+        "label": "En az 1.000.000 TL yatırım",
+        "messages": {
+          "fail": "Programın kredi alt limiti 1.000.000 TL.",
+          "unknown": "Planlanan yatırım tutarı girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.digital_maturity_report",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Dijital dönüşüm raporu",
+        "messages": {
+          "fail": "Başvurudan önce onaylı dijital dönüşüm raporu alınmalı.",
+          "unknown": "Dijital dönüşüm raporu: bilgi girilmemiş."
+        },
+        "hint": "TÜSSİDE, MEXT veya İHKİM merkezinden değerlendirme raporu alın."
+      },
+      {
+        "type": "rule",
+        "fact": "extra.healthy_financials",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Pozitif öz kaynak ve faaliyet kârı",
+        "messages": {
+          "fail": "Son yılda öz kaynak pozitif olmalı ve son 3 yılın en az birinde faaliyet kârı bulunmalı.",
+          "unknown": "Pozitif öz kaynak ve faaliyet kârı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kredi faizi desteği (20 puan)",
+      "kind": "faiz_destegi",
+      "calc": "info_only",
+      "notes": "Bankadan kullandığınız kredinin faizinin ya da kâr payının 20 puanı geri ödemesiz desteklenir. Anaparayı siz ödersiniz. Kredi 1 ile 20 milyon TL arası, vade en fazla 36 ay. İşletme programdan bir kez yararlanır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "DIJITAL_OLGUNLUK_RAPORU"
+    },
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "SANAYI_SICIL"
+    }
+  ]
+}

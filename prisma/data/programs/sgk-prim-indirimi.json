@@ -1,0 +1,97 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-5510",
+  "slug": "sgk-isveren-prim-indirimi-5510",
+  "name": "SGK İşveren Prim İndirimi (5510)",
+  "institution": "SGK",
+  "summary": "Primlerini zamanında ödeyen işverenlere her ay işveren payında indirim: imalatta 5, diğer sektörlerde 2 puan.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "5510 sayılı Kanun m.81/1-ı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İmalatta 5 puanlık oran 2027 sonuna uzatıldı.",
+  "sources": [
+    {
+      "title": "SGK Sigorta Primi Teşvikleri 2026",
+      "url": "https://sgk.gov.tr/Download/DownloadFile?d=de85036d-ef64-49f1-834c-916a79f1a923&f=c94c643d-2190-4d85-9b14-a8c7c5d241e8.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "5 puanlık oranın uzatılması (Milli İrade)",
+      "url": "https://www.milliirade.com/2027de-isverenlere-uc-sgk-destegi",
+      "accessedAt": "2026-12-29"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı bir başvuru yok; aylık beyannamede ilgili kanun numarası seçilerek yararlanılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En az 1 sigortalı çalışan",
+        "messages": {
+          "fail": "Prim indirimi için sigortalı çalışan bulunmalı.",
+          "unknown": "En az 1 sigortalı çalışan: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İmalatta 5 puan indirim",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Malullük, yaşlılık ve ölüm sigortası işveren payında 5 puan indirim. 24 Aralık 2026 tarihli Cumhurbaşkanı Kararıyla 2027 sonuna kadar uzatıldı.",
+      "when": {
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ]
+      }
+    },
+    {
+      "name": "2 puan indirim",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Malullük, yaşlılık ve ölüm sigortası işveren payında 2 puan indirim.",
+      "when": {
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "C"
+        ]
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

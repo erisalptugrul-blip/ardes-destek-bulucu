@@ -1,0 +1,86 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AB-DIJITAL",
+  "slug": "ab-dijital",
+  "name": "Dijital Avrupa Programı",
+  "institution": "AB",
+  "summary": "Yapay zekâ ve dijital dönüşüm projesini Avrupalı ortaklarla yürüten kuruluşa genelde %50 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ab.gov.tr/53088.html",
+  "legislationRef": "AB 2021/694 sayılı Tüzük",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "AB Başkanlığı program sayfası",
+      "url": "https://ab.gov.tr/53088.html",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ab-digital-europe/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.62",
+          "J.63",
+          "M.72"
+        ],
+        "severity": "blocking",
+        "label": "Yazılım, veri veya Ar-Ge",
+        "messages": {
+          "fail": "Program dijital teknoloji projelerine yönelik.",
+          "unknown": "Yazılım, veri veya Ar-Ge: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.foreign_rd_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı ortak",
+        "messages": {
+          "fail": "Çağrıların çoğu ülkeler arası ortaklık ister.",
+          "unknown": "Yurt dışı ortak: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Proje hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Standart oran %50; tutar çağrıda belirlenir. Türkiye siber güvenlik ve çip bölümlerine katılamaz. Program 2027 sonuna kadar sürer."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    }
+  ]
+}

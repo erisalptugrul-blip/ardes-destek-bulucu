@@ -1,0 +1,95 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "EXIM-WINGS",
+  "slug": "eximbank-wings",
+  "name": "TİM Wings Kadın İhracatçı Kredisi",
+  "institution": "EXIMBANK",
+  "summary": "Kadın Girişimci Belgeli ihracatçıya Eximbank'ın en uygun TL faiziyle kredi.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/tim-wings-programi",
+  "legislationRef": "Türk Eximbank ürün sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Türk Eximbank ürün sayfası",
+      "url": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/krediler/tim-wings-programi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce bankadan firma limiti tahsis ettirilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.woman_founder",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kadın girişimci",
+        "messages": {
+          "fail": "Program kadın girişimcilere açık.",
+          "unknown": "Kadın girişimci: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.woman_entrepreneur_cert",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kadın Girişimci Belgesi",
+        "messages": {
+          "fail": "TSE'den Kadın Girişimci Belgesi alınmış olmalı.",
+          "unknown": "Kadın Girişimci Belgesi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "TL kredi",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "Hibe değildir, geri ödenir. Vade 3 yıla kadar. Limit firmaya göre belirlenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KADIN_GIRISIMCI_BELGESI"
+    },
+    {
+      "code": "IHRACAT_KAYITLARI"
+    }
+  ]
+}

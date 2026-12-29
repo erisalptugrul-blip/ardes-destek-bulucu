@@ -1,0 +1,121 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ISKUR-IEP",
+  "slug": "iskur-isbasi-egitim-programi",
+  "name": "İŞKUR İşbaşı Eğitim Programı",
+  "institution": "ISKUR",
+  "summary": "İşyerinizde eğittiğiniz katılımcının günlük ödemesini ve sigorta primini İŞKUR karşılar.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.iskur.gov.tr",
+  "legislationRef": "Aktif İşgücü Hizmetleri mevzuatı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İşverenlerin hak ve yükümlülükleri (İŞKUR)",
+      "url": "https://www.iskur.gov.tr/medya/elah1d0p/isbasi-egitim-programi-kapsaminda-isverenlerin-temel-haklari-ve-yukumlulukleri.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 şartları (Müşavirler Kulübü)",
+      "url": "https://musavirlerkulubu.com.tr/makale/iskur-isbasi-egitim-programlari-2026-kobiler-ve-mali-musavirler-icin-detayli-rehber",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Kontenjan ve bütçe il müdürlüğüne göre değişir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İşbaşı eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "İşbaşı eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Yeterli çalışan sayısı",
+        "messages": {
+          "fail": "En az 5 sigortalı çalışan gerekir; imalatta 2 çalışan yeterlidir.",
+          "unknown": "Çalışan sayısı girilmemiş."
+        },
+        "items": [
+          {
+            "type": "rule",
+            "fact": "company.employee_count",
+            "operator": "gte",
+            "value": 5,
+            "severity": "blocking",
+            "label": "En az 5 sigortalı çalışan",
+            "messages": {
+              "fail": "5'ten az.",
+              "unknown": "En az 5 sigortalı çalışan: bilgi girilmemiş."
+            }
+          },
+          {
+            "type": "group",
+            "logic": "all",
+            "label": "İmalatta en az 2 çalışan",
+            "items": [
+              {
+                "type": "rule",
+                "fact": "company.employee_count",
+                "operator": "gte",
+                "value": 2,
+                "severity": "blocking",
+                "label": "En az 2 çalışan",
+                "messages": {
+                  "fail": "2'den az.",
+                  "unknown": "En az 2 çalışan: bilgi girilmemiş."
+                }
+              },
+              {
+                "type": "rule",
+                "fact": "company.nace",
+                "operator": "nace_prefix_in",
+                "value": [
+                  "C"
+                ],
+                "severity": "blocking",
+                "label": "İmalat sektörü",
+                "messages": {
+                  "fail": "İmalat değil.",
+                  "unknown": "İmalat sektörü: bilgi girilmemiş."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Katılımcı ödemesi ve primi",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "İş arayan katılımcıya günlük 1.079,83 TL (2026). Çalışan sayısının en fazla %30'u kadar katılımcı alınır; katılımcıların bir bölümünü program sonunda işe alma taahhüdü istenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISKUR_KAYDI"
+    }
+  ]
+}

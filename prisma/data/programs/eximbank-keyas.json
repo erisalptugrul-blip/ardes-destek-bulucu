@@ -1,0 +1,67 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "EXIM-KEYAS",
+  "slug": "eximbank-keyas",
+  "name": "Eximbank Katılım Esaslı Yurt İçi Alacak Sigortası",
+  "institution": "EXIMBANK",
+  "summary": "Yurt içine yapılan vadeli mal satışının alacağını faizsiz esaslarla sigortalar.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/faizsiz-bankacilik/alacak-sigortasi/katilim-eseasli-yurt-ici-alacak-sigortasi-keyas",
+  "legislationRef": "Türk Eximbank ürün sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Türk Eximbank ürün sayfası",
+      "url": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/faizsiz-bankacilik/alacak-sigortasi/katilim-eseasli-yurt-ici-alacak-sigortasi-keyas",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/eximbank-katilim-eseasli-yurt-ici-alacak-sigortasi-keyas/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru Eximbank şubesine yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.participation_finance",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Katılım finansmanı tercihi",
+        "messages": {
+          "fail": "Ürün faizsiz finansman isteyenler için.",
+          "unknown": "Katılım finansmanı tercihi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yurt içi alacak sigortası",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "Prim ödenir. Karşılama oranı ve limit resmî sayfada yazmıyor, şubeden öğrenilmeli. Firmanın ya da grubunun mevcut Eximbank poliçesi sorulur."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

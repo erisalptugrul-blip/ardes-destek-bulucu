@@ -1,0 +1,104 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-YONDE",
+  "slug": "kosgeb-yonde-danismanlik-destegi",
+  "name": "KOSGEB YÖNDE Danışmanlık Desteği",
+  "institution": "KOSGEB",
+  "summary": "Dijital dönüşüm, yalın üretim ve sürdürülebilirlik raporu giderinin tamamı geri ödemesiz.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9165/yonde-yonderlik-ve-degerlendirme-destek-programi",
+  "legislationRef": "KOSGEB YÖNDE Yönergesi (12.10.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB program sayfası",
+      "url": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/9165/yonde-yonderlik-ve-degerlendirme-destek-programi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_consulting",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Danışmanlık veya analiz hizmeti",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Danışmanlık veya analiz hizmeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Sürdürülebilirlik raporu",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 200000,
+      "notes": "Rapor başına en fazla 100.000 TL, en çok 2 rapor. %100 hibe."
+    },
+    {
+      "name": "Dijital dönüşüm analizi ve yol haritası",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 40000,
+      "notes": "Hizmet başına en fazla 20.000 TL, en çok 2 kez, arada en az 1 yıl."
+    },
+    {
+      "name": "Yalın olgunluk analizi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 40000,
+      "notes": "Hizmet başına en fazla 20.000 TL."
+    },
+    {
+      "name": "Bağımsız değerlendirme",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Hizmet başına 150.000, toplam 450.000 TL. Yalnızca Teknoloji Hamlesi başvurusu yapanlara. Programın genel üst sınırı 700.000 TL."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

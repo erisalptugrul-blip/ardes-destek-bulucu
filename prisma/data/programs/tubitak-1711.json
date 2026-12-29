@@ -1,0 +1,94 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1711",
+  "slug": "tubitak-1711-yapay-zeka-ekosistem",
+  "name": "TÜBİTAK 1711 Yapay Zekâ Ekosistem Çağrısı",
+  "institution": "TUBITAK",
+  "summary": "Yapay zekâ çözümünü KOBİ teknoloji firması ve üniversiteyle birlikte geliştiren şirkete hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi",
+  "legislationRef": "TÜBİTAK 1711 2026 çağrısı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TÜBİTAK program sayfası",
+      "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1711-yapay-zeka-ekosistem-cagrisi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-1711/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 çağrısı",
+      "closesAt": "2026-10-02",
+      "note": "Yılda bir açılır. 2027 takvimi TÜBİTAK duyurusuyla netleşir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_ai",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yapay zekâ projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yapay zekâ projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.university_partner",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Üniversite ya da araştırma ortağı",
+        "messages": {
+          "fail": "Projede bir üniversite ya da araştırma kurumu bulunmalı.",
+          "unknown": "Üniversite ya da araştırma ortağı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ortak proje hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Proje bütçesi en fazla 10 milyon TL. Teknoloji sağlayıcı giderinin %70'i (müşteri büyükse %60'ı), müşterinin iş gücü giderinin %60'ı. Süre 24 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "PRODIS_ON_KAYIT"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-3294",
+  "slug": "sosyal-yardim-alanlarin-istihdami-tesviki",
+  "name": "Sosyal Yardım Alanı İşe Alma Teşviki",
+  "institution": "SGK",
+  "summary": "Düzenli sosyal yardım alınan haneden birini işe alan işverenin prim payını Aile Bakanlığı 1 yıl öder.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "3294 sayılı Kanun ek m.5",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "03294 teşviki 2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/08/17/sosyal-yardim-alanlarin-istihdamina-yonelik-tesvik-2026/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Aylık bildirgeler (MUHSGK) ilgili teşvik koduyla süresinde verilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_benefit",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Destek alan birini işe alma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Destek alan birini işe alma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İşveren prim payı",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Asgari ücret üzerinden sigorta primi işveren payının tamamı, 1 yıl. Kişi İŞKUR'a kayıtlı işsiz olmalı ve hanesine son bir yılda en az bir kez düzenli nakdi yardım yapılmış olmalı. Önceki yılın ortalama çalışan sayısına ek işe alım gerekir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

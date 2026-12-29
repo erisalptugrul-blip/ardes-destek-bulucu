@@ -1,0 +1,81 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "EXIM-KATILIM-SIGORTA",
+  "slug": "eximbank-katilim-sigorta",
+  "name": "Eximbank Katılım Esaslı Alacak Sigortası",
+  "institution": "EXIMBANK",
+  "summary": "Yurt dışı alıcı ödemezse zararın %90'ını karşılayan, faizsiz esaslı sigorta.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/faizsiz-bankacilik/katilim-bankaciligi-urunleri/katilim-esasli-alacak-sigortasi",
+  "legislationRef": "Türk Eximbank ürün sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Türk Eximbank ürün sayfası",
+      "url": "https://www.eximbank.gov.tr/tr/urun-ve-hizmetlerimiz/faizsiz-bankacilik/katilim-bankaciligi-urunleri/katilim-esasli-alacak-sigortasi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/eximbank-katilim-esasli-alacak-sigortasi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru Eximbank şubesine yapılır. Sevkiyattan önce poliçe ve alıcı limiti alınmış olmalı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.participation_finance",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Katılım finansmanı tercihi",
+        "messages": {
+          "fail": "Ürün faizsiz finansman isteyenler için.",
+          "unknown": "Katılım finansmanı tercihi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Alacak sigortası",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "Prim ödenir. Zararın %90'ı karşılanır. 360 güne kadar vadeli satışlar girer. Sevkiyattan önce alıcı limiti alınmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

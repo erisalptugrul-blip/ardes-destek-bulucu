@@ -1,0 +1,88 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-COKTEHLIKELI",
+  "slug": "cok-tehlikeli-isyerleri-issizlik-primi-tesviki",
+  "name": "Çok Tehlikeli İşyeri Prim İndirimi",
+  "institution": "SGK",
+  "summary": "3 yıl ağır iş kazası yaşamayan çok tehlikeli sınıftaki işyerlerinde işsizlik sigortası işveren payı yarıya iner.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "4447 sayılı Kanun ek m.4",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Çok tehlikeli işyeri teşviki 2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/08/06/cok-tehlikeli-sinifta-yer-alan-isyerleri-icin-issizlik-sigortasi-primi-tesviki-2026/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Üç tam takvim yılı kazasız geçince başlar, 3 yıl sürer."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 11,
+        "severity": "blocking",
+        "label": "En az 11 çalışan",
+        "messages": {
+          "fail": "Çok tehlikeli işyerlerinde toplam en az 11 çalışan gerekir.",
+          "unknown": "En az 11 çalışan: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.hazard_no_accident",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Çok tehlikeli sınıf ve kazasız 3 yıl",
+        "messages": {
+          "fail": "İşyeri çok tehlikeli sınıfta olmalı ve 3 takvim yılında ağır iş kazası yaşanmamalı.",
+          "unknown": "Çok tehlikeli sınıf ve kazasız 3 yıl: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Prim indirimi",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "İşsizlik sigortası işveren payı %2 yerine %1 uygulanır, 3 yıl. İş güvenliği uzmanı ve işyeri hekimi sözleşmesi İSG-KATİP'te kayıtlı olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISG_SOZLESMESI"
+    }
+  ]
+}

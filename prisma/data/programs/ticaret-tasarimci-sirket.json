@@ -1,0 +1,100 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-TASARIM",
+  "slug": "tasarimci-sirket-ve-tasarim-ofisi-destegi",
+  "name": "Tasarımcı Şirket ve Tasarım Ofisi Desteği",
+  "institution": "TICARET",
+  "summary": "Moda ve endüstriyel tasarım şirketinin yurt dışı tescil, tanıtım, kira ve personel giderine %50 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/tasarimci-sirket-ve-tasarim-ofisi-destegi",
+  "legislationRef": "5973 sayılı Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limit özeti (DestekPusula, Bakanlığa atıfla)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-tasarimci-sirket-ve-tasarim-ofisi-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru Destek Yönetim Sistemi (DYS) üzerinden yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "M.74.1"
+        ],
+        "severity": "blocking",
+        "label": "Tasarım faaliyeti",
+        "messages": {
+          "fail": "Destek moda ve endüstriyel tasarım şirketlerine açık.",
+          "unknown": "Tasarım faaliyeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.designer_owned",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tasarımcı ortaklı şirket",
+        "messages": {
+          "fail": "Hisselerin yarıdan fazlası tasarımcı ortaklara ait olmalı.",
+          "unknown": "Tasarımcı ortaklı şirket: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yıllık destek üst sınırı",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 24656061,
+      "notes": "Giderin %50'si, 4 yıl. Her gider türünün ayrıca alt sınırı var. Tasarım ofisinde en az 3 tasarımcı çalışmalı. Önce Bakanlık onayı alınır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

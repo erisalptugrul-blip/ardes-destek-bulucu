@@ -1,0 +1,110 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AB-EIC",
+  "slug": "ab-eic",
+  "name": "EIC Accelerator (Ufuk Avrupa)",
+  "institution": "AB",
+  "summary": "Çığır açan buluşu olan KOBİ'ye 2,5 milyon avroya kadar hibe ve 10 milyon avroya kadar ortaklık yatırımı.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+  "legislationRef": "EIC Çalışma Programı 2026",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "EIC program sayfası",
+      "url": "https://eic.ec.europa.eu/eic-funding-opportunities/eic-accelerator_en",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ab-eic-accelerator/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Kısa başvuru yıl boyu alınır; tam başvuru tarihleri AB portalında ilan edilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.prototype_validated",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Denenmiş buluş",
+        "messages": {
+          "fail": "Buluşun ilgili ortamda denenmiş olması gerekir.",
+          "unknown": "Denenmiş buluş: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Hibe",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "2,5 milyon avronun altında, giderin %70'i. Süre 24 ay."
+    },
+    {
+      "name": "Ortaklık yatırımı",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "1-10 milyon avro. Karşılığında şirketten pay verilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-KOOPDES",
+  "slug": "tb-koopdes",
+  "name": "KOOP-DES Kooperatif Desteği",
+  "institution": "TICARET",
+  "summary": "Kadın kooperatifinin makine ve personel giderine %50-75 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://esnafkoop.ticaret.gov.tr/duyurular/2026-yili-kooperatiflerin-desteklenmesi-programi-koop-des-duyurusu",
+  "legislationRef": "KOOP-DES 2026 duyurusu",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ticaret Bakanlığı 2026 duyurusu",
+      "url": "https://esnafkoop.ticaret.gov.tr/duyurular/2026-yili-kooperatiflerin-desteklenmesi-programi-koop-des-duyurusu",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-koop-des-kooperatifcilik-proje-destegi-80deb0/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 dönemi",
+      "closesAt": "2026-05-15",
+      "note": "2026 dönemi kapandı. Yeni dönem Bakanlık duyurusuyla açılır.",
+      "opensAt": "2026-04-13"
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "KOOPERATIF",
+        "severity": "blocking",
+        "label": "Kooperatif",
+        "messages": {
+          "fail": "Program kooperatiflere açık.",
+          "unknown": "Kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.women_coop",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kadın kooperatifi",
+        "messages": {
+          "fail": "Ortakların çoğunluğu kadın olmalı.",
+          "unknown": "Kadın kooperatifi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Makine alımı",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Proje tutarı en fazla 1 milyon TL. İl grubuna göre %50 ya da %75'i ödenir; ortaklarının %90'ı kadınsa her ilde %75."
+    },
+    {
+      "name": "Nitelikli personel",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Bir kişi için yılda 420 bin, iki kişi için 840 bin TL proje tutarına aynı oran uygulanır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-GENC",
+  "slug": "genc-girisimci-kazanc-istisnasi",
+  "name": "Genç Girişimci Kazanç İstisnası",
+  "institution": "GIB",
+  "summary": "İlk kez iş kuran 29 yaş altı şahıs işletmesi sahiplerinin yıllık 400.000 TL kazancı 3 yıl gelir vergisinden istisna.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Gelir Vergisi Kanunu mükerrer m.20",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026 şartları ve tutarı (JournalCPA)",
+      "url": "https://journalcpa.com/tr/yazilar/genc-girisimci-istisnasi-2026/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "GİB kaynaklı özet (Masen)",
+      "url": "https://www.masen.com.tr/genc-girisimci-istisnasi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "İşe başlama süresinde bildirilmeli, istisna yıllık beyannamede gösterilmeli."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "SAHIS",
+        "severity": "blocking",
+        "label": "Şahıs işletmesi",
+        "messages": {
+          "fail": "Limited ve anonim şirket ortakları yararlanamaz.",
+          "unknown": "Şahıs işletmesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.age_years",
+        "operator": "lte",
+        "value": 3,
+        "severity": "blocking",
+        "label": "İlk 3 vergilendirme dönemi",
+        "messages": {
+          "fail": "İstisna ilk 3 vergilendirme dönemi için geçerli.",
+          "unknown": "İlk 3 vergilendirme dönemi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.founder_first_under_29",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İlk kez mükellef ve 29 yaş altı",
+        "messages": {
+          "fail": "İlk kez mükellef olan ve işe başlarken 29 yaşını doldurmamış girişimciler yararlanır.",
+          "unknown": "İlk kez mükellef ve 29 yaş altı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Gelir vergisi istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "2026 için yıllık 400.000 TL kazanç vergiden istisna. Tutar ciroya değil kazanca uygulanır. Bağ-Kur prim desteği 1 Ocak 2026'da kaldırıldı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+import { AdminGate } from "@/modules/admin/components/AdminGate";
+
+export default function AdminLayout({ children }: LayoutProps<"/admin">) {
+  return <AdminGate>{children}</AdminGate>;
+}

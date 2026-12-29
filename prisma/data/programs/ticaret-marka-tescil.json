@@ -1,0 +1,99 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-MARKA",
+  "slug": "ticaret-bakanligi-yurt-disi-marka-tescil-destegi",
+  "name": "Ticaret Bakanlığı Yurt Dışı Marka Tescil Desteği",
+  "institution": "TICARET",
+  "summary": "Markanızın yurt dışında tescili ve korunması için yapılan giderlerin %50'si, en fazla 4 yıl.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar, m.4",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limitleri (Banka Teklifi)",
+      "url": "https://bankateklifi.com/kobi-rehberi/kobiler-icin-devlet-ihracat-destekleri-rehberi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru, harcama yapıldıktan sonra Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süre ilgili genelgede belirlenir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_trademark",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı marka tescil planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı marka tescil planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.turkish_trademark",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Türkiye'de tescilli marka",
+        "messages": {
+          "fail": "Önce markanın Türkiye'de tescilli olması gerekir.",
+          "unknown": "Türkiye'de tescilli marka: bilgi girilmemiş."
+        },
+        "hint": "TÜRKPATENT'e marka tescil başvurusu yapın.",
+        "ref": "5973 s. Karar m.4"
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Tescil ve koruma giderleri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 3698274,
+      "notes": "Giderin %50'si; yıllık üst limit (2026), en fazla 4 yıl. Hedef ülkelerde oran artabilir, toplam destek giderin %75'ini geçemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "MARKA_TESCIL_TR"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

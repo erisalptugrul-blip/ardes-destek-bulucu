@@ -1,0 +1,95 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-CKA",
+  "slug": "ajans-cka",
+  "name": "ÇKA Teknik Destek Programı",
+  "institution": "CKA",
+  "summary": "Adana ve Mersin'deki kooperatiflere 300 bin TL'ye kadar eğitim ve danışmanlık.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.cka.org.tr/uploads/current_supports_categories_v/2026-teknik-destek-programi-son-2.pdf",
+  "legislationRef": "2026 başvuru rehberi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ajans duyurusu",
+      "url": "https://www.cka.org.tr/uploads/current_supports_categories_v/2026-teknik-destek-programi-son-2.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/cka-2026-yili-teknik-destek-programi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 Kasım-Aralık dönemi",
+      "closesAt": "2026-12-24",
+      "note": "KAYS başvurusu 24 Aralık 23.59'da kapanır, taahhütname 31 Aralık'a kadar gönderilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "KOOPERATIF",
+        "severity": "blocking",
+        "label": "Kooperatif",
+        "messages": {
+          "fail": "Program kooperatiflere açık.",
+          "unknown": "Kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "01",
+          "33"
+        ],
+        "severity": "blocking",
+        "label": "Adana veya Mersin",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Adana veya Mersin: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Eğitim ve danışmanlık",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "Eğitimde 250 bin, danışmanlıkla birlikte 300 bin TL. Hizmeti ajans satın alır, para ödenmez. Süre 6 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    }
+  ]
+}

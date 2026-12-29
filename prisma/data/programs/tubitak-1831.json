@@ -1,0 +1,85 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1831",
+  "slug": "tubitak-1831-yesil-inovasyon-mentorluk",
+  "name": "TÜBİTAK 1831 Yeşil İnovasyon Mentörlük",
+  "institution": "TUBITAK",
+  "summary": "KOBİ'nin yeşil dönüşüm yol haritası için uzman desteğinin %90'ına, 279 bin TL'ye kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1831-yesil-inovasyon-teknoloji-mentorluk-cagrisi",
+  "legislationRef": "TÜBİTAK 1831-2024-1 Çağrı Duyurusu",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Tutar ve şart özeti (DestekPusula, TÜBİTAK'a atıfla)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-1831/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Mentörlük hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 279000,
+      "notes": "Hizmet bütçesi en fazla 310.000 TL, %90'ı hibe. KDV'yi şirket öder. Süre 3-6 ay. Uzman TÜBİTAK'ın listesinden seçilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "PRODIS_ON_KAYIT"
+    }
+  ]
+}

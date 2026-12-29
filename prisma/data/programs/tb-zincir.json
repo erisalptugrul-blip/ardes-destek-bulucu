@@ -1,0 +1,109 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-ZINCIR",
+  "slug": "tb-zincir",
+  "name": "Çok Kanallı Zincir Mağaza Desteği",
+  "institution": "TICARET",
+  "summary": "Türkiye'de 100 mağazası olan zincirin yurt dışı mağaza ve franchise giderinin %50'si.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/cok-kanalli-zincir-magaza-destegi",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ticaret Bakanlığı genelge sayfası",
+      "url": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/cok-kanalli-zincir-magaza-destegi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-cok-kanalli-zincir-magaza-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce Bakanlıktan kapsam onayı alınır, başvuru DYS'den yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_unit",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışında mağaza planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışında mağaza planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.turkish_trademark",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Türkiye'de tescilli marka",
+        "messages": {
+          "fail": "Önce markanın Türkiye'de tescilli olması gerekir.",
+          "unknown": "Türkiye'de tescilli marka: bilgi girilmemiş."
+        },
+        "hint": "TÜRKPATENT'e marka tescil başvurusu yapın."
+      },
+      {
+        "type": "rule",
+        "fact": "extra.stores_100",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Aynı markayla 100 mağaza",
+        "messages": {
+          "fail": "Türkiye'de aynı markayla en az 100 mağaza gerekir.",
+          "unknown": "Aynı markayla 100 mağaza: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yurt dışı mağaza giderleri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 317524608,
+      "notes": "Giderin %50'si. Yıllık 2026 üst limiti, 5 yıl; bir kez uzayabilir. Marka, bir Madrid Protokolü ülkesinde de en az bir yıldır tescilli olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "MARKA_TESCIL_TR"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

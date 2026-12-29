@@ -1,0 +1,74 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SINEMA-YABANCI",
+  "slug": "sinema-yabanci",
+  "name": "Yabancı Film Yapım Desteği",
+  "institution": "KULTUR",
+  "summary": "Türkiye'de çekilen yabancı filmin yurt içi harcamasının %30'una kadar geri ödeme.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://sinema.ktb.gov.tr",
+  "legislationRef": "Sinema Sektörünün Desteklenmesi Hakkında Yönetmelik",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Yönetmelik değişikliği, 18.06.2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/06/18/sinema-destek-yonetmeligi-degisti-basvuru-ve-destek-kurallari-guncellendi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuruyu Türkiye'deki yapımcı yapar; dosyayı komisyon değerlendirir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.59.11",
+          "J.59.12"
+        ],
+        "severity": "blocking",
+        "label": "Film ve dizi yapımı",
+        "messages": {
+          "fail": "Destek film yapımcılarına açık.",
+          "unknown": "Film ve dizi yapımı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.foreign_production",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yabancı film yapımı",
+        "messages": {
+          "fail": "Türkiye'de çekilecek yabancı yapım gerekir.",
+          "unknown": "Yabancı film yapımı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Harcama iadesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Bakanlığın kabul ettiği yurt içi harcamanın en fazla %30'u."
+    }
+  ],
+  "documents": [
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

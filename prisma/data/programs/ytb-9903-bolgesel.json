@@ -1,0 +1,367 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "YTB-9903",
+  "slug": "yatirim-tesvik-belgesi-9903",
+  "name": "Yatırım Teşvik Belgesi – Hedef ve Öncelikli Yatırımlar (9903)",
+  "institution": "SANAYI",
+  "summary": "Asgari sabit yatırım tutarını aşan yatırımlara KDV istisnası, gümrük muafiyeti, vergi indirimi ve bölgeye göre süreli SGK işveren hissesi desteği.",
+  "supportTypes": [
+    "KDV_ISTISNASI",
+    "GUMRUK_MUAFIYETI",
+    "VERGI_INDIRIMI",
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.yatirimadestek.gov.tr",
+  "legislationRef": "9903 sayılı Yatırımlarda Devlet Yardımları Hakkında Karar; Uygulama Tebliği (2025/1)",
+  "effectiveFrom": "2025-05-30",
+  "changeNote": "Teşvik edilen konular Karar EK-3 listesine göre güncellendi.",
+  "sources": [
+    {
+      "title": "9903 sayılı Karar ve ekleri, EK-3 (yatirimadestek.gov.tr)",
+      "url": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/karar-yatirim_tesvik_uygulamalari.pdf",
+      "accessedAt": "2026-12-23"
+    },
+    {
+      "title": "9903 sayılı Karar metni (Alomaliye) – asgari sabit yatırım tutarı",
+      "url": "https://www.alomaliye.com/2025/05/30/yatirimlarda-devlet-yardimlari-hakkinda-karar-karar-sayisi-9903/",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "title": "Bölgesel SGK teşviki süreleri (MuhasebeTR)",
+      "url": "https://www.muhasebetr.com/guncelmevzuat/mevzuat_oku.php?mevzuat_id=6935",
+      "accessedAt": "2026-12-21"
+    },
+    {
+      "title": "Yatırıma katkı oranları (MuhasebeTR)",
+      "url": "https://www.muhasebetr.com/appp/yazarlarimiz/koray/0570/",
+      "accessedAt": "2026-12-21"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru E-TUYS üzerinden, yatırıma başlamadan yapılır. Hayvancılık, otel, yurt, depo ve veri merkezi gibi konularda ayrıca kapasite şartı aranır (Karar EK-3)."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Bölgeye göre asgari sabit yatırım tutarı",
+        "messages": {
+          "fail": "Planlanan yatırım, bulunduğunuz bölgedeki asgari sabit yatırım tutarının altında (1-2. bölge: 12 milyon TL, 3-6. bölge: 6 milyon TL).",
+          "unknown": "İl veya planlanan yatırım tutarı girilmemiş."
+        },
+        "ref": "Karar m.5/2; Tebliğ 2025/1",
+        "items": [
+          {
+            "type": "group",
+            "logic": "all",
+            "label": "1-2. bölgede en az 12 milyon TL",
+            "items": [
+              {
+                "type": "rule",
+                "fact": "company.investment_region",
+                "operator": "lte",
+                "value": 2,
+                "label": "1. veya 2. bölge",
+                "messages": {
+                  "fail": "1-2. bölgede değil."
+                }
+              },
+              {
+                "type": "rule",
+                "fact": "investment.amount",
+                "operator": "gte",
+                "value": 12000000,
+                "label": "En az 12 milyon TL yatırım",
+                "messages": {
+                  "fail": "Yatırım 12 milyon TL'nin altında."
+                }
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "logic": "all",
+            "label": "3-6. bölgede en az 6 milyon TL",
+            "items": [
+              {
+                "type": "rule",
+                "fact": "company.investment_region",
+                "operator": "gte",
+                "value": 3,
+                "label": "3-6. bölge",
+                "messages": {
+                  "fail": "3-6. bölgede değil."
+                }
+              },
+              {
+                "type": "rule",
+                "fact": "investment.amount",
+                "operator": "gte",
+                "value": 6000000,
+                "label": "En az 6 milyon TL yatırım",
+                "messages": {
+                  "fail": "Yatırım 6 milyon TL'nin altında."
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "in_list",
+        "value": "TESVIK_KONULARI",
+        "severity": "blocking",
+        "label": "Teşvik edilen yatırım konusu",
+        "messages": {
+          "fail": "Faaliyet alanınız, Karar'ın EK-3 listesindeki teşvik edilen yatırım konuları arasında değil.",
+          "unknown": "Faaliyet alanı girilmemiş."
+        },
+        "ref": "Karar m.5/1 ve EK-3"
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Plastik ve basımda en az 100 milyon TL",
+        "messages": {
+          "fail": "Plastik ürün imalatı ve basım yatırımlarında en az 100 milyon TL yatırım aranır."
+        },
+        "ref": "EK-3",
+        "items": [
+          {
+            "type": "rule",
+            "fact": "company.nace",
+            "operator": "nace_prefix_not_in",
+            "value": [
+              "C.18",
+              "C.22.2"
+            ],
+            "label": "Plastik ve basım dışında bir sektör",
+            "messages": {
+              "fail": "Bu sektörde ek şart aranır."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "investment.amount",
+            "operator": "gte",
+            "value": 100000000,
+            "label": "En az 100 milyon TL yatırım",
+            "messages": {
+              "fail": "En az 100 milyon TL yatırım gerekir."
+            }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Kağıtta en az 30 milyon TL",
+        "messages": {
+          "fail": "Kağıt yatırımlarında 6. bölge dışında en az 30 milyon TL yatırım aranır."
+        },
+        "ref": "EK-3",
+        "items": [
+          {
+            "type": "rule",
+            "fact": "company.nace",
+            "operator": "nace_prefix_not_in",
+            "value": [
+              "C.17"
+            ],
+            "label": "Kağıt dışında bir sektör",
+            "messages": {
+              "fail": "Bu sektörde ek şart aranır."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "company.investment_region",
+            "operator": "eq",
+            "value": 6,
+            "label": "6. bölgede yatırım",
+            "messages": {
+              "fail": "Yatırım 6. bölgede değil."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "investment.amount",
+            "operator": "gte",
+            "value": 30000000,
+            "label": "En az 30 milyon TL yatırım",
+            "messages": {
+              "fail": "En az 30 milyon TL yatırım gerekir."
+            }
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Çağrı merkezinde 6. bölge",
+        "messages": {
+          "fail": "Çağrı merkezi yatırımı yalnızca 6. bölgede teşvik edilir."
+        },
+        "ref": "EK-3",
+        "items": [
+          {
+            "type": "rule",
+            "fact": "company.nace",
+            "operator": "nace_prefix_not_in",
+            "value": [
+              "N.82.20"
+            ],
+            "label": "Çağrı merkezi dışında bir sektör",
+            "messages": {
+              "fail": "Bu sektörde ek şart aranır."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "company.investment_region",
+            "operator": "eq",
+            "value": 6,
+            "label": "6. bölgede yatırım",
+            "messages": {
+              "fail": "Yatırım 6. bölgede değil."
+            }
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "fact": "company.investment_region",
+        "operator": "gte",
+        "value": 4,
+        "severity": "scoring",
+        "label": "Daha yüksek destekli bölge (4-6)"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "KDV istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Belge kapsamındaki yerli ve ithal makine-teçhizat alımlarında."
+    },
+    {
+      "name": "Gümrük vergisi muafiyeti",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Belge kapsamındaki ithal makine-teçhizat için."
+    },
+    {
+      "name": "Vergi indirimi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Yatırıma katkı oranı Hedef Yatırımlarda %20, Öncelikli Yatırımlarda %30; katkı tutarına ulaşılana kadar kurumlar/gelir vergisi %60 indirimli uygulanır."
+    },
+    {
+      "name": "Sigorta primi işveren hissesi desteği – 1 yıl",
+      "notes": "2. bölgedeki yatırımlar için.",
+      "kind": "sgk",
+      "calc": "info_only",
+      "when": {
+        "fact": "company.investment_region",
+        "operator": "eq",
+        "value": 2
+      }
+    },
+    {
+      "name": "Sigorta primi işveren hissesi desteği – 2 yıl",
+      "notes": "3. bölgedeki yatırımlar için.",
+      "kind": "sgk",
+      "calc": "info_only",
+      "when": {
+        "fact": "company.investment_region",
+        "operator": "eq",
+        "value": 3
+      }
+    },
+    {
+      "name": "Sigorta primi işveren hissesi desteği – 4 yıl",
+      "notes": "4. bölgedeki yatırımlar için.",
+      "kind": "sgk",
+      "calc": "info_only",
+      "when": {
+        "fact": "company.investment_region",
+        "operator": "eq",
+        "value": 4
+      }
+    },
+    {
+      "name": "Sigorta primi işveren hissesi desteği – 8 yıl",
+      "notes": "5. bölgedeki yatırımlar için.",
+      "kind": "sgk",
+      "calc": "info_only",
+      "when": {
+        "fact": "company.investment_region",
+        "operator": "eq",
+        "value": 5
+      }
+    },
+    {
+      "name": "Sigorta primi işveren hissesi desteği – 12 yıl",
+      "notes": "6. bölgedeki yatırımlar için.",
+      "kind": "sgk",
+      "calc": "info_only",
+      "when": {
+        "fact": "company.investment_region",
+        "operator": "eq",
+        "value": 6
+      }
+    },
+    {
+      "name": "Sigorta primi (işçi hissesi) desteği",
+      "kind": "sgk",
+      "calc": "info_only",
+      "when": {
+        "fact": "company.investment_region",
+        "operator": "eq",
+        "value": 6
+      },
+      "notes": "6. bölgedeki yatırımlar için."
+    }
+  ],
+  "documents": [
+    {
+      "code": "YATIRIM_PROJE_BILGILERI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI",
+      "when": {
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ]
+      }
+    },
+    {
+      "code": "IMZA_SIRKULERI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "KAPASITE_RAPORU",
+      "mandatory": false
+    }
+  ]
+}

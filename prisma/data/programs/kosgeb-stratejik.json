@@ -1,0 +1,116 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-STRATEJIK",
+  "slug": "kosgeb-stratejik",
+  "name": "KOSGEB Stratejik Ürün Destek Programı",
+  "institution": "KOSGEB",
+  "summary": "Sanayi Hamlesi'nde kesin başvuruya çağrılan şirketin personel giderine 10 milyon TL geri ödemeli destek.",
+  "supportTypes": [
+    "GERI_ODEMELI",
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6492/stratejik-urun-destek-programi",
+  "legislationRef": "KOSGEB Stratejik Ürün Destek Programı Yönergesi (06.05.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB program sayfası",
+      "url": "https://www.kosgeb.gov.tr/site/tr/genel/destekdetay/6492/stratejik-urun-destek-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/kosgeb-stratejik-urun-destek-programi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Sanayi ve Teknoloji Bakanlığının Hamle çağrılarına bağlıdır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.hamle_invited",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Hamle kesin başvuru daveti",
+        "messages": {
+          "fail": "Bakanlığın kesin başvuru daveti gerekir.",
+          "unknown": "Hamle kesin başvuru daveti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Personel gideri",
+      "kind": "geri_odemeli",
+      "calc": "fixed",
+      "min": 0,
+      "max": 10000000,
+      "notes": "Giderin %80'i, faizsiz ve geri ödemeli. Proje süresi 24 ay."
+    },
+    {
+      "name": "Bağımsız değerlendirme",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 50000,
+      "notes": "Rapor giderinin tamamı, geri ödemesiz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "IS_PLANI"
+    }
+  ]
+}

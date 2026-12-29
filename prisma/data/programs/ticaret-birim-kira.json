@@ -1,0 +1,116 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-KIRA",
+  "slug": "ticaret-bakanligi-yurt-disi-birim-kira-destegi",
+  "name": "Ticaret Bakanlığı Yurt Dışı Birim Kira Desteği",
+  "institution": "TICARET",
+  "summary": "Türkiye'de üretilen ürünleri sattığınız yurt dışı mağaza, depo, ofis veya showroom kirasının %50'si.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar, m.11",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limitleri (Banka Teklifi)",
+      "url": "https://bankateklifi.com/kobi-rehberi/kobiler-icin-devlet-ihracat-destekleri-rehberi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 birim kira limiti (YouPlus)",
+      "url": "https://youplusconsulting.com/destekler/ticaret-bakanligi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru, harcama yapıldıktan sonra Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süre ilgili genelgede belirlenir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_unit",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı mağaza, depo veya ofis planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı mağaza, depo veya ofis planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "Q.86",
+          "R.93.1",
+          "H"
+        ],
+        "severity": "blocking",
+        "label": "Mal ihracatına uygun sektör",
+        "messages": {
+          "fail": "Bu destek mal ihracatı içindir. Hizmet sektörleri 10962 sayılı Karar'daki desteklerden yararlanır.",
+          "unknown": "Mal ihracatına uygun sektör: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kira giderleri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 9862972,
+      "notes": "Kiranın %50'si; birim başına yıllık üst limit (2026). Ülke başına en fazla 4 yıl, şirket başına en fazla 25 birim. Ürünler Türkiye'de üretilmiş olmalı. Hedef ülkelerde oran artabilir, toplam destek giderin %75'ini geçemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KIRA_SOZLESMESI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

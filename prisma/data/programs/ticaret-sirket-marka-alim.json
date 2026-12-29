@@ -1,0 +1,125 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-SIRKET-ALIM",
+  "slug": "sirket-ve-marka-alim-destegi",
+  "name": "Yurt Dışı Şirket ve Marka Alım Desteği",
+  "institution": "TICARET",
+  "summary": "Satın alınan yabancı şirket ya da markanın kira ve tanıtım giderine %50 hibe; ileri teknoloji alımında danışmanlık ve faiz desteği.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/sirket-ve-marka-alim-destegi",
+  "legislationRef": "5973 sayılı Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limit özeti (DestekPusula, Bakanlığa atıfla)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-sirket-ve-marka-alim-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru Destek Yönetim Sistemi (DYS) üzerinden yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_brand_acquisition",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışında şirket veya marka alımı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışında şirket veya marka alımı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "Q.86",
+          "R.93.1",
+          "H"
+        ],
+        "severity": "blocking",
+        "label": "Mal ihracatına uygun sektör",
+        "messages": {
+          "fail": "Bu destek mal ihracatı içindir. Hizmet sektörleri 10962 sayılı Karar'daki desteklerden yararlanır.",
+          "unknown": "Mal ihracatına uygun sektör: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Tanıtım",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 15000000,
+      "notes": "Giderin %50'si, en fazla 4 yıl. Birim bulunan ülkede üst sınır 9,5 milyon TL."
+    },
+    {
+      "name": "Kira",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 7500000,
+      "notes": "Birim başına yıllık. Giderin %50'si, ülke başına 4 yıl, en fazla 25 birim."
+    },
+    {
+      "name": "Danışmanlık ve kredi faizi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Yalnızca ileri teknoloji şirketi alımında. Danışmanlıkta %50 ve 28 milyon TL'ye kadar; faizde TL kredide 5, dövizde 2 puan, 171 milyon TL'ye kadar."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

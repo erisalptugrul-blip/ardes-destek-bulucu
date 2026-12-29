@@ -1,0 +1,106 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-HEYET",
+  "slug": "sektorel-ticaret-heyeti",
+  "name": "Sektörel Ticaret ve Alım Heyetleri",
+  "institution": "TICARET",
+  "summary": "İhracatçı birliği ve odaların düzenlediği heyetlere katılanların yol, konaklama ve görüşme giderinin yarısı desteklenir.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/sektorel-ticaret-heyeti-ve-alim-heyeti-destekleri",
+  "legislationRef": "5973 sayılı Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limit özeti (DestekPusula, Bakanlığa atıfla)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-sektorel-ticaret-heyeti-ve-alim-heyeti-destekleri/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Tek başına başvurulmaz. Bağlı olduğunuz birlik ya da odanın heyet takvimine katılırsınız."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_market_research",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı iş gezisi planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı iş gezisi planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "Q.86",
+          "R.93.1",
+          "H"
+        ],
+        "severity": "blocking",
+        "label": "Mal ihracatına uygun sektör",
+        "messages": {
+          "fail": "Bu destek mal ihracatı içindir. Hizmet sektörleri 10962 sayılı Karar'daki desteklerden yararlanır.",
+          "unknown": "Mal ihracatına uygun sektör: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Heyet giderinin %50'si",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Destek heyeti düzenleyen kuruluşa ödenir, katılımcı payı düşer. 2026 üst sınırı ticaret heyetinde 7.396.548, alım heyetinde 6.164.697 TL."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACATCI_BIRLIGI_UYELIK"
+    }
+  ]
+}

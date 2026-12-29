@@ -1,0 +1,85 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-HIZMET",
+  "slug": "hizmet-ihracati-kazanc-indirimi",
+  "name": "Hizmet İhracatı Kazanç İndirimi",
+  "institution": "GIB",
+  "summary": "Yurt dışına yazılım, mühendislik, tasarım, çağrı merkezi, eğitim veya sağlık hizmeti satanların bu kazancının tamamı vergiden indirilir.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Kurumlar Vergisi Kanunu m.10/1-ğ, Gelir Vergisi Kanunu m.89",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Oranın %100'e çıkması (Ensonhaber)",
+      "url": "https://www.ensonhaber.com/vergi-istisna-ve-tesvikleri-kapsami-yenilendi-yuzde-100-indirim-h1530630",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Hizmet ihracatı vergi avantajları (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/05/17/hizmet-ihracati-kazanc-ve-kurumlar-vergisi-indirimi-asgari-kurumlar-vergisi-ve-kdv-istisnasi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yok; yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.62",
+          "J.63",
+          "M.69.20",
+          "M.71",
+          "M.74.1",
+          "N.82.20",
+          "P.85",
+          "Q.86"
+        ],
+        "severity": "blocking",
+        "label": "Kapsamdaki hizmet sektörü",
+        "messages": {
+          "fail": "İndirim yazılım, mühendislik, mimarlık, tasarım, muhasebe, çağrı merkezi, veri işleme, eğitim ve sağlık hizmetleri içindir.",
+          "unknown": "Kapsamdaki hizmet sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışına hizmet satmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "Yurt dışına hizmet satmak: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kazanç indirimi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Yurt dışından elde edilen hizmet kazancının %100'ü, gelirin tamamı Türkiye'ye getirilirse indirilir. 1 Ocak 2026'dan beri geçerli. Asgari kurumlar vergisi ayrıca hesaplanabilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IHRACAT_KAYITLARI"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1707",
+  "slug": "tubitak-1707-siparise-dayali-ar-ge",
+  "name": "TÜBİTAK 1707 Siparişe Dayalı Ar-Ge Çağrısı",
+  "institution": "TUBITAK",
+  "summary": "Bir müşteri firmanın siparişiyle yapılan Ar-Ge projesinde KOBİ tedarikçinin giderine %40 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr",
+  "legislationRef": "TÜBİTAK 1707 2026-3 çağrı duyurusu",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "1707 çağrı özeti (4K Yönetim)",
+      "url": "https://www.4kyonetim.com.tr/tubitak-1707-siparise-dayali-ar-ge-kobi-destekleme-cagrisi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Uzatılan tarih (Busana)",
+      "url": "https://busana.com.tr/blog/tubitak-1507-2026-2-cagrisi-uzatildi-son-iki-hafta-rehberi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026-3 çağrısı",
+      "opensAt": "2026-09-01",
+      "closesAt": "2026-11-27",
+      "note": "2026'da üç çağrı açıldı. 2027 takvimi TÜBİTAK duyurusuyla netleşir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.rd_customer_order",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Sipariş veren veya alan ortak firma",
+        "messages": {
+          "fail": "Müşteri ve tedarikçi firmanın birlikte başvurması gerekir.",
+          "unknown": "Sipariş veren veya alan ortak firma: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Tedarikçiye Ar-Ge hibesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 4000000,
+      "notes": "Proje bütçesi en fazla 10 milyon TL. Giderin %40'ını TÜBİTAK, en az %40'ını müşteri firma karşılar. Tedarikçi KOBİ olmalı. Süre en fazla 24 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_BIRLIGI_SOZLESMESI"
+    },
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

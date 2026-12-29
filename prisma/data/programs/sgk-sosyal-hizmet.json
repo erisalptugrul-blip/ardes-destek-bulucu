@@ -1,0 +1,59 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-2828",
+  "slug": "sosyal-hizmetlerden-yararlananlarin-istihdami-tesviki",
+  "name": "Devlet Korumasında Yetişeni İşe Alma Teşviki",
+  "institution": "SGK",
+  "summary": "Sosyal hizmetlerden yararlanmış hak sahibi birini işe aldığınızda primlerin tamamını Hazine 5 yıl öder.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "2828 sayılı Kanun ek m.1",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Aylık bildirgeler (MUHSGK) ilgili teşvik koduyla süresinde verilir. Hak sahipliği şartları 1 Mayıs 2026'da değişti."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_benefit",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Destek alan birini işe alma planı",
+        "messages": {
+          "fail": "Bu işlem planlanmıyor.",
+          "unknown": "Destek alan birini işe alma planı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Primlerin tamamı",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Asgari ücret üzerinden çalışan ve işveren primlerinin tamamı, işsizlik sigortası dahil, 5 yıl. Kişinin hak sahibi olduğu Aile ve Sosyal Hizmetler Bakanlığı kayıtlarında görünmeli."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

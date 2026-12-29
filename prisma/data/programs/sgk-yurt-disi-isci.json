@@ -1,0 +1,76 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-6486",
+  "slug": "yurt-disina-gonderilen-calisan-prim-indirimi",
+  "name": "Yurt Dışına Gönderilen Çalışan Prim İndirimi",
+  "institution": "SGK",
+  "summary": "Yurt dışındaki işyerinde çalıştırmak üzere gönderdiğiniz personelin sağlık sigortası priminde 5 puan indirim.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "5510 sayılı Kanun m.81/1-(i)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK teşvikleri 2026 rehberi (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/07/15/sgk-guncel-sigorta-primi-tesvik-destek-ve-indirimleri/amp/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "6486 teşviki 2026 (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/08/12/6486-sayili-kanun-yurt-disina-gonderilen-sigortalilar-icin-5-puan-tesviki-2026/amp/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Aylık bildirgeler (MUHSGK) ilgili teşvik koduyla süresinde verilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_workers_abroad",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışına çalışan gönderme planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışına çalışan gönderme planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Prim indirimi",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Genel sağlık sigortası işveren payında 5 puan, prime esas kazancın tamamı üzerinden. Genel SGK indirimiyle aynı kişi için birlikte kullanılamaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

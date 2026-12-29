@@ -1,0 +1,134 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-TURQUALITY",
+  "slug": "ticaret-bakanligi-marka-turquality-destegi",
+  "name": "Marka ve TURQUALITY® Destek Programı",
+  "institution": "TICARET",
+  "summary": "İhracatı güçlü markaların yurt dışında büyümesi için tanıtım, mağaza, istihdam ve danışmanlık giderlerine %50 destek.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.turquality.com.tr",
+  "legislationRef": "Marka ve TURQUALITY® Desteğine İlişkin Genelge (30.10.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "30 Ekim 2026 genelge değişiklikleri (Apsis)",
+      "url": "https://www.apsisdanismanlik.com/blog/marka-turquality-genelgesi-degisiklikleri-2026/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Marka ve TURQUALITY farkı (IdeaSoft)",
+      "url": "https://www.ideasoft.com.tr/turquality-nedir/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru DYS üzerinden yapılır, ardından ön inceleme gelir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_foreign_promotion",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı marka büyütme planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı marka büyütme planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "Q.86",
+          "R.93.1",
+          "H"
+        ],
+        "severity": "blocking",
+        "label": "Mal ihracatına uygun sektör",
+        "messages": {
+          "fail": "Bu destek mal ihracatı içindir. Hizmet sektörleri 10962 sayılı Karar'daki desteklerden yararlanır.",
+          "unknown": "Mal ihracatına uygun sektör: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.turkish_trademark",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Türkiye'de tescilli marka",
+        "messages": {
+          "fail": "Önce markanın Türkiye'de tescilli olması gerekir.",
+          "unknown": "Türkiye'de tescilli marka: bilgi girilmemiş."
+        },
+        "hint": "TÜRKPATENT'e marka tescil başvurusu yapın."
+      },
+      {
+        "type": "rule",
+        "fact": "extra.export_5m_usd",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ortalama 5 milyon dolar ihracat",
+        "messages": {
+          "fail": "Son 3 yılın ortalama ihracatı en az 5 milyon dolar olmalı.",
+          "unknown": "Ortalama 5 milyon dolar ihracat: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Marka Destek Programı",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 246634310,
+      "notes": "Giderin %50'si, 4 yıl. Tüm markaları bu programda olan şirket için yıllık üst limittir; TURQUALITY® kapsamında 493.271.347 TL. 1 Ocak 2027'den itibaren yıllık destek ihracatın yarısını geçemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "MARKA_TESCIL_TR"
+    },
+    {
+      "code": "IS_PLANI"
+    }
+  ]
+}

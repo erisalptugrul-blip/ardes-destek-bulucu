@@ -1,0 +1,129 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-EIHRACAT",
+  "slug": "ticaret-bakanligi-e-ihracat-destekleri",
+  "name": "Ticaret Bakanlığı E-İhracat Destekleri",
+  "institution": "TICARET",
+  "summary": "Yurt dışı pazaryerlerindeki reklam, sipariş karşılama ve komisyon giderlerinin %50'si.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/e-ihracat-destekleri",
+  "legislationRef": "5986 sayılı E-İhracat Destekleri Hakkında Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026 e-ihracat limitleri (Protesvik)",
+      "url": "https://protesvik.com/e-ihracat-destekleri-2026/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Kalemler ve oranlar (Scale İstanbul)",
+      "url": "https://scaleistanbul.com/sektor/e-ticaret/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru Destek Yönetim Sistemi (DYS) üzerinden yapılır. Süre ilgili genelgede belirlenir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_ecommerce_export",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yurt dışı pazaryeri satış planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yurt dışı pazaryeri satış planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_not_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "Q.86",
+          "R.93.1",
+          "H"
+        ],
+        "severity": "blocking",
+        "label": "Mal ihracatına uygun sektör",
+        "messages": {
+          "fail": "Bu destek mal ihracatı içindir. Hizmet sektörleri 10962 sayılı Karar'daki desteklerden yararlanır.",
+          "unknown": "Mal ihracatına uygun sektör: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Pazaryeri reklamı",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 36993646,
+      "notes": "Giderin %50'si, hedef ülkelerde %70'e kadar. Şirket başına yıllık 2026 üst limiti, her pazaryeri için 3 yıl."
+    },
+    {
+      "name": "Sipariş karşılama (depo, paketleme, kargo)",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 36993646,
+      "notes": "Giderin %50'si, hedef ülkelerde %70'e kadar. Yıllık 2026 üst limiti.",
+      "countsInTotal": false
+    },
+    {
+      "name": "Pazaryeri komisyonu",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 3698274,
+      "notes": "Giderin %50'si. Yıllık 2026 üst limiti; ön onay gerekir.",
+      "countsInTotal": false
+    }
+  ],
+  "documents": [
+    {
+      "code": "HARCAMA_BELGELERI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    }
+  ]
+}

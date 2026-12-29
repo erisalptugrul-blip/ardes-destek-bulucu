@@ -1,0 +1,622 @@
+// Destek Eşleştirme Platformu — MVP veri modeli
+// Kod/DB isimleri İngilizce, arayüz metinleri Türkçe.
+// Para alanları Decimal(18,2) — TL.
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ─────────────────────────────────────────────
+// A. KİRACI YAPISI (B2B: bir danışmanlık firması birden çok müşteri şirketini yönetir)
+// ─────────────────────────────────────────────
+
+enum MemberRole {
+  OWNER
+  MEMBER
+}
+
+model Organization {
+  id          String       @id @default(uuid()) @db.Uuid
+  name        String
+  plan        String       @default("free")
+  createdAt   DateTime     @default(now()) @map("created_at")
+  memberships Membership[]
+  companies   Company[]
+
+  @@map("organizations")
+}
+
+model User {
+  id              String       @id @default(uuid()) @db.Uuid
+  email           String       @unique
+  name            String?
+  isPlatformAdmin Boolean      @default(false) @map("is_platform_admin")
+  createdAt       DateTime     @default(now()) @map("created_at")
+  memberships     Membership[]
+  matchRuns       MatchRun[]
+  auditLogs       AuditLog[]
+
+  @@map("users")
+}
+
+model Membership {
+  userId         String       @map("user_id") @db.Uuid
+  organizationId String       @map("organization_id") @db.Uuid
+  role           MemberRole   @default(MEMBER)
+  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  organization   Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+
+  @@id([userId, organizationId])
+  @@map("memberships")
+}
+
+// ─────────────────────────────────────────────
+// B. ŞİRKET PROFİLİ
+// Not: "bilinmiyor" ≠ "hayır". Alanlar bilerek nullable — motor null'u UNKNOWN sayar.
+// ─────────────────────────────────────────────
+
+enum LegalForm {
+  SAHIS
+  LIMITED
+  ANONIM
+  KOOPERATIF
+  DIGER
+}
+
+model Company {
+  id                      String       @id @default(uuid()) @db.Uuid
+  organizationId          String       @map("organization_id") @db.Uuid
+  legalName               String       @map("legal_name")
+  taxNumber               String?      @map("tax_number")
+  legalForm               LegalForm?   @map("legal_form")
+  provinceCode            String?      @map("province_code") @db.Char(2)
+  primaryNaceCode         String?      @map("primary_nace_code")
+  foundedAt               DateTime?    @map("founded_at") @db.Date
+  employeeCount           Int?         @map("employee_count")
+  annualRevenue           Decimal?     @map("annual_revenue") @db.Decimal(18, 2)
+  revenueYear             Int?         @map("revenue_year")
+  balanceSheetTotal       Decimal?     @map("balance_sheet_total") @db.Decimal(18, 2)
+  isExporter              Boolean?     @map("is_exporter")
+  exportRevenue           Decimal?     @map("export_revenue") @db.Decimal(18, 2)
+  hasWomanFounder         Boolean?     @map("has_woman_founder")
+  hasYoungFounder         Boolean?     @map("has_young_founder")
+  plannedInvestmentAmount Decimal?     @map("planned_investment_amount") @db.Decimal(18, 2)
+  extraFacts              Json         @default("{}") @map("extra_facts")
+  createdAt               DateTime     @default(now()) @map("created_at")
+  updatedAt               DateTime     @updatedAt @map("updated_at")
+
+  organization     Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  province         Province?         @relation(fields: [provinceCode], references: [code])
+  primaryNace      NaceCode?         @relation(fields: [primaryNaceCode], references: [code])
+  secondaryNaces   CompanyNace[]
+  documents        CompanyDocument[]
+  matchRuns        MatchRun[]
+
+  @@unique([organizationId, taxNumber])
+  @@index([organizationId])
+  @@map("companies")
+}
+
+model CompanyNace {
+  companyId String   @map("company_id") @db.Uuid
+  naceCode  String   @map("nace_code")
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  nace      NaceCode @relation(fields: [naceCode], references: [code])
+
+  @@id([companyId, naceCode])
+  @@map("company_naces")
+}
+
+// ─────────────────────────────────────────────
+// C. DESTEK PROGRAMLARI VE KURALLAR
+// ─────────────────────────────────────────────
+
+enum InstitutionType {
+  BAKANLIK
+  KOSGEB
+  TUBITAK
+  KALKINMA_AJANSI
+  DIGER
+}
+
+enum SupportType {
+  HIBE
+  GERI_ODEMELI
+  FAIZ_DESTEGI
+  VERGI_INDIRIMI
+  SGK_DESTEGI
+  KDV_ISTISNASI
+  GUMRUK_MUAFIYETI
+  KREDI
+  DIGER
+}
+
+enum ProgramStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+}
+
+model Institution {
+  id            String           @id @default(uuid()) @db.Uuid
+  code          String           @unique
+  name          String
+  type          InstitutionType
+  provinceCodes String[]         @default([]) @map("province_codes") // Kalkınma ajansları bölgeseldir
+  websiteUrl    String?          @map("website_url")
+  programs      SupportProgram[]
+
+  @@map("institutions")
+}
+
+model SupportProgram {
+  id             String         @id @default(uuid()) @db.Uuid
+  institutionId  String         @map("institution_id") @db.Uuid
+  code           String         @unique
+  slug           String         @unique
+  name           String
+  summary        String
+  supportTypes   SupportType[]  @map("support_types")
+  officialUrl    String?        @map("official_url")
+  legislationRef String?        @map("legislation_ref")
+  sourceNotes    String?        @map("source_notes") // Hangi kaynaklardan derlendiği (mevzuat, tarih)
+  status         ProgramStatus  @default(DRAFT)
+  lastVerifiedAt DateTime?      @map("last_verified_at")
+  createdAt      DateTime       @default(now()) @map("created_at")
+  updatedAt      DateTime       @updatedAt @map("updated_at")
+
+  institution  Institution    @relation(fields: [institutionId], references: [id])
+  calls        ProgramCall[]
+  ruleSets     RuleSet[]
+  matchResults MatchResult[]
+
+  @@index([status])
+  @@map("support_programs")
+}
+
+// Uygunluk ≠ başvurunun açık olması. Çağrı dönemleri ayrı tutulur.
+model ProgramCall {
+  id           String         @id @default(uuid()) @db.Uuid
+  programId    String         @map("program_id") @db.Uuid
+  title        String?
+  opensAt      DateTime?      @map("opens_at")
+  closesAt     DateTime?      @map("closes_at")
+  isContinuous Boolean        @default(false) @map("is_continuous")
+  note         String?
+  program      SupportProgram @relation(fields: [programId], references: [id], onDelete: Cascade)
+
+  @@index([programId])
+  @@map("program_calls")
+}
+
+enum RuleSetStatus {
+  DRAFT
+  PUBLISHED
+  RETIRED
+}
+
+// Kural versiyonu. Yayınlanmış set ASLA düzenlenmez: klonla → taslak → yayınla.
+// Bir programın yayında iki seti olabilir: yürürlükteki ve ileri tarihli (effectiveFrom gelecekte) olan.
+// Tarihleri çakışmaz; hangisinin geçerli olduğu effectiveRuleSet(now) ile seçilir.
+// "Aynı başlangıç tarihine tek PUBLISHED" kısıtı migration'da partial unique index ile eklenir.
+model RuleSet {
+  id            String        @id @default(uuid()) @db.Uuid
+  programId     String        @map("program_id") @db.Uuid
+  version       Int
+  status        RuleSetStatus @default(DRAFT)
+  effectiveFrom DateTime?     @map("effective_from")
+  effectiveTo   DateTime?     @map("effective_to")
+  changeNote    String?       @map("change_note")
+  sourceHash    String?       @map("source_hash") // İçe aktarılan JSON tanımının özeti; değişmediyse yeni versiyon açılmaz
+  definition    Json? // İçe aktarılan orijinal JSON tanımı (admin düzenleyicisi bunu açar; mevzuat dayanakları kaybolmaz)
+  publishedAt   DateTime?     @map("published_at")
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  program            SupportProgram     @relation(fields: [programId], references: [id], onDelete: Cascade)
+  groups             RuleGroup[]
+  rules              EligibilityRule[]
+  benefitComponents  BenefitComponent[]
+  programDocuments   ProgramDocument[]
+  matchResults       MatchResult[]
+
+  @@unique([programId, version])
+  @@index([programId, status])
+  @@map("rule_sets")
+}
+
+enum GroupLogic {
+  ALL // VE
+  ANY // VEYA
+}
+
+enum RuleSeverity {
+  BLOCKING // Eleyici: kalırsa "Uygun Değil"
+  FIXABLE  // Tamamlanabilir: kalırsa "Kısmen Uygun"
+  SCORING  // Sadece puan/öncelik etkiler
+}
+
+// VE/VEYA ağacı. Her kural setinin parentGroupId = null olan tek bir kök grubu vardır.
+model RuleGroup {
+  id            String            @id @default(uuid()) @db.Uuid
+  ruleSetId     String            @map("rule_set_id") @db.Uuid
+  parentGroupId String?           @map("parent_group_id") @db.Uuid
+  logic         GroupLogic        @default(ALL)
+  severity      RuleSeverity      @default(BLOCKING) // VEYA gruplarında grup seviyesi geçerlidir
+  label         String?
+  sortOrder     Int               @default(0) @map("sort_order")
+  messageFail   String?           @map("message_fail")
+  messageUnknown String?          @map("message_unknown")
+  ref           String? // Mevzuat dayanağı
+
+  ruleSet  RuleSet           @relation(fields: [ruleSetId], references: [id], onDelete: Cascade)
+  parent   RuleGroup?        @relation("GroupTree", fields: [parentGroupId], references: [id], onDelete: Cascade)
+  children RuleGroup[]       @relation("GroupTree")
+  rules    EligibilityRule[]
+
+  @@index([ruleSetId])
+  @@map("rule_groups")
+}
+
+enum RuleOperator {
+  EQ
+  NEQ
+  IN
+  NOT_IN
+  GT
+  GTE
+  LT
+  LTE
+  BETWEEN
+  IS_TRUE
+  IS_FALSE
+  EXISTS
+  NACE_PREFIX_IN     // NACE kodu verilen öneklerden biriyle başlıyor mu (hiyerarşi)
+  NACE_PREFIX_NOT_IN
+  IN_LIST            // reference_lists tablosundaki adlandırılmış listede mi
+  NOT_IN_LIST
+}
+
+// Tek ve atomik koşul. Açıklanabilirlik için her satırın kendi mesajı vardır.
+model EligibilityRule {
+  id             String         @id @default(uuid()) @db.Uuid
+  ruleSetId      String         @map("rule_set_id") @db.Uuid
+  groupId        String         @map("group_id") @db.Uuid
+  factKey        String         @map("fact_key")
+  operator       RuleOperator
+  value          Json?
+  severity       RuleSeverity   @default(BLOCKING)
+  weight         Int            @default(1)
+  label          String
+  messageFail    String         @map("message_fail")
+  messageUnknown String?        @map("message_unknown")
+  fixHint        String?        @map("fix_hint")
+  ref            String? // Mevzuat dayanağı, örn. "GDP Yönergesi m.5/6"
+  sortOrder      Int            @default(0) @map("sort_order")
+
+  ruleSet RuleSet        @relation(fields: [ruleSetId], references: [id], onDelete: Cascade)
+  group   RuleGroup      @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  fact    FactDefinition @relation(fields: [factKey], references: [key])
+
+  @@index([ruleSetId])
+  @@map("eligibility_rules")
+}
+
+enum FactDataType {
+  NUMBER
+  MONEY
+  BOOLEAN
+  ENUM
+  NACE
+  PROVINCE
+  DATE
+  STRING
+}
+
+enum FactSource {
+  PROFILE // Doğrudan profilden
+  DERIVED // Motor tarafından türetilir (firma yaşı, KOBİ ölçeği, teşvik bölgesi…)
+}
+
+// Kurallarda kullanılabilecek alanların sözlüğü — admin yazım hatası yapamaz.
+model FactDefinition {
+  key              String            @id
+  label            String
+  dataType         FactDataType      @map("data_type")
+  source           FactSource
+  unit             String?
+  description      String?
+  allowedOperators RuleOperator[]    @map("allowed_operators")
+  enumValues       Json?             @map("enum_values")
+  // DERIVED alanlar için türetme ayarı, örn. {"type":"province_region","scheme":"YATIRIM_TESVIK_9903"}
+  derivation       Json?
+  // "extra." önekli PROFILE alanları firma formunda otomatik gösterilir
+  showInForm       Boolean           @default(false) @map("show_in_form")
+  formOrder        Int               @default(0) @map("form_order")
+  rules            EligibilityRule[]
+
+  @@map("fact_definitions")
+}
+
+enum BenefitKind {
+  HIBE
+  GERI_ODEMELI
+  FAIZ_DESTEGI
+  VERGI
+  SGK
+  AYNI_DESTEK
+  DIGER
+}
+
+enum BenefitCalcType {
+  FIXED       // Sabit tutar
+  RATE        // base × oran
+  RATE_CAPPED // min(base × oran, üst limit)
+  INFO_ONLY   // Tutar hesaplanmaz, sadece bilgi
+}
+
+model BenefitComponent {
+  id          String          @id @default(uuid()) @db.Uuid
+  ruleSetId   String          @map("rule_set_id") @db.Uuid
+  name        String
+  kind        BenefitKind
+  calcType    BenefitCalcType @map("calc_type")
+  baseFactKey String?         @map("base_fact_key")
+  rate        Decimal?        @db.Decimal(6, 4) // 0.6000 = %60
+  minAmount   Decimal?        @map("min_amount") @db.Decimal(18, 2)
+  maxAmount   Decimal?        @map("max_amount") @db.Decimal(18, 2)
+  // [{ "label": "...", "condition": {factKey, operator, value}, "rateDelta": 0.1, "maxDelta": 100000 }]
+  modifiers   Json            @default("[]")
+  countsInTotal Boolean       @default(true) @map("counts_in_total") // TL toplamına eklensin mi
+  condition     Json? // Kalemin bu firmaya uygulanıp uygulanmadığı (örn. sadece 6. bölge)
+  notes       String?
+  sortOrder   Int             @default(0) @map("sort_order")
+
+  ruleSet RuleSet @relation(fields: [ruleSetId], references: [id], onDelete: Cascade)
+
+  @@index([ruleSetId])
+  @@map("benefit_components")
+}
+
+// ─────────────────────────────────────────────
+// D. BELGELER
+// ─────────────────────────────────────────────
+
+enum DocumentStage {
+  BASVURU
+  ODEME
+}
+
+enum CompanyDocumentStatus {
+  VAR
+  YOK
+  SURESI_DOLMUS
+}
+
+model Document {
+  id           String            @id @default(uuid()) @db.Uuid
+  code         String            @unique
+  name         String
+  description  String?
+  whereToGet   String?           @map("where_to_get")
+  validityDays Int?              @map("validity_days")
+  programDocs  ProgramDocument[]
+  companyDocs  CompanyDocument[]
+
+  @@map("documents")
+}
+
+model ProgramDocument {
+  id          String        @id @default(uuid()) @db.Uuid
+  ruleSetId   String        @map("rule_set_id") @db.Uuid
+  documentId  String        @map("document_id") @db.Uuid
+  isMandatory Boolean       @default(true) @map("is_mandatory")
+  stage       DocumentStage @default(BASVURU)
+  condition   Json? // Örn. sadece şahıs şirketlerinden istenir: {factKey, operator, value}
+
+  ruleSet  RuleSet  @relation(fields: [ruleSetId], references: [id], onDelete: Cascade)
+  document Document @relation(fields: [documentId], references: [id])
+
+  @@unique([ruleSetId, documentId])
+  @@map("program_documents")
+}
+
+model CompanyDocument {
+  companyId  String                @map("company_id") @db.Uuid
+  documentId String                @map("document_id") @db.Uuid
+  status     CompanyDocumentStatus @default(YOK)
+  validUntil DateTime?             @map("valid_until") @db.Date
+  filePath   String?               @map("file_path")
+  updatedAt  DateTime              @updatedAt @map("updated_at")
+
+  company  Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  document Document @relation(fields: [documentId], references: [id])
+
+  @@id([companyId, documentId])
+  @@map("company_documents")
+}
+
+// ─────────────────────────────────────────────
+// E. REFERANS VERİLER (mevzuatla değişenler tarihli)
+// ─────────────────────────────────────────────
+
+model Province {
+  code               String           @id @db.Char(2)
+  name               String
+  developmentAgency  String?          @map("development_agency")
+  regions            ProvinceRegion[]
+  companies          Company[]
+
+  @@map("provinces")
+}
+
+model ProvinceRegion {
+  id           String    @id @default(uuid()) @db.Uuid
+  scheme       String // Örn. "YATIRIM_TESVIK"
+  provinceCode String    @map("province_code") @db.Char(2)
+  region       Int
+  validFrom    DateTime  @map("valid_from") @db.Date
+  validTo      DateTime? @map("valid_to") @db.Date
+  province     Province  @relation(fields: [provinceCode], references: [code])
+
+  @@index([scheme, provinceCode])
+  @@map("province_regions")
+}
+
+model NaceCode {
+  code           String        @id // Örn. "C.25.62.01" — section harfiyle
+  title          String
+  keywords       String        @default("") // Aramada eşleşen günlük sözcükler
+  level          Int // 1=bölüm, 2=bölüm(2 hane), 3=grup, 4=sınıf, 5=alt sınıf, 6=faaliyet
+  parentCode     String?       @map("parent_code")
+  section        String        @db.Char(1)
+  parent         NaceCode?     @relation("NaceTree", fields: [parentCode], references: [code])
+  children       NaceCode[]    @relation("NaceTree")
+  primaryOf      Company[]
+  secondaryOf    CompanyNace[]
+
+  @@index([section])
+  @@map("nace_codes")
+}
+
+model ReferenceList {
+  id          String              @id @default(uuid()) @db.Uuid
+  code        String              @unique
+  name        String
+  description String?
+  items       ReferenceListItem[]
+
+  @@map("reference_lists")
+}
+
+model ReferenceListItem {
+  id        String        @id @default(uuid()) @db.Uuid
+  listId    String        @map("list_id") @db.Uuid
+  value     String // NACE öneki, il kodu vb.
+  note      String?
+  validFrom DateTime?     @map("valid_from") @db.Date
+  validTo   DateTime?     @map("valid_to") @db.Date
+  list      ReferenceList @relation(fields: [listId], references: [id], onDelete: Cascade)
+
+  @@index([listId])
+  @@map("reference_list_items")
+}
+
+// KOBİ ölçek eşikleri (mevzuatla değişir)
+model ThresholdSet {
+  id         String    @id @default(uuid()) @db.Uuid
+  code       String // Örn. "KOBI_OLCEK"
+  scale      String // MIKRO / KUCUK / ORTA
+  maxEmployees Int     @map("max_employees")
+  maxRevenue Decimal   @map("max_revenue") @db.Decimal(18, 2)
+  maxBalance Decimal   @map("max_balance") @db.Decimal(18, 2)
+  validFrom  DateTime  @map("valid_from") @db.Date
+  validTo    DateTime? @map("valid_to") @db.Date
+
+  @@index([code])
+  @@map("threshold_sets")
+}
+
+// ─────────────────────────────────────────────
+// F. EŞLEŞME SONUÇLARI
+// ─────────────────────────────────────────────
+
+enum MatchStatus {
+  ELIGIBLE   // Ön değerlendirmede uygun
+  PARTIAL    // Kısmen uygun
+  INELIGIBLE // Uygun değil
+}
+
+enum CallStatus {
+  OPEN
+  CLOSED
+  CONTINUOUS
+  UNKNOWN
+}
+
+model MatchRun {
+  id            String        @id @default(uuid()) @db.Uuid
+  companyId     String        @map("company_id") @db.Uuid
+  triggeredById String?       @map("triggered_by_id") @db.Uuid
+  factsSnapshot Json          @map("facts_snapshot") // O anki veriyle neden bu sonuç çıktı
+  engineVersion String        @map("engine_version")
+  eligibleCount   Int         @default(0) @map("eligible_count")
+  partialCount    Int         @default(0) @map("partial_count")
+  ineligibleCount Int         @default(0) @map("ineligible_count")
+  createdAt     DateTime      @default(now()) @map("created_at")
+
+  company     Company       @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  triggeredBy User?         @relation(fields: [triggeredById], references: [id])
+  results     MatchResult[]
+
+  @@index([companyId, createdAt])
+  @@map("match_runs")
+}
+
+model MatchResult {
+  id                String      @id @default(uuid()) @db.Uuid
+  matchRunId        String      @map("match_run_id") @db.Uuid
+  programId         String      @map("program_id") @db.Uuid
+  ruleSetId         String      @map("rule_set_id") @db.Uuid
+  status            MatchStatus
+  score             Int
+  estimatedMin      Decimal?    @map("estimated_min") @db.Decimal(18, 2)
+  estimatedMax      Decimal?    @map("estimated_max") @db.Decimal(18, 2)
+  callStatus        CallStatus  @map("call_status")
+  conditionOutcomes Json        @map("condition_outcomes")
+  benefitBreakdown  Json        @map("benefit_breakdown")
+  documentChecklist Json        @map("document_checklist")
+
+  matchRun MatchRun       @relation(fields: [matchRunId], references: [id], onDelete: Cascade)
+  program  SupportProgram @relation(fields: [programId], references: [id])
+  ruleSet  RuleSet        @relation(fields: [ruleSetId], references: [id])
+
+  @@unique([matchRunId, programId])
+  @@index([matchRunId, status])
+  @@map("match_results")
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  WON
+  CLOSED
+}
+
+// Sonuç sayfasından "danışman arasın" diyenler. Kişisel veri içerir; en fazla 1 yıl saklanır (modules/leads).
+model Lead {
+  id             String     @id @default(uuid()) @db.Uuid
+  createdAt      DateTime   @default(now()) @map("created_at")
+  status         LeadStatus @default(NEW)
+  contactName    String     @map("contact_name")
+  phone          String
+  email          String?
+  companyName    String?    @map("company_name")
+  message        String?
+  profile        Json // Formdaki şirket bilgileri (o anki haliyle)
+  programs       Json // Sunucuda yeniden hesaplanan uygun destekler: [{ code, slug, name, max }]
+  consentAt      DateTime   @map("consent_at") // Açık rıza anı
+  consentVersion String     @map("consent_version") // Onaylanan metnin sürümü
+  adminNote      String?    @map("admin_note")
+
+  @@index([status, createdAt])
+  @@map("leads")
+}
+
+model AuditLog {
+  id       String   @id @default(uuid()) @db.Uuid
+  entity   String
+  entityId String   @map("entity_id")
+  action   String
+  diff     Json?
+  userId   String?  @map("user_id") @db.Uuid
+  at       DateTime @default(now())
+  user     User?    @relation(fields: [userId], references: [id])
+
+  @@index([entity, entityId])
+  @@map("audit_logs")
+}

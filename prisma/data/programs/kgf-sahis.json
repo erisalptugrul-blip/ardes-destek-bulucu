@@ -1,0 +1,91 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KGF-SAHIS",
+  "slug": "kgf-sahis",
+  "name": "Halkbank Şahıs İşletmesi Kredisi",
+  "institution": "KGF",
+  "summary": "Cirosu 10 milyon TL'yi aşmayan şahıs işletmesine 400 bin TL'ye kadar kefalet.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-tematik-destek-programlari/halk-bankasi-sahis-isletmeleri-destek-kredisi-projesi",
+  "legislationRef": "KGF Halkbank Şahıs İşletmesi Kredisi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KGF ürün sayfası",
+      "url": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-tematik-destek-programlari/halk-bankasi-sahis-isletmeleri-destek-kredisi-projesi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Kredi başvurusu bankaya yapılır; kefaleti banka KGF'den ister."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "SAHIS",
+        "severity": "blocking",
+        "label": "Şahıs işletmesi",
+        "messages": {
+          "fail": "Kredi şahıs işletmelerine açık.",
+          "unknown": "Şahıs işletmesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.annual_revenue",
+        "operator": "lte",
+        "value": 10000000,
+        "severity": "blocking",
+        "label": "Ciro en fazla 10 milyon TL",
+        "messages": {
+          "fail": "Son yılın cirosu 10 milyon TL'yi aşmamalı.",
+          "unknown": "Ciro en fazla 10 milyon TL: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kefalet üst sınırı",
+      "kind": "diger",
+      "calc": "fixed",
+      "min": 0,
+      "max": 400000,
+      "notes": "Hibe değildir, geri ödenir. %80 kefalet. Vade 36 ay, ilk 6 ay ödemesiz. Oda kaydı gerekir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    }
+  ]
+}

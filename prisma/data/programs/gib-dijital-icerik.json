@@ -1,0 +1,92 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-DIJITAL-ICERIK",
+  "slug": "gib-dijital-icerik",
+  "name": "İçerik Üreticisi ve Uygulama Geliştirici İstisnası",
+  "institution": "GIB",
+  "summary": "İnternetten içerik, ders ya da mobil uygulama geliri olanlara yıllık 5,3 milyon TL'ye kadar vergi kolaylığı.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Gelir Vergisi Kanunu mükerrer m.20/B",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026 sınırı ve GİB özelgesi (Muhasebe News)",
+      "url": "https://www.muhasebenews.com/?p=169372",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Kapsam (TÜRMOB)",
+      "url": "https://turmob.org.tr/arsiv/mbs/resmigazete/-2025_sosyal_icerik.pdf",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Vergi dairesinden istisna belgesi alınır, tüm gelir bu iş için açılan banka hesabına yatırılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "SAHIS",
+        "severity": "blocking",
+        "label": "Şahıs işletmesi",
+        "messages": {
+          "fail": "İstisna yalnızca gerçek kişilere açık; şirketler yararlanamaz.",
+          "unknown": "Şahıs işletmesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J",
+          "M.73",
+          "P.85.5"
+        ],
+        "severity": "blocking",
+        "label": "Yazılım, medya, reklam veya eğitim",
+        "messages": {
+          "fail": "İstisna içerik, çevrim içi eğitim ve mobil uygulama gelirleri içindir.",
+          "unknown": "Yazılım, medya, reklam veya eğitim: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.creator_income",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İnternetten içerik geliri",
+        "messages": {
+          "fail": "Gelirin internet üzerinden içerik, ders ya da uygulamadan gelmesi gerekir.",
+          "unknown": "İnternetten içerik geliri: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Gelir vergisi istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Banka %15 keser, başka gelir vergisi çıkmaz. 2026 sınırı 5.300.000 TL; aşılırsa kazancın tamamı beyan edilir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

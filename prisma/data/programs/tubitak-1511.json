@@ -1,0 +1,122 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TUBITAK-1511",
+  "slug": "tubitak-1511-sanayi-hamlesi",
+  "name": "TÜBİTAK 1511 Sanayi Hamlesi Ar-Ge Desteği",
+  "institution": "TUBITAK",
+  "summary": "Sanayi Hamlesi'ne çağrılan yatırımın Ar-Ge giderine KOBİ'de %75, büyük işletmede %50 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1511-tubitak-oncelikli-alanlar-arastirma-teknoloji-gelistirme-ve-yenilik-p-d-pteknoloji-odakli-sanayi-hamlesi-programi",
+  "legislationRef": "TÜBİTAK 1511 Uygulama Esasları (07.05.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TÜBİTAK program sayfası",
+      "url": "https://tubitak.gov.tr/tr/destekler/sanayi/ulusal-destek-programlari/1511-tubitak-oncelikli-alanlar-arastirma-teknoloji-gelistirme-ve-yenilik-p-d-pteknoloji-odakli-sanayi-hamlesi-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tubitak-1511/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru dönemi ilgili Hamle çağrısında ilan edilir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rd_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ar-Ge veya yeni ürün projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Ar-Ge veya yeni ürün projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.hamle_invited",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Hamle kesin başvuru daveti",
+        "messages": {
+          "fail": "Bakanlığın kesin başvuru daveti gerekir.",
+          "unknown": "Hamle kesin başvuru daveti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Firma ölçeği",
+        "messages": {
+          "fail": "Firma ölçeği belirlenemedi.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "KOBİ için hibe",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 20000000,
+      "notes": "Ar-Ge giderinin %75'i.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_true"
+      }
+    },
+    {
+      "name": "Büyük işletme için hibe",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 40000000,
+      "notes": "Ar-Ge giderinin %50'si.",
+      "when": {
+        "fact": "company.is_sme",
+        "operator": "is_false"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "code": "PRODIS_ON_KAYIT"
+    },
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-KTZ",
+  "slug": "ticaret-bakanligi-kuresel-tedarik-zinciri-destegi",
+  "name": "Ticaret Bakanlığı Küresel Tedarik Zinciri Desteği",
+  "institution": "TICARET",
+  "summary": "Küresel firmalara tedarikçi olmak için yapılan makine, yazılım, belge ve danışmanlık projelerine %50 destek.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "5973 sayılı Karar metni",
+      "url": "https://turquality.com.tr/files/downloads/5973-sayili-ihracat-destekleri-hakkinda-karar/5973_Ihracat_Destekleri_Hakkinda_Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limitleri (Av. Ferhat Kule)",
+      "url": "https://ferhatkule.av.tr/ticaret-bakanligi-ihracat-tesvikleri-2026-destek-turleri-ve-basvuru-sartlari/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Harcamadan önce projenin Bakanlıkça onaylanması gerekir; koşullar ilgili genelgede."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_global_supplier",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Küresel tedarikçi olma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Küresel tedarikçi olma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Tedarik zinciri yetkinlik projesi",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 73990020,
+      "notes": "Proje giderinin %50'si; proje başına 2026 üst limiti. Hedef ülkelerde oran artabilir, toplam destek giderin %75'ini geçemez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

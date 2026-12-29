@@ -1,0 +1,103 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TKDK-IPARD-103",
+  "slug": "tkdk-ipard-103-gida-isleme-yatirimlari",
+  "name": "TKDK Gıda İşleme Yatırımı Hibesi (IPARD 103)",
+  "institution": "TKDK",
+  "summary": "Et, süt, meyve-sebze ve su ürünleri işleme tesislerine en az %50 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.tkdk.gov.tr",
+  "legislationRef": "IPARD III Programı, M3 tedbiri",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TKDK IPARD III broşürü (Mayıs 2026)",
+      "url": "https://www.tkdk.gov.tr/Content/File/Duyuru/files/Bro%c5%9f%c3%bcr%20Bas%c4%b1m-08_05_2026-(1).pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "11. çağrı tarihleri (Politikam)",
+      "url": "https://www.politikam.com/tkdk-ipard-iii-30-milyon-avro-hibe-basvurulari-basliyor-2026",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "11. çağrı",
+      "closesAt": "2026-07-13",
+      "note": "Yeni çağrı tarihini TKDK duyurur."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rural_investment",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tarım veya gıda yatırımı planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Tarım veya gıda yatırımı planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C.10.1",
+          "C.10.2",
+          "C.10.3",
+          "C.10.5"
+        ],
+        "severity": "blocking",
+        "label": "Et, süt, meyve-sebze veya su ürünleri işleme",
+        "messages": {
+          "fail": "Tedbir et, süt, meyve-sebze, su ürünleri ve yumurta işleyen tesisler içindir.",
+          "unknown": "Et, süt, meyve-sebze veya su ürünleri işleme: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yatırım hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Uygun giderin %50'si; üretici örgütlerinin ortak yatırımında %70'e kadar. Çevre ve yenilenebilir enerji giderine 10 puana kadar ek. Yatırım en az 30.000 avro, üst sınır alt sektöre göre 1 ile 3 milyon avro. Kapasite sınırları var."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "TAPU_KIRA"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    }
+  ]
+}

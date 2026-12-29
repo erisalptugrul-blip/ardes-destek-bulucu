@@ -1,0 +1,103 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KGF-OSB-YESIL",
+  "slug": "kgf-osb-yesil",
+  "name": "Ziraat OSB Yeşil Kredi Paketi",
+  "institution": "KGF",
+  "summary": "Organize sanayi bölgesindeki KOBİ'nin yeşil dönüşüm yatırımına 60 milyon TL'ye kadar kefalet.",
+  "supportTypes": [
+    "KREDI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-tematik-destek-programlari/ziraat-bankasi-osb-yesil-kredi-paketi",
+  "legislationRef": "KGF Ziraat OSB Yeşil Kredi Paketi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KGF ürün sayfası",
+      "url": "https://www.kgf.com.tr/index.php/tr/urunlerimiz/ozkaynak-kefaletlerimiz/banka-kredileri/kgf-tematik-destek-programlari/ziraat-bankasi-osb-yesil-kredi-paketi",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Kredi başvurusu bankaya yapılır; kefaleti banka KGF'den ister."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_sme",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "KOBİ statüsü",
+        "messages": {
+          "fail": "Program KOBİ'lere açık.",
+          "unknown": "KOBİ statüsü belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.osb_located",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Organize sanayi bölgesinde işyeri",
+        "messages": {
+          "fail": "İşyeri organize sanayi bölgesinde olmalı.",
+          "unknown": "Organize sanayi bölgesinde işyeri: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kefalet üst sınırı",
+      "kind": "diger",
+      "calc": "fixed",
+      "min": 0,
+      "max": 60000000,
+      "notes": "Hibe değildir, geri ödenir. %80 kefalet. Yatırım vadesi 48-120 ay. Emisyonda ya da enerjide en az %15 iyileşme raporu gerekir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    },
+    {
+      "code": "TICARET_SICIL_GAZETESI"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    }
+  ]
+}

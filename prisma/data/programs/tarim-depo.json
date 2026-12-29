@@ -1,0 +1,84 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TARIM-DEPO",
+  "slug": "tarim-depo",
+  "name": "Lisanslı Depo Kira Desteği",
+  "institution": "TARIM",
+  "summary": "Ürününü lisanslı depoda saklayan çiftçinin 6 aya kadar kirasının %75'i.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://amasya.tarimorman.gov.tr/Sayfalar/Detay.aspx?Liste=Duyuru&OgeId=408",
+  "legislationRef": "2024/39 sayılı Tebliğ",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İl Müdürlüğü duyurusu",
+      "url": "https://amasya.tarimorman.gov.tr/Sayfalar/Detay.aspx?Liste=Duyuru&OgeId=408",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tarim-ve-orman-bakan-lisansli-depolarda-urun-muhafazasi-icin-kira-deste-0fe657/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "2026 ürünü için başvurular 1 Ekim 2026'da başladı. Son günü ilçe müdürlüğünden öğrenin."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A.01.1",
+          "A.01.2",
+          "A.01.3",
+          "A.01.5"
+        ],
+        "severity": "blocking",
+        "label": "Bitkisel üretim",
+        "messages": {
+          "fail": "Destek bitkisel üretim yapanlara açık.",
+          "unknown": "Bitkisel üretim: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.licensed_warehouse",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Lisanslı depo",
+        "messages": {
+          "fail": "Ürünün lisanslı depoda saklanması gerekir.",
+          "unknown": "Lisanslı depo: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kira desteği",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Onaylı kira tarifesinin %75'i, en fazla 6 ay."
+    }
+  ],
+  "documents": [
+    {
+      "code": "CKS_BELGESI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

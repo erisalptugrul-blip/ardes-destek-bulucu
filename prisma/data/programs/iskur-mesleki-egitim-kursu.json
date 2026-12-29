@@ -1,0 +1,89 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ISKUR-MEK",
+  "slug": "iskur-mesleki-egitim-kursu",
+  "name": "İŞKUR Mesleki Eğitim Kursu",
+  "institution": "ISKUR",
+  "summary": "İhtiyacınız olan meslekte iş arayanları işe almadan önce yetiştiren, giderini İŞKUR'un ödediği kurs.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.iskur.gov.tr/isveren/mesleki-egitim-kurslari/",
+  "legislationRef": "Aktif İşgücü Hizmetleri Yönetmeliği",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Aktif İşgücü Hizmetleri Yönetmeliği (İŞKUR)",
+      "url": "https://www.iskur.gov.tr/medya/lkghikhg/guncel-mevzuatin-yayimlanmasi_ek_aktif-isgucu-hizmetlerinin-yurutulmesine-iliskin-usul-ve-esaslar-hakkinda-yonetmelik_19-04-2025.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 tutar özeti (DestekPusula)",
+      "url": "https://destekpusula.com.tr/destek/iskur-mesleki-egitim-kurslari/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 5,
+        "severity": "blocking",
+        "label": "En az 5 sigortalı",
+        "messages": {
+          "fail": "İşyerinde en az 5 sigortalı çalışmalı.",
+          "unknown": "En az 5 sigortalı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Prim borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kursiyer ödemesi ve primler",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "Kursiyere günde 1.079,83 TL'yi ve sigorta primlerini İŞKUR öder. Kurs en fazla 160 gün sürer. Kursiyerlerin en az %60'ı en az 120 gün çalıştırılır; imalatta oran 2026 sonuna kadar %50."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISKUR_KAYDI"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    }
+  ]
+}

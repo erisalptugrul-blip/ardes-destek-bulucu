@@ -1,0 +1,142 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TKDK-IPARD-302",
+  "slug": "tkdk-ipard-iii-kirsal-is-gelistirme",
+  "name": "IPARD III Kırsal İş Geliştirme Hibesi (302)",
+  "institution": "TKDK",
+  "summary": "Kırsalda işleme ve paketleme, el sanatları, su ürünleri ve yenilenebilir enerji yatırımlarına %60 ile %70 hibe. 81 ilde geçerli.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.tkdk.gov.tr",
+  "legislationRef": "IPARD III 13. Başvuru Çağrı İlanı (18.12.2026)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "13. çağrı özeti (Apsis)",
+      "url": "https://www.apsisdanismanlik.com/blog/ipard-iii-13-basvuru-cagrisi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Başvuru takvimi (AYSO)",
+      "url": "https://ayso.org.tr/ipard-iii-programi-52-milyon-avro-hibe-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "13. çağrı",
+      "opensAt": "2027-01-12",
+      "closesAt": "2027-02-12",
+      "note": "Çevrim içi başvuru 12 Şubat 2027 saat 18.00'de kapanıyor. Basılı dosya 19 Şubat 2027 saat 18.00'e kadar teslim edilmeli."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rural_investment",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kırsal yatırım planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kırsal yatırım planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.sme_scale",
+        "operator": "in",
+        "value": [
+          "MIKRO",
+          "KUCUK"
+        ],
+        "severity": "blocking",
+        "label": "Mikro veya küçük işletme",
+        "messages": {
+          "fail": "Çağrı mikro ve küçük işletmelere açık.",
+          "unknown": "Ölçek belirlenemedi: çalışan sayısı ile ciro ya da bilançoyu girin."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "investment.amount",
+        "operator": "gte",
+        "value": 277345.5,
+        "severity": "blocking",
+        "label": "En az 5.000 avroluk yatırım",
+        "messages": {
+          "fail": "Uygun harcama en az 5.000 avro (277.345,50 TL) olmalı.",
+          "unknown": "Planlanan yatırım tutarı girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.rural_site",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kırsal yatırım yeri",
+        "messages": {
+          "fail": "Yatırımın kırsal alanda yapılması gerekir.",
+          "unknown": "Kırsal yatırım yeri: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.no_public_debt",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "SGK borcu yok",
+        "messages": {
+          "fail": "Türkiye genelinde prim, ceza veya gecikme borcu bulunmamalı; yapılandırılmış ve düzenli ödenen borç engel değildir.",
+          "unknown": "SGK borcu yok: bilgi girilmemiş."
+        },
+        "hint": "Borcu ödeyin ya da yapılandırıp taksitleri düzenli ödeyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yatırım hibesi",
+      "kind": "hibe",
+      "calc": "rate_capped",
+      "base": "investment.amount",
+      "rate": 0.6,
+      "max": 16640730,
+      "modifiers": [
+        {
+          "label": "Genç girişimci: %70 oran",
+          "when": {
+            "fact": "company.young_founder",
+            "operator": "is_true"
+          },
+          "addRate": 0.1,
+          "addMax": 2773455
+        }
+      ],
+      "notes": "Uygun harcama en fazla 500.000 avro (27.734.550 TL). Oran %60; başvuru sahibi 40 yaş altındaysa ya da sertifikalı organik üreticiyse %70. Açık alanda bitkisel üretim, arıcılık üretimi ve kırsal turizm bu çağrıda yok."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "TAPU_KIRA"
+    },
+    {
+      "code": "MESLEKI_YETERLILIK"
+    },
+    {
+      "code": "SGK_BORCU_YOK"
+    },
+    {
+      "code": "VERGI_BORCU_YOK"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SINEMA-GOSTERIM",
+  "slug": "sinema-gosterim",
+  "name": "Yerli Film Gösterim Desteği",
+  "institution": "KULTUR",
+  "summary": "Yerli film gösteren sinema salonlarına destek.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://sinema.ktb.gov.tr",
+  "legislationRef": "Sinema Sektörünün Desteklenmesi Hakkında Yönetmelik",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Destek türleri (NTV)",
+      "url": "https://www.ntv.com.tr/sanat/sinema-ve-dizi-sektorunu-guclendirecek-yonetmelik-resmi-gazetede,4J6-Xf9pd0Kh64f15TN0tQ",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 birinci dönem kararları (NTV)",
+      "url": "https://www.ntv.com.tr/yasam/bakan-ersoydan-mujde-2026nin-ilk-doneminde-sinemaya-rekor-destek-1711942",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.59.14"
+        ],
+        "severity": "blocking",
+        "label": "Sinema salonu",
+        "messages": {
+          "fail": "Destek sinema salonu işletmecilerine açık.",
+          "unknown": "Sinema salonu: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Gösterim desteği",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "2026'nın ilk döneminde 130 salona toplam 49,25 milyon TL verildi. Tutarı kurul belirler."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-URETIM",
+  "slug": "uretim-kazancina-kurumlar-vergisi-indirimi",
+  "name": "Üretim Kazancına Vergi İndirimi",
+  "institution": "GIB",
+  "summary": "Sanayi sicil belgeli üreticilerin üretim kazancına 2026'da 1 puan indirim, 2027'den itibaren %12,5 kurumlar vergisi.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Kurumlar Vergisi Kanunu m.32/8",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2026 ve 2027 oranları (Ekonomist)",
+      "url": "https://www.ekonomist.com.tr/haberler/ihracat-kazanclarinda-indirimli-kurumlar-vergisi-81176",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2027'de %12,5 oranına hazırlık (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/10/05/imalatcilar-icin-2027de-yuzde-12-5-oranli-kurumlar-vergisine-hazirlik/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Ayrı başvuru yok; yıllık vergi beyannamesinde uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Şirket veya kooperatif",
+        "messages": {
+          "fail": "Yalnızca kurumlar vergisi mükellefi şirket ve kooperatifler yararlanır.",
+          "unknown": "Şirket veya kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C"
+        ],
+        "severity": "blocking",
+        "label": "İmalat sektörü",
+        "messages": {
+          "fail": "İndirim üretim yapan firmalar içindir.",
+          "unknown": "İmalat sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.industry_registry",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Sanayi sicil belgesi",
+        "messages": {
+          "fail": "Güncel sanayi sicil belgesi gerekir.",
+          "unknown": "Sanayi sicil belgesi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kurumlar vergisi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "2026 kazancına 1 puan indirim. 2027 ve sonrasında üretim kazancına %12,5 oran uygulanır. Kazanç yalnızca üretimden gelmeli, ayrı hesaplanmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "SANAYI_SICIL"
+    }
+  ]
+}

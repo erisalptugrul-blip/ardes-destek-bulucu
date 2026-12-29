@@ -1,0 +1,97 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "HALKBANK-ESNAF",
+  "slug": "halkbank-hazine-destekli-esnaf-kredisi",
+  "name": "Halkbank Hazine Destekli Esnaf Kredisi",
+  "institution": "HALKBANK",
+  "summary": "Esnafın kefalet kooperatifi üzerinden kullandığı kredinin faizinin genelde yarısını Hazine öder.",
+  "supportTypes": [
+    "FAIZ_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.halkbank.com.tr",
+  "legislationRef": "9436 sayılı Karar ve değişiklikleri",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ağustos 2026 kredi limitleri (24 Saat)",
+      "url": "https://www.24saatgazetesi.com/esnaf-kredisi-limitleri-ne-kadar-oldu-esnaf-kredisi-basvurusu",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Faiz indirim oranları (Alomaliye)",
+      "url": "https://www.alomaliye.com/?p=190569",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Ticaret Bakanlığı duyurusu",
+      "url": "https://ticaret.gov.tr/haberler/esnaf-ve-sanatkarlarin-hazine-faiz-destekli-kredilere-erisimine-yeni-duzenleme",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Esnaf kefalet kooperatifine başvurulur."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "eq",
+        "value": "SAHIS",
+        "severity": "blocking",
+        "label": "Şahıs işletmesi",
+        "messages": {
+          "fail": "Kredi esnaf ve sanatkârlara verilir; şirketler bu listede yer almaz.",
+          "unknown": "Şahıs işletmesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.artisan_registry",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "En az 6 aylık esnaf kaydı",
+        "messages": {
+          "fail": "Esnaf siciline ve odasına en az 6 aydır kayıtlı olmak gerekir.",
+          "unknown": "En az 6 aylık esnaf kaydı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Hazine destekli kredi",
+      "kind": "faiz_destegi",
+      "calc": "fixed",
+      "min": 0,
+      "max": 3500000,
+      "notes": "Makine, taşıt ve iş yeri alımında 3.500.000 TL, işletme kredisinde 1.500.000 TL. Faizin %50'sini Hazine öder; genç ve usta girişimcide %100. Vergi veya SGK borcu olanlarda indirim %40'a, genç ve ustada %80'e iner. Tutar kredidir, geri ödenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ESNAF_SICIL"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

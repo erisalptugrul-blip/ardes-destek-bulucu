@@ -1,0 +1,32 @@
+{
+  "institutions": [
+    { "code": "KOSGEB", "name": "KOSGEB", "type": "KOSGEB", "websiteUrl": "https://www.kosgeb.gov.tr" },
+    { "code": "SANAYI", "name": "T.C. Sanayi ve Teknoloji Bakanlığı", "type": "BAKANLIK", "websiteUrl": "https://www.sanayi.gov.tr" },
+    { "code": "TICARET", "name": "T.C. Ticaret Bakanlığı", "type": "BAKANLIK", "websiteUrl": "https://www.ticaret.gov.tr" },
+    { "code": "TUBITAK", "name": "TÜBİTAK", "type": "TUBITAK", "websiteUrl": "https://www.tubitak.gov.tr" },
+    { "code": "SGK", "name": "SGK", "type": "DIGER", "websiteUrl": "https://www.sgk.gov.tr" },
+    { "code": "TKDK", "name": "TKDK", "type": "DIGER", "websiteUrl": "https://www.tkdk.gov.tr" },
+    { "code": "ISKUR", "name": "İŞKUR", "type": "DIGER", "websiteUrl": "https://www.iskur.gov.tr" },
+    { "code": "GIB", "name": "Gelir İdaresi Başkanlığı", "type": "DIGER", "websiteUrl": "https://www.gib.gov.tr" },
+    { "code": "TARIM", "name": "T.C. Tarım ve Orman Bakanlığı", "type": "BAKANLIK", "websiteUrl": "https://www.tarimorman.gov.tr" },
+    { "code": "HALKBANK", "name": "Halkbank ve TESKOMB", "type": "DIGER", "websiteUrl": "https://www.halkbank.com.tr" },
+    { "code": "IGE", "name": "İhracatı Geliştirme A.Ş.", "type": "DIGER", "websiteUrl": "https://www.ige.com.tr" },
+    { "code": "KGF", "name": "Kredi Garanti Fonu", "type": "DIGER", "websiteUrl": "https://www.kgf.com.tr" },
+    { "code": "EXIMBANK", "name": "Türk Eximbank", "type": "DIGER", "websiteUrl": "https://www.eximbank.gov.tr" },
+    { "code": "ENERJI", "name": "T.C. Enerji ve Tabii Kaynaklar Bakanlığı", "type": "BAKANLIK", "websiteUrl": "https://enerji.gov.tr" },
+    { "code": "KULTUR", "name": "T.C. Kültür ve Turizm Bakanlığı", "type": "BAKANLIK", "websiteUrl": "https://www.ktb.gov.tr" },
+    { "code": "OKA", "name": "Orta Karadeniz Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://oka.gov.tr" },
+    { "code": "MEVKA", "name": "Mevlana Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://www.mevka.org.tr" },
+    { "code": "TRAKYAKA", "name": "Trakya Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://www.trakyaka.org.tr" },
+    { "code": "ANKARAKA", "name": "Ankara Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://ankaraka.org.tr" },
+    { "code": "CEVRE", "name": "T.C. Çevre, Şehircilik ve İklim Değişikliği Bakanlığı", "type": "BAKANLIK", "websiteUrl": "https://www.csb.gov.tr" },
+    { "code": "OGM", "name": "Orman Genel Müdürlüğü", "type": "DIGER", "websiteUrl": "https://www.ogm.gov.tr" },
+    { "code": "RTUK", "name": "Radyo ve Televizyon Üst Kurulu", "type": "DIGER", "websiteUrl": "https://www.rtuk.gov.tr" },
+    { "code": "TENMAK", "name": "Türkiye Enerji, Nükleer ve Maden Araştırma Kurumu", "type": "DIGER", "websiteUrl": "https://www.tenmak.gov.tr" },
+    { "code": "AB", "name": "Avrupa Komisyonu", "type": "DIGER", "websiteUrl": "https://commission.europa.eu" },
+    { "code": "KFW", "name": "KfW Kalkınma Bankası", "type": "DIGER", "websiteUrl": "https://www.kfw-entwicklungsbank.de" },
+    { "code": "AHIKA", "name": "Ahiler Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://www.ahika.gov.tr" },
+    { "code": "CKA", "name": "Çukurova Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://www.cka.org.tr" },
+    { "code": "ORAN", "name": "Orta Anadolu Kalkınma Ajansı", "type": "KALKINMA_AJANSI", "websiteUrl": "https://www.oran.org.tr" }
+  ]
+}

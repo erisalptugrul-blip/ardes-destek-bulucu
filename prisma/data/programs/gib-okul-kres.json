@@ -1,0 +1,82 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "GIB-OKUL-KRES",
+  "slug": "gib-okul-kres",
+  "name": "Özel Okul ve Kreş Kazanç İstisnası",
+  "institution": "GIB",
+  "summary": "Yeni açılan özel okul ve kreşin kazancına 5 yıl gelir ve kurumlar vergisi istisnası.",
+  "supportTypes": [
+    "VERGI_INDIRIMI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.gib.gov.tr",
+  "legislationRef": "Gelir Vergisi Kanunu m.20; Kurumlar Vergisi Kanunu m.5/1-ı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "295 Seri No.lu Gelir Vergisi Genel Tebliği (Lexpera)",
+      "url": "https://www.lexpera.com.tr/mevzuat/tebligler/gelir-vergisi-genel-tebligi-seri-no-295",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Aile Bakanlığı duyurusu",
+      "url": "https://www.aile.gov.tr/adiyaman/haberler/ozel-kres-ve-gunduz-bakimevlerine-devlet-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "İstisna için vergi dairesinden belge istenir, ardından beyannamede uygulanır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "P.85.1",
+          "P.85.2",
+          "P.85.3",
+          "Q.88.91"
+        ],
+        "severity": "blocking",
+        "label": "Okul ya da kreş",
+        "messages": {
+          "fail": "İstisna özel okul, kreş ve gündüz bakımevlerine açık.",
+          "unknown": "Okul ya da kreş: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.age_years",
+        "operator": "lte",
+        "value": 5,
+        "severity": "blocking",
+        "label": "İlk 5 yıl",
+        "messages": {
+          "fail": "İstisna faaliyete başlanan dönemden itibaren 5 dönemle sınırlı.",
+          "unknown": "İlk 5 yıl: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kazanç istisnası",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Okul ya da kreş kazancının tamamı, faaliyete başlanan dönemden itibaren 5 vergi dönemi. Kantin ve servis geliri girmez. Kurs ve dershaneler yararlanamaz."
+    }
+  ],
+  "documents": [
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

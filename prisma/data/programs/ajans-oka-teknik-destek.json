@@ -1,0 +1,89 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "AJANS-OKA",
+  "slug": "oka-girisimcilik-teknik-destek",
+  "name": "OKA Girişimcilik Teknik Desteği",
+  "institution": "OKA",
+  "summary": "Samsun, Tokat, Çorum ve Amasya'da ürün geliştirme ve yerel ürün satışı için ücretsiz eğitim ve danışmanlık.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://oka.gov.tr/destekler/basvurabileceklerim/2026-yili-sosyal-kalkinma-ve-girisimcilik-teknik-destek-programi",
+  "legislationRef": "TR83/26/TD Başvuru Rehberi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "OKA program sayfası",
+      "url": "https://oka.gov.tr/destekler/basvurabileceklerim/2026-yili-sosyal-kalkinma-ve-girisimcilik-teknik-destek-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "İşletmelerin başvuru şartı (DestekPusula, rehbere atıfla)",
+      "url": "https://destekpusula.com.tr/destek/oka-2026-yili-sosyal-kalkinma-ve-girisimcilik-teknik-destek-programi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 Kasım-Aralık dönemi",
+      "opensAt": "2026-11-01",
+      "closesAt": "2026-12-25",
+      "note": "KAYS üzerinden başvurulur. İşletmenin tek başına başvurma şartını rehberden teyit edin."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_consulting",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Danışmanlık veya analiz hizmeti",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Danışmanlık veya analiz hizmeti: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "55",
+          "60",
+          "19",
+          "05"
+        ],
+        "severity": "blocking",
+        "label": "Samsun, Tokat, Çorum veya Amasya",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Samsun, Tokat, Çorum veya Amasya: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Danışmanlık hizmeti",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "Danışmanlıkta 400.000, eğitimde 200.000 TL'ye kadar hizmeti Ajans satın alır. Firmaya para ödenmez."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TEKNIK_SARTNAME"
+    },
+    {
+      "code": "KAYS_TAAHHUTNAME"
+    },
+    {
+      "code": "IMZA_SIRKULERI"
+    }
+  ]
+}

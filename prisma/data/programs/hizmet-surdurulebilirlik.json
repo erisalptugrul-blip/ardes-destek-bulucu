@@ -1,0 +1,121 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-HIZMET-YESIL",
+  "slug": "hizmet-sektoru-surdurulebilirlik-programi",
+  "name": "Hizmet Sektörü Sürdürülebilirlik Programı",
+  "institution": "TICARET",
+  "summary": "Hizmet ihracatçılarının sürdürülebilirlik giderlerinin %50'si, 20 milyon TL'ye kadar.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/hizmet-sektoru-destekleri",
+  "legislationRef": "10962 sayılı Hizmet İhracatı Destekleri Kararı, m.34",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "10962 sayılı Karar metni (Ticaret Bakanlığı)",
+      "url": "https://ticaret.gov.tr/data/69a9d756269de18b843851b7/%C3%87er%C3%A7eve%20Karar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Hizmet Sektörlerinin Desteklenmesine İlişkin Genelge",
+      "url": "https://ticaret.gov.tr/data/69abe397269de14590bea074/0.%20Hizmet%20Sekt%C3%B6rlerinin%20Desteklenmesine%20%C4%B0li%C5%9Fkin%20Genelge.pdf",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru Destek Yönetim Sistemi (DYS) üzerinden yapılır. Ön onay ve süre şartları genelgede."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "J.58.2",
+          "J.62",
+          "J.63",
+          "M.70",
+          "M.71",
+          "N.82.3",
+          "P.85",
+          "J.59",
+          "R.90",
+          "H",
+          "Q.86",
+          "R.93.1",
+          "I.55",
+          "I.56"
+        ],
+        "severity": "blocking",
+        "label": "Kapsamdaki hizmet sektörü",
+        "messages": {
+          "fail": "Destek bilişim, danışmanlık, eğitim, sağlık, lojistik, fuarcılık, kültür ve teknik müşavirlik gibi hizmet sektörlerine verilir.",
+          "unknown": "Kapsamdaki hizmet sektörü: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek şirket ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "10962 s. Karar m.3"
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Sürdürülebilirlik giderleri",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 20000000,
+      "notes": "Giderin %50'si, firma başına, 5 yıl."
+    }
+  ],
+  "documents": [
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

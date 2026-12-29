@@ -1,0 +1,101 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-GEMI-YAT",
+  "slug": "tb-gemi-yat",
+  "name": "Gemi ve Yat Tasarım Desteği",
+  "institution": "TICARET",
+  "summary": "Gemi ve yat şirketinin tasarım hizmeti giderinin %50'si, yılda 14,8 milyon TL'ye kadar.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/gemi-ve-yat-sektorunde-faaliyet-gosteren-sirketlere-tasarim-destegi",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Ticaret Bakanlığı genelge sayfası",
+      "url": "https://ticaret.gov.tr/destekler/ihracat-destekleri/5973-sayili-ihracat-destekleri-hakkinda-karara-iliskin-genelgeler/gemi-ve-yat-sektorunde-faaliyet-gosteren-sirketlere-tasarim-destegi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/ticaret-bakanligi-gemi-ve-yat-sektorunde-faaliyet-gosteren-sirketlere-tasarim/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru DYS üzerinden ihracatçı birliğine yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C.30.1"
+        ],
+        "severity": "blocking",
+        "label": "Gemi ve yat inşası",
+        "messages": {
+          "fail": "Destek gemi ve yat sektörüne açık.",
+          "unknown": "Gemi ve yat inşası: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Ticari şirket veya kooperatif",
+        "messages": {
+          "fail": "Destek ticari şirketlere ve kooperatiflere açık; şahıs işletmeleri yararlanamaz.",
+          "unknown": "Ticari şirket veya kooperatif: bilgi girilmemiş."
+        },
+        "ref": "5973 s. Karar m.2"
+      },
+      {
+        "type": "rule",
+        "fact": "extra.exporter_association_member",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "İhracatçı birliği üyeliği",
+        "messages": {
+          "fail": "Başvuru üye olunan ihracatçı birliğine yapılır.",
+          "unknown": "İhracatçı birliği üyeliği: bilgi girilmemiş."
+        },
+        "hint": "Sektörünüzün ihracatçı birliğine üye olun."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Tasarım hizmeti",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 14795821,
+      "notes": "Giderin %50'si. Yıllık 2026 üst limiti, 5 yıl."
+    }
+  ],
+  "documents": [
+    {
+      "code": "HARCAMA_BELGELERI"
+    },
+    {
+      "code": "IHRACATCI_BIRLIGI_UYELIK"
+    }
+  ]
+}

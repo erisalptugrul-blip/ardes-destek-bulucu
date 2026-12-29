@@ -1,0 +1,62 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SGK-ENGELLI",
+  "slug": "sgk-engelli-istihdami-tesviki",
+  "name": "Engelli İstihdamı Prim Teşviki",
+  "institution": "SGK",
+  "summary": "Engelli çalışanın, alt sınır üzerinden hesaplanan işveren SGK priminin tamamını Hazine karşılar.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sgk.gov.tr",
+  "legislationRef": "4857 sayılı İş Kanunu m.30",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "SGK Sigorta Primi Teşvikleri 2026",
+      "url": "https://sgk.gov.tr/Download/DownloadFile?d=de85036d-ef64-49f1-834c-916a79f1a923&f=c94c643d-2190-4d85-9b14-a8c7c5d241e8.pdf",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Aylık beyannamede ilgili kanun numarası seçilerek yararlanılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_disabled",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Engelli çalışan istihdamı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Engelli çalışan istihdamı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İşveren SGK primi",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Prime esas kazanç alt sınırı üzerinden hesaplanan işveren payının tamamı. Beyannameler süresinde verilmeli, primler ödenmeli."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ENGELLI_RAPORU"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

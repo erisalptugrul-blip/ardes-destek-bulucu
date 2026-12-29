@@ -1,0 +1,81 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ENERJI-VAP",
+  "slug": "verimlilik-artirici-proje-destegi",
+  "name": "Verimlilik Artırıcı Proje (VAP) Desteği",
+  "institution": "ENERJI",
+  "summary": "Enerji tasarrufu yatırımının %30'una, 27 milyon TL'ye kadar hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://enerji.gov.tr",
+  "legislationRef": "VAP Destek Programı Usul ve Esasları",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "VAP usul ve esasları (Enerji Bakanlığı)",
+      "url": "https://enerji.gov.tr/Media/Dizin/BHIM/tr/Duyurular//vap_uygulama_esas_202411271712.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2026 üst limiti (Alomaliye)",
+      "url": "https://www.alomaliye.com/2026/02/02/verimlilik-artirici-projelere-27-milyon-lirayi-asan-destek-enerji-verimliligi-projelerinde-yeni-destek-kriterleri/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "2027 üst limiti (DHA)",
+      "url": "https://www.dha.com.tr/gundem/enerji-verimliligi-destek-bedelleri-artirildi-3003628",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm projesi",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm projesi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.iso50001",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "ISO 50001 belgesi",
+        "messages": {
+          "fail": "ISO 50001 Enerji Yönetim Sistemi belgesi gerekir.",
+          "unknown": "ISO 50001 belgesi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Yatırım hibesi",
+      "kind": "hibe",
+      "calc": "rate_capped",
+      "base": "investment.amount",
+      "rate": 0.3,
+      "max": 27092663,
+      "notes": "2027'de üst sınır 34.632.551 TL olacak. EVDES üyeliği ve gerekiyorsa enerji yöneticisi görevlendirmesi aranır. Ödeme uygulama bitince yapılır."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISO_50001"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-PROJE-BAZLI",
+  "slug": "sanayi-proje-bazli",
+  "name": "Proje Bazlı Yatırım Teşviki",
+  "institution": "SANAYI",
+  "summary": "Stratejik büyük yatırımlara Cumhurbaşkanı kararıyla projeye özel vergi, prim, faiz ve hibe desteği.",
+  "supportTypes": [
+    "VERGI_INDIRIMI",
+    "SGK_DESTEGI",
+    "FAIZ_DESTEGI",
+    "GUMRUK_MUAFIYETI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.sanayi.gov.tr/assets/pdf/mevzuat/YatirimlaraProjeBazliDevletYardimiVerilmesine%C4%B0liskinKarar.pdf",
+  "legislationRef": "2016/9495 sayılı Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "2016/9495 sayılı Karar",
+      "url": "https://www.sanayi.gov.tr/assets/pdf/mevzuat/YatirimlaraProjeBazliDevletYardimiVerilmesine%C4%B0liskinKarar.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/sanayi-ve-teknoloji-proje-bazli-tesvik-sistemi-2016-9495-sayili-karar-a1b1d7/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Bakanlığın daveti ya da çağrısı üzerine E-TUYS'tan başvurulur."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM"
+        ],
+        "severity": "blocking",
+        "label": "Limited veya anonim şirket",
+        "messages": {
+          "fail": "Yalnızca sermaye şirketleri başvurabilir.",
+          "unknown": "Limited veya anonim şirket: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.priority_product",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Öncelikli ürün yatırımı",
+        "messages": {
+          "fail": "Yatırımın Bakanlığın öncelikli alanlarında olması gerekir.",
+          "unknown": "Öncelikli ürün yatırımı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.project_incentive_invited",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Bakanlık daveti ya da çağrısı",
+        "messages": {
+          "fail": "Davet ya da çağrı olmadan başvurulamaz.",
+          "unknown": "Bakanlık daveti ya da çağrısı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Projeye özel destekler",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Kurumlar vergisi, KDV, gümrük vergisi, prim, faiz, enerji ve nakit destekten projeye uygun olanlar verilir. Tutarı destek kararı belirler."
+    }
+  ],
+  "documents": [
+    {
+      "code": "YATIRIM_PROJE_BILGILERI"
+    }
+  ]
+}

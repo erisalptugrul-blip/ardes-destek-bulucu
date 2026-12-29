@@ -1,0 +1,150 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "KOSGEB-IS-KURMA",
+  "slug": "kosgeb-girisimci-is-kurma-destegi",
+  "name": "KOSGEB İş Kurma Desteği",
+  "institution": "KOSGEB",
+  "summary": "Yeni kurulan işletmelerin kadın, genç, engelli, gazi veya şehit yakını girişimcilerine 8 brüt asgari ücrete kadar geri ödemesiz performans desteği.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.kosgeb.gov.tr",
+  "legislationRef": "KOSGEB Girişimci Destek Programı Yönergesi (Rev.16)",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "KOSGEB Girişimci Destek Programı Yönergesi (Rev.16)",
+      "url": "https://webdosya.kosgeb.gov.tr/Content/Upload/Dosya/Giri%C5%9Fimcilik/2026/2026.10.06/GDP_Yo%CC%88nergesi_(16)_(1).pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "İş kurma desteği şartları (Devlet Destekli)",
+      "url": "https://www.devletdestekli.com/kosgeb-girisimci-destegi/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "16 Aralık 2024 ve sonrasında kurulanlar 31 Aralık 2026'ya kadar bir yıllık süre şartı aranmadan başvurabilir. Desteklenen sektör ve eğitim şartı KOSGEB'den teyit edilmeli."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.age_years",
+        "operator": "lte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En fazla 1 yıllık işletme",
+        "messages": {
+          "fail": "Kuruluştan itibaren bir yıl içinde başvurulmalı.",
+          "unknown": "En fazla 1 yıllık işletme: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "group",
+        "logic": "any",
+        "severity": "blocking",
+        "label": "Öncelikli girişimci grubu",
+        "messages": {
+          "fail": "Performans desteği kadın, genç, engelli, gazi ve şehit yakını girişimcilere verilir.",
+          "unknown": "Girişimcinin öncelikli grupta olup olmadığı girilmemiş."
+        },
+        "items": [
+          {
+            "type": "rule",
+            "fact": "company.woman_founder",
+            "operator": "is_true",
+            "severity": "blocking",
+            "label": "Kadın girişimci",
+            "messages": {
+              "fail": "Değil.",
+              "unknown": "Kadın girişimci: bilgi girilmemiş."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "company.young_founder",
+            "operator": "is_true",
+            "severity": "blocking",
+            "label": "Genç girişimci",
+            "messages": {
+              "fail": "Değil.",
+              "unknown": "Genç girişimci: bilgi girilmemiş."
+            }
+          },
+          {
+            "type": "rule",
+            "fact": "extra.disabled_or_veteran_founder",
+            "operator": "is_true",
+            "severity": "blocking",
+            "label": "Engelli, gazi veya şehit yakını",
+            "messages": {
+              "fail": "Değil.",
+              "unknown": "Engelli, gazi veya şehit yakını: bilgi girilmemiş."
+            }
+          }
+        ]
+      },
+      {
+        "type": "rule",
+        "fact": "extra.founder_share_pct",
+        "operator": "gte",
+        "value": 50,
+        "severity": "blocking",
+        "label": "Girişimcinin payı en az %50",
+        "messages": {
+          "fail": "Girişimcinin payı en az %50 olmalı.",
+          "unknown": "Girişimcinin payı en az %50: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.founder_sole_representative",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "Girişimci işletmenin tek yetkilisi",
+        "messages": {
+          "fail": "Girişimci işletmeyi tek başına temsil etmeli.",
+          "unknown": "Girişimci işletmenin tek yetkilisi: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.kosgeb_registered",
+        "operator": "is_true",
+        "severity": "fixable",
+        "label": "KOSGEB kaydı ve güncel işletme beyanı",
+        "messages": {
+          "fail": "İşletme KOSGEB veri tabanına kayıtlı ve beyanı güncel olmalı.",
+          "unknown": "KOSGEB kaydı ve güncel işletme beyanı: bilgi girilmemiş."
+        },
+        "hint": "e-Devlet üzerinden KOSGEB işletme beyanınızı verin veya güncelleyin."
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Performans desteği",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 264240,
+      "notes": "8 brüt asgari ücret (2026: 8 × 33.030 TL), geri ödemesiz. Satış ve prim günü şartlarına bağlı. Dijital şirketlere platform kayıt ücreti ayrıca ödenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "KOSGEB_ISLETME_BEYANI"
+    },
+    {
+      "code": "VERGI_LEVHASI"
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "OGM-AGACLANDIRMA",
+  "slug": "ogm-agaclandirma",
+  "name": "Özel Ağaçlandırma Hibesi",
+  "institution": "OGM",
+  "summary": "Onaylı özel ağaçlandırma, imar-ihya ya da fidanlık projesinin giderine %25 hibe.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.ogm.gov.tr/tr/duyurular/ozel-agaclandirma-basvurulari2-2",
+  "legislationRef": "Ağaçlandırma ve Erozyon Kontrolü Hizmetlerine İlişkin Yönetmelik",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "OGM duyurusu",
+      "url": "https://www.ogm.gov.tr/tr/duyurular/ozel-agaclandirma-basvurulari2-2",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/tarim-ve-orman-bakan-agaclandirma-desteklemeleri-dd93b1/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_rural_investment",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Tarım yatırımı planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Tarım yatırımı planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A"
+        ],
+        "severity": "blocking",
+        "label": "Tarım ve ormancılık",
+        "messages": {
+          "fail": "Destek tarım ve orman yatırımlarına açık.",
+          "unknown": "Tarım ve ormancılık: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.forestry_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Ağaçlandırma projesi",
+        "messages": {
+          "fail": "Onaylı uygulama projesi gerekir.",
+          "unknown": "Ağaçlandırma projesi: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Ağaçlandırma hibesi",
+      "kind": "hibe",
+      "calc": "info_only",
+      "notes": "Giderin %25'i; orman köylüsünün 3 hektara kadar projesinde %65. Üç yıl bakım desteği eklenebilir. Bütçe durumuna bağlı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "TAPU_KIRA"
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TARIM-KREDI",
+  "slug": "tarim-faiz-destekli-kredi",
+  "name": "Hazine Destekli Tarım Kredisi",
+  "institution": "TARIM",
+  "summary": "Çiftçinin yatırım ve işletme kredisinde faizin %25-100'ünü Hazine öder.",
+  "supportTypes": [
+    "FAIZ_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.yatirimadestek.gov.tr/pdf/assets/upload/dosyalar/ozet-dusuk-faizli-tarimsal-krediler-destegi.pdf",
+  "legislationRef": "8039 sayılı Karar, Tebliğ 2024/15",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "8039 sayılı Karar metni (Hazine)",
+      "url": "https://ms.hmb.gov.tr/uploads/2025/04/14.-2025-Degisiklikleri-9567-ile-islenmis-8039-sayili-T.C.-Ziraat-Bankasi-A.S.-ve-Tarim-Kredi-Kooperatiflerince-Tarimsal-4a6012339141594d.pdf",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "Şart özeti (DestekPusula)",
+      "url": "https://destekpusula.com.tr/destek/tarim-ve-orman-bakan-dusuk-faizli-yatirim-ve-isletme-kredisi-uygulamala-3c1932/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2024-2026 uygulaması",
+      "closesAt": "2026-12-31",
+      "note": "Ziraat Bankası, Ziraat Katılım ve Tarım Kredi Kooperatiflerine başvurulur. 2027 kararı beklenmeli."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_investment_loan",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Kredi kullanma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Kredi kullanma planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A"
+        ],
+        "severity": "blocking",
+        "label": "Tarım ve hayvancılık",
+        "messages": {
+          "fail": "Kredi tarımsal üretim içindir.",
+          "unknown": "Tarım ve hayvancılık: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Faiz indirimi",
+      "kind": "faiz_destegi",
+      "calc": "info_only",
+      "notes": "İndirim oranı ve kredi üst sınırı üretim konusuna göre değişir. Anapara ve kalan faiz geri ödenir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "CKS_BELGESI"
+    },
+    {
+      "code": "TAPU_KIRA"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-YEREL",
+  "slug": "sanayi-yerel",
+  "name": "Yerel Kalkınma Hamlesi Teşvik Programı",
+  "institution": "SANAYI",
+  "summary": "İliniz için ilan edilen konuda yatırıma 301 milyon TL'ye kadar nakit ya da faiz desteği.",
+  "supportTypes": [
+    "HIBE",
+    "FAIZ_DESTEGI",
+    "VERGI_INDIRIMI",
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.zafer.gov.tr/destek-programlari/2026-yili-yerel-kalkinma-hamlesi-tesvik-programi",
+  "legislationRef": "Yerel Kalkınma Hamlesi 2026 çağrısı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Zafer Kalkınma Ajansı program sayfası",
+      "url": "https://www.zafer.gov.tr/destek-programlari/2026-yili-yerel-kalkinma-hamlesi-tesvik-programi",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/kalkinma-ajanslari-yerel-kalkinma-hamlesi-programi-71ee9e/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "title": "2026 çağrısı",
+      "closesAt": "2026-05-15",
+      "note": "2026 çağrısı kapandı. 2027 konuları ve tarihleri Bakanlık duyurusuyla netleşir."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "investment.amount",
+        "operator": "exists",
+        "severity": "blocking",
+        "label": "Yatırım planı",
+        "messages": {
+          "fail": "Yatırım planı girilmemiş.",
+          "unknown": "Planlanan yatırım tutarı girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "A",
+          "C",
+          "I.55"
+        ],
+        "severity": "blocking",
+        "label": "Üretim, tarım veya konaklama yatırımı",
+        "messages": {
+          "fail": "İllerin ilan edilen konuları üretim, tarım ve turizm yatırımlarında toplanıyor.",
+          "unknown": "Üretim, tarım veya konaklama yatırımı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.local_topic",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İl listesindeki yatırım konusu",
+        "messages": {
+          "fail": "Konunun yatırım ili için ilan edilmiş olması gerekir.",
+          "unknown": "İl listesindeki yatırım konusu: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Nakit destek",
+      "kind": "hibe",
+      "calc": "rate_capped",
+      "rate": 0.15,
+      "max": 301000000,
+      "base": "investment.amount",
+      "notes": "Yatırımın en fazla %15'i. Bunun yerine yatırımın %20'sine kadar faiz desteği de seçilebilir."
+    },
+    {
+      "name": "Vergi indirimi",
+      "kind": "vergi",
+      "calc": "info_only",
+      "notes": "Yatırıma katkı oranı %50."
+    },
+    {
+      "name": "İşveren primi",
+      "kind": "sgk",
+      "calc": "info_only",
+      "notes": "Yatırım yerine göre 8 ya da 12 yıl."
+    }
+  ],
+  "documents": [
+    {
+      "code": "YATIRIM_PROJE_BILGILERI"
+    }
+  ]
+}

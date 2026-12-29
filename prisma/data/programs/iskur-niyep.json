@@ -1,0 +1,79 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ISKUR-NIYEP",
+  "slug": "iskur-niyep",
+  "name": "İŞKUR Nitelikli İşgücü Yetiştirme Programı",
+  "institution": "ISKUR",
+  "summary": "İşe alacağınız kişiler TOBB iş birliğiyle eğitilir, günlük ücretini ve sigortasını İŞKUR öder.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.iskur.gov.tr/isveren/nitelikli-isgucu-yetistirme-programi/",
+  "legislationRef": "İŞKUR NİYEP Genelgesi",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İŞKUR program sayfası",
+      "url": "https://www.iskur.gov.tr/isveren/nitelikli-isgucu-yetistirme-programi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/iskur-nitelikli-isgucu/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Talep İŞKUR il müdürlüğüne ya da e-Şube'ye verilir. Aynı meslekte en az 5 kişilik talep oluşmalı."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_trainee",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Eğitim planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Eğitim planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.employee_count",
+        "operator": "gte",
+        "value": 1,
+        "severity": "blocking",
+        "label": "En az 1 sigortalı",
+        "messages": {
+          "fail": "İşyerinde en az 1 sigortalı çalışmalı.",
+          "unknown": "En az 1 sigortalı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Eğitim ve kursiyer ödemesi",
+      "kind": "ayni_destek",
+      "calc": "info_only",
+      "notes": "Kursiyere günde 1.079,83 TL ödenir, en fazla 160 gün. Odaya kayıtlı olmak gerekir. Eğitilenlerin %60'ını en az 120 gün çalıştırmanız beklenir; imalatta 31 Aralık 2026'ya kadar oran %50."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISKUR_KAYDI"
+    },
+    {
+      "code": "PRIM_HIZMET_BEYANI"
+    }
+  ]
+}

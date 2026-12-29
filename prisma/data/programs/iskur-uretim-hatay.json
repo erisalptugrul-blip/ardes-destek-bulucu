@@ -1,0 +1,80 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "ISKUR-URETIM-HATAY",
+  "slug": "iskur-uretim-hatay",
+  "name": "İŞKUR Üretim Sürecine Katılım Programı",
+  "institution": "ISKUR",
+  "summary": "Hatay'da genç işsiz çalıştıran işyerine kişi başına ayda 32.500 TL'ye kadar destek.",
+  "supportTypes": [
+    "SGK_DESTEGI"
+  ],
+  "status": "active",
+  "officialUrl": "https://www.iskur.gov.tr/isveren/uretim-surecine-katilim-programi/",
+  "legislationRef": "İŞKUR program sayfası",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "İŞKUR program sayfası",
+      "url": "https://www.iskur.gov.tr/isveren/uretim-surecine-katilim-programi/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/iskur-uretim-surecine-katilim/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "2026 uygulaması. Kontenjan ve sonraki yıl İŞKUR'dan teyit edilmeli."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.province",
+        "operator": "in",
+        "value": [
+          "31"
+        ],
+        "severity": "blocking",
+        "label": "Hatay",
+        "messages": {
+          "fail": "Program bu ilde uygulanmıyor.",
+          "unknown": "Hatay: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.need_hire_youth_women",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Genç çalışan işe alma planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Genç çalışan işe alma planı: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Kişi başına destek",
+      "kind": "sgk",
+      "calc": "fixed",
+      "min": 0,
+      "max": 97500,
+      "notes": "Ayda en fazla 32.500 TL, en çok 3 ay. Ücret, vergi ve prim için. İşe alınan 18-35 yaş arası, İŞKUR'a kayıtlı işsiz ve son bir ayda sigortasız olmalı."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ISKUR_KAYDI"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "TB-YESIL",
+  "slug": "ticaret-bakanligi-yesil-mutabakata-uyum-destegi",
+  "name": "Yeşil Mutabakata Uyum Danışmanlık Desteği",
+  "institution": "TICARET",
+  "summary": "İhracatçının Avrupa Yeşil Mutabakatı'na uyum için aldığı danışmanlığa 17,6 milyon TL'ye kadar destek.",
+  "supportTypes": [
+    "HIBE"
+  ],
+  "status": "active",
+  "officialUrl": "https://ticaret.gov.tr/destekler/ihracat-destekleri",
+  "legislationRef": "5973 sayılı İhracat Destekleri Hakkında Karar",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "Yeşil Mutabakat danışmanlık desteği (Av. Ferhat Kule)",
+      "url": "https://ferhatkule.av.tr/ticaret-bakanligi-ihracat-tesvikleri-2026-destek-turleri-ve-basvuru-sartlari/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Önce Ticaret Bakanlığına proje başvurusu yapılır, proje değerlendirmeden geçer."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "extra.need_green_project",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Yeşil dönüşüm planı",
+        "messages": {
+          "fail": "Bu harcama ya da işlem planlanmıyor.",
+          "unknown": "Yeşil dönüşüm planı: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.legal_form",
+        "operator": "in",
+        "value": [
+          "LIMITED",
+          "ANONIM",
+          "KOOPERATIF"
+        ],
+        "severity": "blocking",
+        "label": "Şirket veya kooperatif",
+        "messages": {
+          "fail": "Yalnızca kurumlar vergisi mükellefi şirket ve kooperatifler yararlanır.",
+          "unknown": "Şirket veya kooperatif: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "company.is_exporter",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "İhracat yapmak",
+        "messages": {
+          "fail": "Destek ihracat yapan firmalar içindir.",
+          "unknown": "İhracat yapmak: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "Uyum danışmanlığı",
+      "kind": "hibe",
+      "calc": "fixed",
+      "min": 0,
+      "max": 17640256,
+      "notes": "2026 üst limiti. Destek oranı ve danışman şartları ilgili genelgeden teyit edilmeli. Her çevre veya enerji gideri kapsamda değildir."
+    }
+  ],
+  "documents": [
+    {
+      "code": "IS_PLANI"
+    },
+    {
+      "code": "HARCAMA_BELGELERI"
+    }
+  ]
+}

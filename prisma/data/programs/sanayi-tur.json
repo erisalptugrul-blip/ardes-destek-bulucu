@@ -1,0 +1,81 @@
+{
+  "$schema": "../program-definition.schema.json",
+  "code": "SANAYI-TUR",
+  "slug": "sanayi-tur",
+  "name": "Teknolojik Ürün Deneyim (TÜR) Belgesi",
+  "institution": "SANAYI",
+  "summary": "Ar-Ge projesinden çıkan ürünle, iş deneyim belgesi olmadan kamu ihalelerine girme hakkı.",
+  "supportTypes": [
+    "DIGER"
+  ],
+  "status": "active",
+  "officialUrl": "https://turbelgesi.sanayi.gov.tr/",
+  "legislationRef": "Teknolojik ürün deneyim belgesi mevzuatı",
+  "effectiveFrom": "2026-01-01",
+  "changeNote": "İlk tanım: 2026 yılı şart ve limitleri.",
+  "sources": [
+    {
+      "title": "TÜR Belgesi portalı",
+      "url": "https://turbelgesi.sanayi.gov.tr/",
+      "accessedAt": "2026-12-22"
+    },
+    {
+      "title": "DestekPusula özeti (ikincil kaynak)",
+      "url": "https://destekpusula.com.tr/destek/sanayi-ve-teknoloji-teknolojik-urun-deneyim-tur-belgesi-destegi-ccf287/",
+      "accessedAt": "2026-12-22"
+    }
+  ],
+  "calls": [
+    {
+      "continuous": true,
+      "note": "Başvuru TÜR Belgesi portalından yapılır."
+    }
+  ],
+  "eligibility": {
+    "type": "group",
+    "logic": "all",
+    "items": [
+      {
+        "type": "rule",
+        "fact": "company.nace",
+        "operator": "nace_prefix_in",
+        "value": [
+          "C",
+          "J.62",
+          "J.58.2",
+          "M.72"
+        ],
+        "severity": "blocking",
+        "label": "Üretim, yazılım veya Ar-Ge",
+        "messages": {
+          "fail": "Belge, Ar-Ge'den çıkan ürün ve yazılımlar için verilir.",
+          "unknown": "Üretim, yazılım veya Ar-Ge: bilgi girilmemiş."
+        }
+      },
+      {
+        "type": "rule",
+        "fact": "extra.rd_product_on_market",
+        "operator": "is_true",
+        "severity": "blocking",
+        "label": "Satışa sunulmuş Ar-Ge ürünü",
+        "messages": {
+          "fail": "Destekli Ar-Ge projesinden çıkmış ve satışa sunulmuş ürün gerekir.",
+          "unknown": "Satışa sunulmuş Ar-Ge ürünü: bilgi girilmemiş."
+        }
+      }
+    ]
+  },
+  "benefits": [
+    {
+      "name": "İhaleye giriş hakkı",
+      "kind": "diger",
+      "calc": "info_only",
+      "notes": "Para ödemesi yok. Belge, ürünün ilk satışa sunulduğu tarihten itibaren 5 yıl geçerli."
+    }
+  ],
+  "documents": [
+    {
+      "code": "ARGE_PROJE_ONERISI"
+    }
+  ]
+}
